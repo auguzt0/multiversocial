@@ -518,7 +518,11 @@
                   <span id="playPauseLabel">Pausar</span>
                   <kbd class="hidden lg:inline font-mono-mv text-[9px] opacity-70 border border-current px-1 rounded">Espaço</kbd>
                 </button>
-                <button id="restartBtn" type="button" class="mv-btn-ghost px-2.5 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5">
+                <button id="soundToggleBtn" type="button" class="mv-btn-ghost px-2.5 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1" title="Ligar/desligar trilha e efeitos sonoros" aria-pressed="true">
+                <span id="soundToggleIcon" aria-hidden="true">🔊</span>
+                <span id="soundToggleLabel" class="hidden sm:inline">Som: Observatório</span>
+              </button>
+              <button id="restartBtn" type="button" class="mv-btn-ghost px-2.5 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1.5">
                   <span>Reiniciar</span>
                   <kbd class="hidden lg:inline font-mono-mv text-[9px] mv-muted border mv-border px-1 rounded">R</kbd>
                 </button>
@@ -970,7 +974,25 @@
             Exportar Vídeo (Formato Atual)
           </button>
 
+          <div class="p-2.5 rounded-md mv-bg border mv-border flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="mv-kicker">Efeitos sonoros (Web Audio)</span>
+              <span id="soundVolVal" class="font-mono-mv text-[10px] mv-obs">75%</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1" role="radiogroup" aria-label="Perfil sonoro">
+              <button type="button" data-sound="observatorio" aria-pressed="true" class="mv-choice is-active py-1.5 px-1 rounded text-[11px] font-medium">Observatório</button>
+              <button type="button" data-sound="mecanico" aria-pressed="false" class="mv-choice py-1.5 px-1 rounded text-[11px] font-medium">Cliques</button>
+              <button type="button" data-sound="mudo" aria-pressed="false" class="mv-choice py-1.5 px-1 rounded text-[11px] font-medium">Mudo</button>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <label for="soundVolInput" class="font-mono-mv text-[10px] mv-muted shrink-0">Volume</label>
+              <input id="soundVolInput" type="range" min="0" max="100" value="75" class="w-full" style="accent-color:var(--accent);" />
+            </div>
+            <p class="text-[10px] mv-muted leading-snug">O vídeo WebM já sai com som sincronizado. Para CapCut/Reels ou iOS, baixe também a trilha em WAV abaixo.</p>
+          </div>
+
           <div class="grid grid-cols-2 gap-1.5">
+            <button id="exportWavBtn" type="button" class="mv-btn-ghost mv-tap px-2.5 py-2 rounded-md text-xs font-medium text-center col-span-2">Baixar Trilha de Áudio (.wav)</button>
             <button id="exportAnimSvgBtn" type="button" class="mv-btn-ghost mv-tap px-2.5 py-2 rounded-md text-xs font-medium text-center">SVG Animado</button>
             <button id="exportGifBtn" type="button" class="mv-btn-ghost mv-tap px-2.5 py-2 rounded-md text-xs font-medium text-center">GIF Leve</button>
             <button id="exportSvgBtn" type="button" class="mv-btn-ghost mv-tap px-2.5 py-2 rounded-md text-xs font-medium text-center">SVG Final</button>
@@ -1017,6 +1039,227 @@
   <script>
     (function () {
       'use strict';
+
+
+      // =========================================================================
+      // MOTOR DE SOM PROCEDURAL (WEB AUDIO API — OBSERVATÓRIO / CLIQUES / WAV)
+      // =========================================================================
+      const soundState = { profile: 'observatorio', volume: 0.75 };
+      let previewAudioCtx = null;
+
+      function stopPreviewAudio() {
+        if (previewAudioCtx) {
+          const old = previewAudioCtx;
+          previewAudioCtx = null;
+          try { old.close(); } catch (e) {}
+        }
+      }
+
+      function createNoiseBuffer(ctx, durSec) {
+        const sr = ctx.sampleRate;
+        const len = Math.max(1, Math.floor(sr * durSec));
+        const buf = ctx.createBuffer(1, len, sr);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * 0.5;
+        return buf;
+      }
+
+      function scheduleTone(ctx, dest, t, dur, freq, type, peakGain, endFreq) {
+        if (t < 0) return;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        if (endFreq && endFreq !== freq) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), t + dur);
+        }
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(peakGain, t + Math.min(0.025, dur * 0.25));
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(g); g.connect(dest);
+        osc.start(t); osc.stop(t + dur + 0.02);
+      }
+
+      function scheduleClick(ctx, dest, t, pitch, gainVal) {
+        if (t < 0) return;
+        // Crisp tactile analog tick + short wood/bell body
+        scheduleTone(ctx, dest, t, 0.065, pitch || 740, 'triangle', gainVal || 0.12, (pitch || 740) * 0.55);
+        const src = ctx.createBufferSource();
+        src.buffer = createNoiseBuffer(ctx, 0.03);
+        const flt = ctx.createBiquadFilter();
+        flt.type = 'bandpass'; flt.frequency.setValueAtTime(2400, t); flt.Q.setValueAtTime(2.5, t);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime((gainVal || 0.12) * 0.7, t + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.028);
+        src.connect(flt); flt.connect(g); g.connect(dest);
+        src.start(t); src.stop(t + 0.035);
+      }
+
+      function scheduleWhoosh(ctx, dest, t, dur, fStart, fEnd, peakGain) {
+        if (t < 0) return;
+        const src = ctx.createBufferSource();
+        src.buffer = createNoiseBuffer(ctx, dur + 0.05);
+        const flt = ctx.createBiquadFilter();
+        flt.type = 'bandpass';
+        flt.frequency.setValueAtTime(fStart, t);
+        flt.frequency.exponentialRampToValueAtTime(fEnd, t + dur);
+        flt.Q.setValueAtTime(1.4, t);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(peakGain, t + dur * 0.45);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        src.connect(flt); flt.connect(g); g.connect(dest);
+        src.start(t); src.stop(t + dur + 0.05);
+      }
+
+      function scheduleOrbitalPad(ctx, dest, startT, dur, peakGain) {
+        // Warm low-passed observatory chord (D2, A2, E3, F#3)
+        const freqs = [73.42, 110.0, 164.81, 185.0];
+        const flt = ctx.createBiquadFilter();
+        flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(260, startT);
+        flt.frequency.linearRampToValueAtTime(640, startT + Math.min(dur * 0.65, 8.5));
+        flt.frequency.linearRampToValueAtTime(320, startT + dur);
+        const padGain = ctx.createGain();
+        padGain.gain.setValueAtTime(0.0001, startT);
+        padGain.gain.linearRampToValueAtTime(peakGain, startT + Math.min(1.4, dur * 0.25));
+        padGain.gain.setValueAtTime(peakGain, Math.max(startT + 0.2, startT + dur - Math.min(1.2, dur * 0.22)));
+        padGain.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
+        flt.connect(padGain); padGain.connect(dest);
+
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          osc.type = idx < 2 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, startT);
+          osc.detune.setValueAtTime(idx % 2 === 0 ? -4 : 4, startT);
+          const og = ctx.createGain();
+          og.gain.setValueAtTime(idx < 2 ? 0.34 : 0.14, startT);
+          osc.connect(og); og.connect(flt);
+          osc.start(startT); osc.stop(startT + dur + 0.05);
+        });
+      }
+
+      function scheduleBrandSoundscape(ctx, dest, cfg, offsetSec, startNow) {
+        if (soundState.profile === 'mudo' || soundState.volume <= 0.001) return;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(soundState.volume, startNow);
+        master.connect(dest);
+
+        const totalDur = getTotalDuration(cfg);
+        const baseDur = getPresetDuration(cfg.preset, cfg);
+        const isObs = soundState.profile === 'observatorio';
+        const at = (animSec) => {
+          const rel = animSec - offsetSec;
+          return rel >= -0.02 ? startNow + Math.max(0, rel) : -1;
+        };
+
+        // 1. Ambient orbital pad (Observatório profile only)
+        if (isObs && totalDur >= 1.2 && cfg.preset !== 'marcadagua') {
+          const rem = totalDur - offsetSec;
+          if (rem > 0.2) scheduleOrbitalPad(ctx, master, startNow, rem, 0.28);
+        }
+
+        // 2. Preset-specific synced sound cues
+        if (cfg.preset === 'decolagem') {
+          scheduleTone(ctx, master, at(0.15), 0.7, 146.83, 'sine', 0.18, 220);
+          scheduleWhoosh(ctx, master, at(0.95), 1.4, 220, 920, 0.14);
+          scheduleWhoosh(ctx, master, at(2.4), 1.3, 300, 760, 0.10);
+          // Ubuntu dots gliding
+          [3.6, 4.3, 5.0].forEach((tDot, i) => scheduleTone(ctx, master, at(tDot), 0.38, [440, 554.37, 659.25][i], 'sine', 0.075));
+          // Rhythmic syllable / variant switches
+          for (let s = 0; s < 7; s++) {
+            scheduleClick(ctx, master, at(6.4 + s * 0.52), 620 + s * 38, 0.13);
+          }
+          // Landing chord bloom
+          const landT = at(10.1);
+          if (landT >= 0) {
+            [293.66, 440.0, 587.33].forEach((f, i) => scheduleTone(ctx, master, landT, 1.8, f, i === 0 ? 'triangle' : 'sine', isObs ? 0.11 : 0.07));
+          }
+          // Separator ● ● ●
+          [11.0, 11.24, 11.48].forEach((tSep, i) => scheduleTone(ctx, master, at(tSep), 0.28, [587.33, 739.99, 880][i], 'sine', 0.10));
+        } else if (cfg.preset === 'home') {
+          scheduleWhoosh(ctx, master, at(0.35), 1.0, 240, 860, 0.13);
+          for (let s = 0; s < 6; s++) scheduleClick(ctx, master, at(2.1 + s * 0.42), 660 + s * 35, 0.12);
+          scheduleTone(ctx, master, at(4.7), 0.9, 440, 'sine', 0.12);
+        } else if (cfg.preset === 'pouso') {
+          scheduleWhoosh(ctx, master, at(0.08), Math.min(0.9, baseDur * 0.45), 240, 820, 0.14);
+          [0.35, 0.52, 0.68].forEach((frac, i) => scheduleClick(ctx, master, at(baseDur * frac), 680 + i * 70, 0.10));
+          scheduleTone(ctx, master, at(baseDur * 0.82), 0.65, 440, 'sine', 0.11);
+        } else if (cfg.preset === 'rapida') {
+          scheduleWhoosh(ctx, master, at(0.02), 0.36, 300, 1100, 0.16);
+          scheduleClick(ctx, master, at(0.38), 880, 0.13);
+        } else if (cfg.preset === 'separador') {
+          [0.08, 0.30, 0.52].forEach((ts, i) => scheduleTone(ctx, master, at(ts), 0.26, [587.33, 739.99, 880][i], 'sine', 0.13));
+        } else if (cfg.preset === 'encerramento') {
+          scheduleWhoosh(ctx, master, at(0.1), 0.8, 260, 720, 0.10);
+          [0.9, 1.12, 1.34].forEach((ts, i) => scheduleTone(ctx, master, at(ts), 0.30, [587.33, 739.99, 880][i], 'sine', 0.11));
+        } else if (cfg.preset === 'signo') {
+          scheduleWhoosh(ctx, master, at(0.06), 0.65, 280, 880, 0.12);
+          scheduleTone(ctx, master, at(0.85), 0.45, 587.33, 'sine', 0.10);
+          scheduleClick(ctx, master, at(1.25), 820, 0.10);
+        } else if (cfg.preset === 'loop') {
+          scheduleTone(ctx, master, at(0.2), 0.6, 293.66, 'sine', 0.08);
+        }
+      }
+
+      function startPreviewAudio(offsetSec) {
+        stopPreviewAudio();
+        if (soundState.profile === 'mudo' || soundState.volume <= 0.001) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        try {
+          previewAudioCtx = new AC();
+          scheduleBrandSoundscape(previewAudioCtx, previewAudioCtx.destination, state, offsetSec || 0, previewAudioCtx.currentTime + 0.02);
+        } catch (e) {}
+      }
+
+      function audioBufferToWavBlob(audioBuffer) {
+        const numCh = audioBuffer.numberOfChannels;
+        const sr = audioBuffer.sampleRate;
+        const len = audioBuffer.length;
+        const dataSize = len * numCh * 2;
+        const buf = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buf);
+        const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+        writeStr(0, 'RIFF'); view.setUint32(4, 36 + dataSize, true); writeStr(8, 'WAVE');
+        writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+        view.setUint16(22, numCh, true); view.setUint32(24, sr, true);
+        view.setUint32(28, sr * numCh * 2, true); view.setUint16(32, numCh * 2, true); view.setUint16(34, 16, true);
+        writeStr(36, 'data'); view.setUint32(40, dataSize, true);
+        const channels = [];
+        for (let ch = 0; ch < numCh; ch++) channels.push(audioBuffer.getChannelData(ch));
+        let pos = 44;
+        for (let i = 0; i < len; i++) {
+          for (let ch = 0; ch < numCh; ch++) {
+            const sample = Math.max(-1, Math.min(1, channels[ch][i]));
+            view.setInt16(pos, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
+            pos += 2;
+          }
+        }
+        return new Blob([buf], { type: 'audio/wav' });
+      }
+
+      async function exportAudioWav() {
+        if (soundState.profile === 'mudo') {
+          showStatus('Ative o perfil Observatório ou Cliques para exportar a trilha de áudio.', true);
+          return;
+        }
+        const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        if (!OAC) {
+          showStatus('OfflineAudioContext não suportado neste navegador.', true);
+          return;
+        }
+        const totalDur = Math.max(0.6, getTotalDuration(state));
+        const sr = 44100;
+        const offCtx = new OAC(2, Math.ceil(totalDur * sr), sr);
+        scheduleBrandSoundscape(offCtx, offCtx.destination, state, 0, 0.01);
+        const rendered = await offCtx.startRendering();
+        const wavBlob = audioBufferToWavBlob(rendered);
+        const fname = buildFilenameBase(getCurrentFormat(), state) + '-' + soundState.profile + '.wav';
+        triggerDownload(wavBlob, fname);
+        showStatus('Trilha de áudio exportada: ' + fname, false);
+      }
 
       // =========================================================================
       // 1. PALETAS OFICIAIS (MODO ESCURO E MODO CLARO — PALETA IRMÃ)
@@ -5083,7 +5326,24 @@
         // Renderiza o primeiro quadro limpo antes de abrir a gravação
         renderFrameToCanvas(offCtx, fmt, 0, snapCfg);
 
-        const stream = offCanvas.captureStream(fps);
+        const videoStream = offCanvas.captureStream(fps);
+        let exportAudioCtx = null;
+        let stream = videoStream;
+        const includeAudio = soundState.profile !== 'mudo' && soundState.volume > 0.001 && !isMp4;
+        if (includeAudio) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) {
+            try {
+              exportAudioCtx = new AC();
+              const audioDest = exportAudioCtx.createMediaStreamDestination();
+              scheduleBrandSoundscape(exportAudioCtx, audioDest, snapCfg, 0, exportAudioCtx.currentTime + 0.04);
+              stream = new MediaStream([...videoStream.getVideoTracks(), ...audioDest.stream.getAudioTracks()]);
+            } catch (e) {
+              if (exportAudioCtx) { try { exportAudioCtx.close(); } catch (_) {} exportAudioCtx = null; }
+              stream = videoStream;
+            }
+          }
+        }
         const bitrate = fmt.w * fmt.h >= 1500000 ? 14000000 : 10000000;
         const options = { videoBitsPerSecond: bitrate };
         if (mimeType) options.mimeType = mimeType;
@@ -5092,6 +5352,8 @@
         try {
           recorder = new MediaRecorder(stream, options);
         } catch (err) {
+          // Graceful fallback to video-only if browser rejects combined audio+video codec
+          stream = videoStream;
           recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
         }
 
@@ -5908,6 +6170,69 @@
         drawPreviewFrame();
         window.requestAnimationFrame(animationLoop);
       });
+
+      // Sincronização dos controles de som na prévia e na aba Exportar
+      function syncSoundUI() {
+        const lblMap = { observatorio: 'Som: Observatório', mecanico: 'Som: Cliques', mudo: 'Sem som' };
+        const iconEl = document.getElementById('soundToggleIcon');
+        const lblEl = document.getElementById('soundToggleLabel');
+        const btnEl = document.getElementById('soundToggleBtn');
+        if (iconEl) iconEl.textContent = soundState.profile === 'mudo' ? '🔇' : '🔊';
+        if (lblEl) lblEl.textContent = lblMap[soundState.profile] || 'Som';
+        if (btnEl) btnEl.setAttribute('aria-pressed', String(soundState.profile !== 'mudo'));
+        document.querySelectorAll('[data-sound]').forEach((b) => {
+          const on = b.getAttribute('data-sound') === soundState.profile;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        const volLbl = document.getElementById('soundVolVal');
+        if (volLbl) volLbl.textContent = Math.round(soundState.volume * 100) + '%';
+      }
+
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      if (soundToggleBtn) {
+        soundToggleBtn.addEventListener('click', () => {
+          const order = ['observatorio', 'mecanico', 'mudo'];
+          soundState.profile = order[(order.indexOf(soundState.profile) + 1) % order.length];
+          syncSoundUI();
+          if (soundState.profile === 'mudo') stopPreviewAudio();
+          else if (state.isPlaying) startPreviewAudio(state.currentTime || 0);
+        });
+      }
+      document.querySelectorAll('[data-sound]').forEach((b) => {
+        b.addEventListener('click', () => {
+          soundState.profile = b.getAttribute('data-sound');
+          syncSoundUI();
+          if (soundState.profile === 'mudo') stopPreviewAudio();
+          else if (state.isPlaying) startPreviewAudio(state.currentTime || 0);
+        });
+      });
+      const soundVolInput = document.getElementById('soundVolInput');
+      if (soundVolInput) {
+        soundVolInput.addEventListener('input', () => {
+          soundState.volume = Number(soundVolInput.value) / 100;
+          syncSoundUI();
+        });
+      }
+      const exportWavBtn = document.getElementById('exportWavBtn');
+      if (exportWavBtn) {
+        exportWavBtn.addEventListener('click', () => { exportAudioWav(); });
+      }
+      dom.playPauseBtn.addEventListener('click', () => {
+        setTimeout(() => {
+          if (state.isPlaying) startPreviewAudio(state.currentTime || 0);
+          else stopPreviewAudio();
+        }, 10);
+      });
+      dom.restartBtn.addEventListener('click', () => {
+        setTimeout(() => {
+          if (state.isPlaying) startPreviewAudio(0);
+          else stopPreviewAudio();
+        }, 10);
+      });
+      window.addEventListener('beforeunload', stopPreviewAudio);
+      syncSoundUI();
+
     })();
   </script>
 </body>

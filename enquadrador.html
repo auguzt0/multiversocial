@@ -68,6 +68,7 @@
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
+        <span id="saveBadge" class="hidden sm:inline font-mono-mv text-[10px] mv-muted">Salvo localmente</span>
         <button id="themeBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md font-mono-mv text-[10px] uppercase tracking-[0.08em]" aria-label="Alternar entre modo escuro e claro">Escuro / Claro</button>
       </div>
     </div>
@@ -102,11 +103,13 @@
 
         <div>
           <span class="block mv-kicker mb-1.5">Formato de saída</span>
-          <div class="grid grid-cols-4 gap-1.5" role="group" aria-label="Formato de saída">
-            <button type="button" data-fmt="4x5" aria-pressed="true" class="mv-choice is-active py-1.5 rounded font-mono-mv text-[10px]">4:5</button>
-            <button type="button" data-fmt="1x1" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">1:1</button>
-            <button type="button" data-fmt="16x9" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">16:9</button>
-            <button type="button" data-fmt="191x1" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">1.91:1</button>
+          <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Formato de saída">
+            <button type="button" data-fmt="4x5" aria-pressed="true" class="mv-choice is-active py-1.5 rounded font-mono-mv text-[10px]">4:5 Feed</button>
+            <button type="button" data-fmt="1x1" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">1:1 Quad.</button>
+            <button type="button" data-fmt="9x16" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">9:16 Story</button>
+            <button type="button" data-fmt="16x9" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">16:9 Vídeo</button>
+            <button type="button" data-fmt="191x1" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">1.91:1 Card</button>
+            <button type="button" data-fmt="email" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">Faixa E-mail</button>
           </div>
         </div>
 
@@ -240,6 +243,18 @@
             <span>Grade de pontos 24px na margem</span>
           </label>
         </div>
+      
+          <div class="pt-3 border-t mv-border flex flex-col gap-2">
+            <span class="mv-kicker">Projeto local (sem cadastro)</span>
+            <p class="text-[11px] mv-muted leading-relaxed">Seu rascunho salva automaticamente neste navegador. Exporte em <code>.json</code> para abrir em outro aparelho.</p>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="saveJsonBtn" type="button" class="mv-btn-ghost py-1.5 px-2 rounded text-[11px]">Salvar .json</button>
+              <button id="loadJsonBtn" type="button" class="mv-btn-ghost py-1.5 px-2 rounded text-[11px]">Abrir .json</button>
+              <button id="resetProjBtn" type="button" class="mv-btn-ghost py-1.5 px-2 rounded text-[11px]">Restaurar</button>
+            </div>
+            <input id="loadJsonInput" type="file" accept="application/json,.json" class="hidden" />
+          </div>
+
       </aside>
     </div>
   </main>
@@ -249,7 +264,7 @@
   <script>
     (function () {
       'use strict';
-      const FMTS = { '4x5': [1080, 1350], '1x1': [1080, 1080], '16x9': [1920, 1080], '191x1': [1200, 628] };
+      const FMTS = { '4x5': [1080, 1350], '1x1': [1080, 1080], '9x16': [1080, 1920], '16x9': [1920, 1080], '191x1': [1200, 628], 'email': [1200, 144] };
       const PAL = {
         escuro: { bg: '#080C16', surface: '#0E1424', ink: '#E9E7E1', accent: '#E0A15C', obs: '#8FB4DE', line: '#1E2538', muted: '#8A93A5', grid: '#22304A' },
         claro:  { bg: '#F4F1EA', surface: '#ECE8DE', ink: '#10141F', accent: '#B96F2E', obs: '#3E6B9E', line: '#D4CEBF', muted: '#5B6374', grid: '#DCD6C8' },
@@ -756,6 +771,23 @@
         const boxX = pad, boxY = pad + topTitleH;
         const boxW = W - pad * 2, boxH = H - pad * 2 - topTitleH - creditH;
 
+                if (st.fmt === 'email') {
+          document.getElementById('fmtInfo').textContent = '1200 × 144 (600×72 @2x) · Faixa de E-mail';
+          ctx.fillStyle = p.bg; ctx.fillRect(0, 0, W, H);
+          if (document.getElementById('gridChk').checked) { ctx.fillStyle = getGridPattern(st.mode); ctx.fillRect(0, 0, W, H); }
+          ctx.strokeStyle = p.line; ctx.lineWidth = 2; ctx.strokeRect(1, 1, W - 2, H - 2);
+          const mVal = markVal !== 'none' ? markVal : 'var:oficial';
+          drawBrandMarkCanvas(ctx, mVal, 94, H / 2, 112, p);
+          ctx.fillStyle = p.accent; ctx.beginPath(); ctx.arc(182, H / 2, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.font = '500 28px "IBM Plex Mono", monospace'; ctx.fillStyle = p.ink;
+          ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          ctx.fillText('MVS', 204, H / 2);
+          const subT = titleTxt || 'multiversocial.blog';
+          ctx.font = '400 26px "Newsreader", Georgia, serif'; ctx.fillStyle = p.obs;
+          ctx.textAlign = 'right'; ctx.fillText(subT, W - 44, H / 2);
+          drawFreeElementsCanvas(ctx, st.extras, W, H, 0.45, p, Boolean(isExport));
+          return;
+        }
         document.getElementById('fmtInfo').textContent = W + ' × ' + H + ' · Sem borda arredondada';
         document.getElementById('zoomVal').textContent = document.getElementById('zoomIn').value + '%';
 
@@ -825,7 +857,7 @@
         drawFreeElementsCanvas(ctx, st.extras, W, H, Math.min(W, H) / 1080, p, Boolean(isExport));
       }
 
-      function scheduleDraw() { if (!rafId) rafId = requestAnimationFrame(draw); }
+      function scheduleDraw() { if (!rafId) rafId = requestAnimationFrame(() => draw(false)); if (typeof queueAutoSave === 'function') queueAutoSave(); }
 
       function loadFile(f) {
         if (!f) return;
@@ -907,6 +939,69 @@
           showToast('PNG enquadrado exportado');
         }, 'image/png');
       });
+      
+      const STORAGE_KEY = 'mv-proj-enquadrador-v1';
+      let saveTimer = null;
+      const saveBadge = document.getElementById('saveBadge');
+      function exportEnqProj() {
+        return {
+          tool: 'multiversocial-enquadrador', version: 1,
+          fmt: st.fmt, mode: st.mode,
+          fit: document.getElementById('fitSel').value,
+          frameStyle: document.getElementById('frameStyleSel').value,
+          zoom: document.getElementById('zoomIn').value,
+          title: document.getElementById('titleIn').value,
+          kind: document.getElementById('kindIn').value,
+          credit: document.getElementById('creditIn').value,
+          mark: document.getElementById('markSel').value,
+          markPos: document.getElementById('markPosSel').value,
+          markSize: document.getElementById('markSizeIn').value,
+          cross: document.getElementById('crossChk').checked,
+          grid: document.getElementById('gridChk').checked,
+          extras: st.extras || [],
+        };
+      }
+      function loadEnqProj(d) {
+        if (!d || typeof d !== 'object') return false;
+        if (d.fmt && FMTS[d.fmt]) { st.fmt = d.fmt; document.querySelectorAll('[data-fmt]').forEach(x => { const on = x.dataset.fmt === st.fmt; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', String(on)); }); }
+        [['fitSel','fit'],['frameStyleSel','frameStyle'],['zoomIn','zoom'],['titleIn','title'],['kindIn','kind'],['creditIn','credit'],['markSel','mark'],['markPosSel','markPos'],['markSizeIn','markSize']].forEach(([id, k]) => {
+          if (d[k] != null) document.getElementById(id).value = d[k];
+        });
+        if (typeof d.cross === 'boolean') document.getElementById('crossChk').checked = d.cross;
+        if (typeof d.grid === 'boolean') document.getElementById('gridChk').checked = d.grid;
+        if (Array.isArray(d.extras)) st.extras = d.extras.slice(0, 12);
+        return true;
+      }
+      function queueAutoSave() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(exportEnqProj())); if (saveBadge) saveBadge.textContent = 'Salvo localmente'; } catch (err) {}
+        }, 450);
+      }
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) loadEnqProj(JSON.parse(raw)); } catch (err) {}
+      document.getElementById('saveJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(exportEnqProj(), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url; a.download = 'mv-enquadrador-projeto.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('Projeto .json salvo');
+      });
+      document.getElementById('loadJsonBtn').addEventListener('click', () => document.getElementById('loadJsonInput').click());
+      document.getElementById('loadJsonInput').addEventListener('change', ev => {
+        const f = ev.target.files && ev.target.files[0]; if (!f || f.size > 5 * 1024 * 1024) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try { if (loadEnqProj(JSON.parse(r.result))) { freeCtrl.refreshUI(); draw(false); queueAutoSave(); showToast('Projeto carregado'); } else showToast('Arquivo inválido.'); }
+          catch (err) { showToast('Erro ao ler .json.'); }
+        };
+        r.readAsText(f); ev.target.value = '';
+      });
+      document.getElementById('resetProjBtn').addEventListener('click', () => {
+        st.extras = []; st.panX = 0; st.panY = 0; document.getElementById('zoomIn').value = 100;
+        try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+        freeCtrl.refreshUI(); draw(false); showToast('Configuração restaurada');
+      });
+
+      freeCtrl.refreshUI();
       window.addEventListener('load', () => { if (document.fonts) document.fonts.ready.then(() => draw(false)); else draw(false); });
     })();
   </script>

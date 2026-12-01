@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="escuro">
 <head>
-  <title>Estúdio de Carrosséis · Multiversocial</title>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
@@ -9,6 +8,8 @@
   <meta property="og:image" content="https://marca.multiversocial.blog/og-marca.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://marca.multiversocial.blog/og-marca.png" />
+  <title>Estúdio de Carrosséis · Multiversocial</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%22-36%20-36%2072%2072%22%3E%3Crect%20x%3D%22-400%22%20y%3D%22-400%22%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22%23080C16%22/%3E%3Cg%20transform%3D%22rotate%28-22%29%22%3E%3Ccircle%20cx%3D%22-14%22%20cy%3D%220%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%238FB4DE%22%20stroke-width%3D%223.5%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%2212%22%20fill%3D%22%23080C16%22%20stroke%3D%22%23E9E7E1%22%20stroke-width%3D%223.5%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%220%22%20r%3D%2212%22%20fill%3D%22%23E9E7E1%22/%3E%3Ccircle%20cx%3D%22-24%22%20cy%3D%22-12%22%20r%3D%224.5%22%20fill%3D%22%23E0A15C%22/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
@@ -40,6 +41,9 @@
     .mv-choice { background: var(--bg); border: 1px solid var(--border); color: var(--muted); transition: border-color 120ms, color 120ms; min-height: 36px; }
     .mv-choice:hover { border-color: var(--obs); color: var(--ink); }
     .mv-choice.is-active { border-color: var(--accent); color: var(--ink); }
+    .mv-tab { border-bottom: 2px solid transparent; color: var(--muted); min-height: 40px; transition: color 120ms, border-color 120ms; }
+    .mv-tab:hover { color: var(--ink); }
+    .mv-tab.is-active { color: var(--ink); border-bottom-color: var(--accent); }
     .mv-btn-primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); transition: opacity 120ms; min-height: 38px; }
     .mv-btn-primary:hover:not(:disabled) { opacity: 0.9; }
     .mv-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -51,7 +55,6 @@
     .mv-toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; transition: opacity 180ms, transform 180ms; z-index: 60; }
     .mv-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%22-36%20-36%2072%2072%22%3E%3Crect%20x%3D%22-400%22%20y%3D%22-400%22%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22%23080C16%22/%3E%3Cg%20transform%3D%22rotate%28-22%29%22%3E%3Ccircle%20cx%3D%22-14%22%20cy%3D%220%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%238FB4DE%22%20stroke-width%3D%223.5%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%2212%22%20fill%3D%22%23080C16%22%20stroke%3D%22%23E9E7E1%22%20stroke-width%3D%223.5%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%220%22%20r%3D%2212%22%20fill%3D%22%23E9E7E1%22/%3E%3Ccircle%20cx%3D%22-24%22%20cy%3D%22-12%22%20r%3D%224.5%22%20fill%3D%22%23E0A15C%22/%3E%3C/g%3E%3C/svg%3E" />
 </head>
 <body class="min-h-screen mv-bg mv-ink">
   <header class="sticky top-0 z-30 border-b mv-border mv-bg">
@@ -64,10 +67,11 @@
         </svg>
         <div class="flex items-baseline gap-2 min-w-0">
           <h1 class="font-serif-mv text-base sm:text-lg font-normal mv-ink truncate">Estúdio de Carrosséis</h1>
-          <span class="hidden md:inline font-mono-mv text-[10px] mv-muted">6 Layouts · Símbolos e Signos · Liberdade Editorial</span>
+          <span class="hidden md:inline font-mono-mv text-[10px] mv-muted">PDF LinkedIn · Foto Documental · Elementos Livres</span>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
+        <span id="saveBadge" class="hidden sm:inline font-mono-mv text-[10px] mv-muted">Salvo localmente</span>
         <button id="themeBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md font-mono-mv text-[10px] uppercase tracking-[0.08em]" aria-label="Alternar entre modo escuro e claro">Escuro / Claro</button>
       </div>
     </div>
@@ -75,114 +79,118 @@
   <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3 lg:py-4 lg:h-[calc(100vh-56px)] lg:overflow-hidden">
     <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_420px] lg:grid-rows-[minmax(0,1fr)] gap-4 items-start lg:items-stretch lg:h-full lg:min-h-0">
       <section class="sticky top-12 z-20 lg:static mv-bg pb-2 lg:pb-0 lg:h-full lg:min-h-0 lg:overflow-hidden">
-        <div class="mv-surface border mv-border rounded-lg p-3 sm:p-4 flex flex-col gap-3 lg:h-full lg:min-h-0 lg:overflow-hidden">
+        <div class="mv-surface border mv-border rounded-lg p-3 sm:p-4 flex flex-col gap-2.5 lg:h-full lg:min-h-0 lg:overflow-hidden">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
-              <button id="prevSlideBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded text-xs" aria-label="Slide anterior">←</button>
-              <span id="slideCounter" class="font-mono-mv text-xs mv-obs px-2">Slide 1 / 4</span>
-              <button id="nextSlideBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded text-xs" aria-label="Próximo slide">→</button>
+              <button id="prevSlideBtn" type="button" class="mv-btn-ghost px-3 py-1 rounded text-xs" aria-label="Slide anterior">←</button>
+              <span id="slideCounter" class="font-mono-mv text-xs mv-obs px-1.5">Slide 1 / 4</span>
+              <button id="nextSlideBtn" type="button" class="mv-btn-ghost px-3 py-1 rounded text-xs" aria-label="Próximo slide">→</button>
             </div>
-            <div id="slideDots" class="flex items-center gap-1.5 overflow-x-auto mv-scroll" role="tablist" aria-label="Selecionar slide"></div>
-            <span id="coverWarn" class="hidden font-mono-mv text-[10px] px-2 py-0.5 rounded border" style="border-color:var(--warn); color:var(--warn);">Capa acima de 4 palavras</span>
+            <div id="slideDots" class="flex items-center gap-1 overflow-x-auto mv-scroll" role="tablist" aria-label="Selecionar slide"></div>
+            <span id="coverWarn" class="hidden font-mono-mv text-[10px] px-2 py-0.5 rounded border" style="border-color:var(--warn); color:var(--warn);">Capa &gt; 4 palavras</span>
           </div>
-          <div class="w-full h-[32vh] min-h-[190px] max-h-[280px] lg:max-h-none lg:h-auto lg:flex-1 lg:min-h-0 mv-backdrop border mv-border rounded-md p-3 flex items-center justify-center overflow-hidden">
+          <div class="w-full h-[31vh] min-h-[188px] max-h-[270px] lg:max-h-none lg:h-auto lg:flex-1 lg:min-h-0 mv-backdrop border mv-border rounded-md p-3 flex items-center justify-center overflow-hidden">
             <canvas id="slideCanvas" width="1080" height="1350" class="max-w-full max-h-full block border mv-border touch-none cursor-default" aria-label="Prévia do slide atual"></canvas>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-mono-mv text-[10px] mv-muted">MVS só na capa · Símbolos e signos por slide · Alt + ←/→ navega</span>
-            <div class="flex gap-2">
-              <button id="dlOneBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md text-xs font-medium">Baixar Slide</button>
-              <button id="dlAllBtn" type="button" class="mv-btn-primary px-3.5 py-1.5 rounded-md text-xs font-semibold">Baixar Todos (PNG)</button>
+            <span id="fmtBadge" class="font-mono-mv text-[10px] mv-muted">1080 × 1350 · 4:5 · Alt + ←/→</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="dlOneBtn" type="button" class="mv-btn-ghost px-2.5 py-1.5 rounded-md text-xs font-medium">PNG Slide</button>
+              <button id="dlAllBtn" type="button" class="mv-btn-ghost px-2.5 py-1.5 rounded-md text-xs font-medium">Todos PNG</button>
+              <button id="dlPdfBtn" type="button" class="mv-btn-primary px-3.5 py-1.5 rounded-md text-xs font-semibold">Exportar PDF (LinkedIn)</button>
             </div>
           </div>
         </div>
       </section>
 
-      <aside class="mv-surface border mv-border rounded-lg p-4 flex flex-col gap-3.5 lg:h-full lg:min-h-0 lg:overflow-y-auto mv-scroll">
-        <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Formato do carrossel">
-          <button type="button" data-fmt="4x5" aria-pressed="true" class="mv-choice is-active py-1.5 rounded font-mono-mv text-xs">4:5 (1080×1350)</button>
-          <button type="button" data-fmt="1x1" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-xs">1:1 (1080×1080)</button>
+      <aside class="mv-surface border mv-border rounded-lg flex flex-col lg:h-full lg:min-h-0 overflow-hidden">
+        <div class="grid grid-cols-3 border-b mv-border shrink-0" role="tablist" aria-label="Seções do editor">
+          <button type="button" data-tab="conteudo" role="tab" aria-selected="true" class="mv-tab is-active font-mono-mv text-[10px] uppercase tracking-[0.1em]">1. Conteúdo</button>
+          <button type="button" data-tab="elementos" role="tab" aria-selected="false" class="mv-tab font-mono-mv text-[10px] uppercase tracking-[0.1em]">2. Elementos</button>
+          <button type="button" data-tab="projeto" role="tab" aria-selected="false" class="mv-tab font-mono-mv text-[10px] uppercase tracking-[0.1em]">3. Formato</button>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label for="seriesIn" class="block mv-kicker mb-1">Série</label>
-            <input id="seriesIn" type="text" value="RASCUNHO #3" maxlength="32" class="mv-input w-full px-2.5 py-2 rounded-md font-mono-mv text-xs" />
-          </div>
-          <div>
-            <label for="mvsIn" class="block mv-kicker mb-1">Código MVS (só capa)</label>
-            <input id="mvsIn" type="text" value="MVS 0007" maxlength="16" class="mv-input w-full px-2.5 py-2 rounded-md font-mono-mv text-xs" />
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between pt-2 border-t mv-border gap-1.5">
-          <span class="mv-kicker">Slide atual</span>
-          <div class="flex gap-1">
-            <button id="moveUpBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-xs" title="Mover antes">↑</button>
-            <button id="moveDnBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-xs" title="Mover depois">↓</button>
-            <button id="dupSlideBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-[11px]">Duplicar</button>
-            <button id="addSlideBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-[11px]">+ Slide</button>
-            <button id="delSlideBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-[11px]">Remover</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label for="sTypeSel" class="block mv-kicker mb-1">Layout do slide</label>
-            <select id="sTypeSel" class="mv-select w-full px-2 py-2 rounded-md text-xs">
-              <option value="capa">Capa (até 4 palavras + MVS)</option>
-              <option value="interno">Página interna (texto corrido)</option>
-              <option value="lista">Lista numerada (1 por linha)</option>
-              <option value="destaque">Dado / Número em destaque</option>
-              <option value="citacao">Citação editorial</option>
-              <option value="encerramento">Encerramento em convite</option>
-            </select>
-          </div>
-          <div>
-            <label for="sAlignSel" class="block mv-kicker mb-1">Alinhamento</label>
-            <select id="sAlignSel" class="mv-select w-full px-2 py-2 rounded-md text-xs">
-              <option value="left">Esquerda (Editorial)</option>
-              <option value="center">Centralizado</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <label for="sTitleIn" class="mv-kicker">Título / Número / Frase</label>
-            <span id="titleCount" class="font-mono-mv text-[10px] mv-muted"></span>
-          </div>
-          <input id="sTitleIn" type="text" maxlength="180" class="mv-input w-full px-2.5 py-2 rounded-md text-xs" />
-        </div>
-
-        <div>
-          <label for="sBodyIn" class="block mv-kicker mb-1">Corpo / Itens (1 por linha na Lista) / Autoria</label>
-          <textarea id="sBodyIn" rows="4" maxlength="550" class="mv-input w-full px-2.5 py-2 rounded-md text-xs leading-relaxed"></textarea>
-        </div>
-
-        <div class="pt-2 border-t mv-border flex flex-col gap-2">
-          <span class="mv-kicker">Símbolo ou signo neste slide</span>
-          <div class="grid grid-cols-2 gap-2">
-            <select id="sMarkSel" class="mv-select w-full px-2 py-2 rounded-md text-xs"></select>
-            <select id="sMarkPosSel" class="mv-select w-full px-2 py-2 rounded-md text-xs">
-              <option value="top-right">Topo direito</option>
-              <option value="above-title">Acima do título</option>
-              <option value="footer">Rodapé</option>
-            </select>
-          </div>
-          <div class="grid grid-cols-2 gap-2 items-center">
-            <div class="flex items-center gap-2">
-              <span class="font-mono-mv text-[10px] mv-muted">Escala</span>
-              <input id="sMarkSizeIn" type="range" min="44" max="220" value="110" class="w-full" style="accent-color:var(--accent);" />
+        <div class="p-4 flex flex-col gap-3.5 lg:flex-1 lg:min-h-0 lg:overflow-y-auto mv-scroll">
+          <!-- TAB 1: CONTEÚDO -->
+          <div data-panel="conteudo" class="flex flex-col gap-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="mv-kicker">Gerenciar slides</span>
+              <div class="flex gap-1">
+                <button id="moveUpBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-xs" title="Mover antes">↑</button>
+                <button id="moveDnBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-xs" title="Mover depois">↓</button>
+                <button id="dupSlideBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-[11px]">Duplicar</button>
+                <button id="addSlideBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-[11px]">+ Slide</button>
+                <button id="delSlideBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-[11px]">Remover</button>
+              </div>
             </div>
-            <select id="sGridSel" class="mv-select w-full px-2 py-1.5 rounded-md text-[11px]">
-              <option value="auto">Grade: Padrão da marca</option>
-              <option value="on">Grade: Sempre ligada</option>
-              <option value="off">Grade: Desligada</option>
-            </select>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="sTypeSel" class="block mv-kicker mb-1">Layout do slide</label>
+                <select id="sTypeSel" class="mv-select w-full px-2 py-2 rounded-md text-xs">
+                  <option value="capa">Capa (até 4 palavras + MVS)</option>
+                  <option value="interno">Página interna (texto)</option>
+                  <option value="lista">Lista numerada</option>
+                  <option value="destaque">Dado em destaque</option>
+                  <option value="imagem">Foto documental (Lei 4)</option>
+                  <option value="citacao">Citação editorial</option>
+                  <option value="encerramento">Encerramento em convite</option>
+                </select>
+              </div>
+              <div>
+                <label for="sAlignSel" class="block mv-kicker mb-1">Alinhamento</label>
+                <select id="sAlignSel" class="mv-select w-full px-2 py-2 rounded-md text-xs">
+                  <option value="left">Esquerda (Editorial)</option>
+                  <option value="center">Centralizado</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="sTitleIn" class="mv-kicker">Título / Número / Frase</label>
+                <span id="titleCount" class="font-mono-mv text-[10px] mv-muted"></span>
+              </div>
+              <input id="sTitleIn" type="text" maxlength="180" class="mv-input w-full px-2.5 py-2 rounded-md text-xs" />
+            </div>
+
+            <div>
+              <label for="sBodyIn" class="block mv-kicker mb-1">Corpo / Itens (1 por linha) / Crédito da foto</label>
+              <textarea id="sBodyIn" rows="4" maxlength="550" class="mv-input w-full px-2.5 py-2 rounded-md text-xs leading-relaxed"></textarea>
+            </div>
+
+            <!-- Foto documental controls (shown when layout === 'imagem') -->
+            <div id="slideImgBox" class="hidden p-3 rounded-md mv-bg border mv-border flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="mv-kicker">Foto do slide (ou cole com Ctrl+V)</span>
+                <button id="clearSlideImgBtn" type="button" class="mv-btn-ghost px-2 py-0.5 rounded text-[10px]">Limpar foto</button>
+              </div>
+              <input id="slideImgIn" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="mv-input w-full px-2 py-1.5 rounded text-xs" />
+              <select id="slideImgFitSel" class="mv-select w-full px-2 py-1.5 rounded text-xs">
+                <option value="cover">Preencher retângulo (Lei 4)</option>
+                <option value="contain">Conter imagem inteira</option>
+              </select>
+            </div>
           </div>
-        </div>
-      
+
+          <!-- TAB 2: ELEMENTOS -->
+          <div data-panel="elementos" class="hidden flex flex-col gap-3.5">
+            <div class="flex flex-col gap-2">
+              <span class="mv-kicker">Símbolo padrão deste slide</span>
+              <div class="grid grid-cols-2 gap-2">
+                <select id="sMarkSel" class="mv-select w-full px-2 py-2 rounded-md text-xs"></select>
+                <select id="sMarkPosSel" class="mv-select w-full px-2 py-2 rounded-md text-xs">
+                  <option value="top-right">Topo direito</option>
+                  <option value="above-title">Acima do título</option>
+                  <option value="footer">Rodapé</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="font-mono-mv text-[10px] mv-muted shrink-0">Tamanho</span>
+                <input id="sMarkSizeIn" type="range" min="44" max="220" value="110" class="w-full" style="accent-color:var(--accent);" />
+              </div>
+            </div>
+
         <div class="pt-3 border-t mv-border flex flex-col gap-2.5">
           <div class="flex items-center justify-between gap-2">
             <span class="mv-kicker">Elementos livres (arraste no palco)</span>
@@ -241,6 +249,54 @@
           </div>
         </div>
 
+          </div>
+
+          <!-- TAB 3: FORMATO & PROJETO -->
+          <div data-panel="projeto" class="hidden flex flex-col gap-3.5">
+            <div>
+              <span class="block mv-kicker mb-1.5">Formato / Capa rápida</span>
+              <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Formato do carrossel">
+                <button type="button" data-fmt="4x5" aria-pressed="true" class="mv-choice is-active py-1.5 rounded font-mono-mv text-[10px]">4:5 Feed</button>
+                <button type="button" data-fmt="1x1" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">1:1 Quad.</button>
+                <button type="button" data-fmt="9x16" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">9:16 Story</button>
+                <button type="button" data-fmt="16x9" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">16:9 YouTube</button>
+                <button type="button" data-fmt="191x1" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px] col-span-2">1.91:1 Card Blog/LI</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="seriesIn" class="block mv-kicker mb-1">Série</label>
+                <input id="seriesIn" type="text" value="RASCUNHO #3" maxlength="32" class="mv-input w-full px-2.5 py-2 rounded-md font-mono-mv text-xs" />
+              </div>
+              <div>
+                <label for="mvsIn" class="block mv-kicker mb-1">Código MVS (só capa)</label>
+                <input id="mvsIn" type="text" value="MVS 0007" maxlength="16" class="mv-input w-full px-2.5 py-2 rounded-md font-mono-mv text-xs" />
+              </div>
+            </div>
+
+            <div>
+              <label for="sGridSel" class="block mv-kicker mb-1">Grade 24px neste slide</label>
+              <select id="sGridSel" class="mv-select w-full px-2 py-2 rounded-md text-xs">
+                <option value="auto">Padrão da marca (limpo em internas)</option>
+                <option value="on">Sempre ligada</option>
+                <option value="off">Desligada</option>
+              </select>
+            </div>
+
+          <div class="pt-3 border-t mv-border flex flex-col gap-2">
+            <span class="mv-kicker">Projeto local (sem cadastro)</span>
+            <p class="text-[11px] mv-muted leading-relaxed">Seu rascunho salva automaticamente neste navegador. Exporte em <code>.json</code> para abrir em outro aparelho.</p>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="saveJsonBtn" type="button" class="mv-btn-ghost py-1.5 px-2 rounded text-[11px]">Salvar .json</button>
+              <button id="loadJsonBtn" type="button" class="mv-btn-ghost py-1.5 px-2 rounded text-[11px]">Abrir .json</button>
+              <button id="resetProjBtn" type="button" class="mv-btn-ghost py-1.5 px-2 rounded text-[11px]">Restaurar</button>
+            </div>
+            <input id="loadJsonInput" type="file" accept="application/json,.json" class="hidden" />
+          </div>
+
+          </div>
+        </div>
       </aside>
     </div>
   </main>
@@ -250,16 +306,26 @@
   <script>
     (function () {
       'use strict';
+      const STORAGE_KEY = 'mv-proj-carrossel-v1';
+      const FMTS = {
+        '4x5': [1080, 1350, '4:5'], '1x1': [1080, 1080, '1:1'],
+        '9x16': [1080, 1920, '9:16'], '16x9': [1920, 1080, '16:9'], '191x1': [1200, 628, '1.91:1']
+      };
       const PAL = {
         escuro: { bg: '#080C16', surface: '#0E1424', ink: '#E9E7E1', accent: '#E0A15C', obs: '#8FB4DE', line: '#1E2538', sec: '#A8B0C0', muted: '#8A93A5', grid: '#22304A' },
         claro:  { bg: '#F4F1EA', surface: '#ECE8DE', ink: '#10141F', accent: '#B96F2E', obs: '#3E6B9E', line: '#D4CEBF', sec: '#4B5263', muted: '#5B6374', grid: '#DCD6C8' },
       };
-      const slides = [
-        { type: 'capa', align: 'left', mark: 'var:oficial', markPos: 'top-right', markSize: 150, grid: 'auto', title: 'O espaço entre as coisas', body: 'Aprendendo a explorar os mundos que só o Humano revela.' },
-        { type: 'interno', align: 'left', mark: 'none', markPos: 'top-right', markSize: 90, grid: 'auto', title: 'Nem tudo precisa chegar pronto', body: 'Às vezes, uma ideia cresce no intervalo entre o que já sabemos e o que ainda aprendemos a nomear. É nesse espaço que as perguntas ganham forma.' },
-        { type: 'lista', align: 'left', mark: 'sign:bussola', markPos: 'top-right', markSize: 92, grid: 'auto', title: 'Três sinais de leitura atenta', body: 'Observar o contexto antes da métrica.\nOuvir o que não coube no formulário.\nDevolver a pergunta aberta ao leitor.' },
-        { type: 'encerramento', align: 'left', mark: 'sign:convite', markPos: 'top-right', markSize: 100, grid: 'auto', title: 'Topa embarcar nessa comigo?', body: 'Qual perspectiva faltou nesta conversa? Deixe nos comentários ou envie para alguém que observa isso de perto.' },
-      ];
+      function defaultSlides() {
+        return [
+          { type: 'capa', align: 'left', mark: 'var:oficial', markPos: 'top-right', markSize: 150, grid: 'auto', title: 'O espaço entre as coisas', body: 'Aprendendo a explorar os mundos que só o Humano revela.', extras: [] },
+          { type: 'interno', align: 'left', mark: 'none', markPos: 'top-right', markSize: 90, grid: 'auto', title: 'Nem tudo precisa chegar pronto', body: 'Às vezes, uma ideia cresce no intervalo entre o que já sabemos e o que ainda aprendemos a nomear. É nesse espaço que as perguntas ganham forma.', extras: [] },
+          { type: 'lista', align: 'left', mark: 'sign:bussola', markPos: 'top-right', markSize: 92, grid: 'auto', title: 'Três sinais de leitura atenta', body: 'Observar o contexto antes da métrica.\nOuvir o que não coube no formulário.\nDevolver a pergunta aberta ao leitor.', extras: [] },
+          { type: 'encerramento', align: 'left', mark: 'sign:convite', markPos: 'top-right', markSize: 100, grid: 'auto', title: 'Topa embarcar nessa comigo?', body: 'Qual perspectiva faltou nesta conversa? Deixe nos comentários ou envie para alguém que observa isso de perto.', extras: [] },
+        ];
+      }
+
+      let slides = defaultSlides();
+      const slideImgCache = {}; // idx -> HTMLImageElement
       const st = { mode: 'escuro', fmt: '4x5', idx: 0, exporting: false };
       try { const saved = localStorage.getItem('mv-theme'); if (saved === 'claro' || saved === 'escuro') st.mode = saved; } catch (e) {}
       document.documentElement.setAttribute('data-theme', st.mode);
@@ -267,11 +333,10 @@
       const canvas = document.getElementById('slideCanvas');
       const ctx = canvas.getContext('2d');
       const toastEl = document.getElementById('toast');
-      let toastTimer = null, rafId = 0;
+      const saveBadge = document.getElementById('saveBadge');
+      let toastTimer = null, rafId = 0, saveTimer = null;
       const gridCache = {};
 
-      
-      
       const MARK_GROUPS = [
         ['7 Variantes da Marca', [
           ['var:oficial', 'Oficial (Círculo)'],
@@ -494,11 +559,6 @@
           return `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s})">${m[key] || ''}</g>`;
         }
       }
-
-
-      populateMarkSelect(document.getElementById('sMarkSel'));
-
-      
       let activeFreeId = null;
       let dragFree = null;
 
@@ -719,6 +779,102 @@
 
         return { refreshUI, handlePointerDown, handlePointerMove, handlePointerUp };
       }
+      
+      function buildMultiPagePdfBlob(pages) {
+        // pages: [{ jpegBytes: Uint8Array, w: number, h: number }]
+        const enc = new TextEncoder();
+        const chunks = [];
+        let offset = 0;
+        const offsets = [0]; // obj 0 free
+
+        function pushStr(s) {
+          const b = enc.encode(s);
+          chunks.push(b);
+          offset += b.length;
+        }
+        function pushBytes(u8) {
+          chunks.push(u8);
+          offset += u8.length;
+        }
+
+        // PDF header with binary comment
+        pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+        // Obj 1: Catalog, Obj 2: Pages
+        // For each page i (0..n-1):
+        //   imgObj = 3 + i*3
+        //   cntObj = 4 + i*3
+        //   pgObj  = 5 + i*3
+        const n = pages.length;
+        const kids = [];
+        for (let i = 0; i < n; i++) kids.push((5 + i * 3) + ' 0 R');
+
+        offsets.push(offset);
+        pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+        offsets.push(offset);
+        pushStr('2 0 obj\n<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>\nendobj\n');
+
+        for (let i = 0; i < n; i++) {
+          const pg = pages[i];
+          const imgObj = 3 + i * 3;
+          const cntObj = 4 + i * 3;
+          const pgObj  = 5 + i * 3;
+          const ptW = Math.round(pg.w * 0.5);
+          const ptH = Math.round(pg.h * 0.5);
+
+          offsets.push(offset);
+          pushStr(imgObj + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + pg.w + ' /Height ' + pg.h +
+            ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + pg.jpegBytes.length + ' >>\nstream\n');
+          pushBytes(pg.jpegBytes);
+          pushStr('\nendstream\nendobj\n');
+
+          const streamTxt = 'q\n' + ptW + ' 0 0 ' + ptH + ' 0 0 cm\n/Im0 Do\nQ\n';
+          offsets.push(offset);
+          pushStr(cntObj + ' 0 obj\n<< /Length ' + streamTxt.length + ' >>\nstream\n' + streamTxt + 'endstream\nendobj\n');
+
+          offsets.push(offset);
+          pushStr(pgObj + ' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + ptW + ' ' + ptH +
+            '] /Resources << /XObject << /Im0 ' + imgObj + ' 0 R >> >> /Contents ' + cntObj + ' 0 R >>\nendobj\n');
+        }
+
+        const xrefPos = offset;
+        const totalObjs = offsets.length;
+        pushStr('xref\n0 ' + totalObjs + '\n0000000000 65535 f \n');
+        for (let i = 1; i < totalObjs; i++) {
+          pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+        }
+        pushStr('trailer\n<< /Size ' + totalObjs + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF');
+        return new Blob(chunks, { type: 'application/pdf' });
+      }
+
+      function canvasToJpegBytes(c) {
+        const dataUrl = c.toDataURL('image/jpeg', 0.94);
+        const b64 = dataUrl.split(',')[1];
+        const bin = atob(b64);
+        const u8 = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        return u8;
+      }
+
+      
+      function initTabs() {
+        const btns = document.querySelectorAll('[data-tab]');
+        const panels = document.querySelectorAll('[data-panel]');
+        btns.forEach(b => b.addEventListener('click', () => {
+          const target = b.dataset.tab;
+          btns.forEach(x => {
+            const active = x === b;
+            x.classList.toggle('is-active', active);
+            x.setAttribute('aria-selected', String(active));
+          });
+          panels.forEach(p => p.classList.toggle('hidden', p.dataset.panel !== target));
+        }));
+      }
+
+
+      populateMarkSelect(document.getElementById('sMarkSel'));
+      initTabs();
 
       function showToast(msg) {
         toastEl.textContent = msg; toastEl.classList.add('show');
@@ -745,6 +901,64 @@
         out.push(cur); return out;
       }
 
+      function exportProjectPayload() {
+        return {
+          tool: 'multiversocial-carrossel', version: 1,
+          fmt: st.fmt, mode: st.mode,
+          series: document.getElementById('seriesIn').value,
+          mvs: document.getElementById('mvsIn').value,
+          slides: slides.map(s => ({ ...s, imgData: (s.imgData && s.imgData.length < 350000) ? s.imgData : undefined })),
+        };
+      }
+
+      function queueAutoSave() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(exportProjectPayload()));
+            if (saveBadge) saveBadge.textContent = 'Salvo localmente';
+          } catch (e) {
+            if (saveBadge) saveBadge.textContent = 'Rascunho (use .json)';
+          }
+        }, 450);
+      }
+
+      function restoreImageForSlide(idx, dataUrl) {
+        if (!dataUrl) { delete slideImgCache[idx]; return; }
+        const img = new Image();
+        img.onload = () => { slideImgCache[idx] = img; scheduleDraw(); };
+        img.src = dataUrl;
+      }
+
+      function loadProjectPayload(data) {
+        if (!data || !Array.isArray(data.slides) || !data.slides.length) return false;
+        slides = data.slides.slice(0, 12).map(s => ({
+          type: s.type || 'interno', align: s.align || 'left',
+          mark: s.mark || 'none', markPos: s.markPos || 'top-right', markSize: Number(s.markSize) || 100,
+          grid: s.grid || 'auto', title: String(s.title || ''), body: String(s.body || ''),
+          imgFit: s.imgFit || 'cover', imgData: s.imgData || undefined,
+          extras: Array.isArray(s.extras) ? s.extras.slice(0, 12) : [],
+        }));
+        Object.keys(slideImgCache).forEach(k => delete slideImgCache[k]);
+        slides.forEach((s, i) => { if (s.imgData) restoreImageForSlide(i, s.imgData); });
+        if (data.fmt && FMTS[data.fmt]) {
+          st.fmt = data.fmt;
+          document.querySelectorAll('[data-fmt]').forEach(x => {
+            const on = x.dataset.fmt === st.fmt;
+            x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', String(on));
+          });
+        }
+        if (typeof data.series === 'string') document.getElementById('seriesIn').value = data.series;
+        if (typeof data.mvs === 'string') document.getElementById('mvsIn').value = data.mvs;
+        st.idx = 0;
+        return true;
+      }
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) loadProjectPayload(JSON.parse(raw));
+      } catch (e) {}
+
       function renderDots() {
         const wrapEl = document.getElementById('slideDots');
         wrapEl.textContent = '';
@@ -760,24 +974,29 @@
 
       function drawSlide(idx, isExport) {
         rafId = 0;
-        const W = 1080, H = st.fmt === '4x5' ? 1350 : 1080;
+        const [W, H, ratio] = FMTS[st.fmt];
         canvas.width = W; canvas.height = H;
-        const p = PAL[st.mode], sl = slides[idx], pad = 64, innerW = W - pad * 2;
+        document.getElementById('fmtBadge').textContent = W + ' × ' + H + ' · ' + ratio + ' · Alt + ←/→';
+        const p = PAL[st.mode], sl = slides[idx];
+        const sc = Math.min(W, H) / 1080;
+        const pad = Math.round((W >= 1600 ? 84 : 64) * Math.max(0.75, sc));
+        const innerW = W - pad * 2;
         const series = document.getElementById('seriesIn').value.trim().toUpperCase();
         const mvs = document.getElementById('mvsIn').value.trim().toUpperCase();
         const isCenter = sl.align === 'center';
         const tx = isCenter ? W / 2 : pad;
 
         ctx.fillStyle = p.bg; ctx.fillRect(0, 0, W, H);
-        const showGrid = sl.grid === 'on' || (sl.grid === 'auto' && sl.type !== 'interno' && sl.type !== 'lista');
+        const showGrid = sl.grid === 'on' || (sl.grid === 'auto' && sl.type !== 'interno' && sl.type !== 'lista' && sl.type !== 'imagem');
         if (showGrid) { ctx.fillStyle = getGridPattern(st.mode); ctx.fillRect(0, 0, W, H); }
 
-        ctx.font = '500 20px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        ctx.font = '500 ' + Math.round(20 * sc) + 'px "IBM Plex Mono", monospace';
+        ctx.fillStyle = p.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
         const topText = sl.type === 'capa' ? [series, mvs].filter(Boolean).join(' · ') : ([series, (idx + 1) + ' DE ' + slides.length].filter(Boolean).join(' · '));
         ctx.fillText(topText, pad, pad);
 
         if (sl.mark && sl.mark !== 'none' && sl.markPos === 'top-right') {
-          drawBrandMarkCanvas(ctx, sl.mark, W - pad - sl.markSize * 0.45, pad + sl.markSize * 0.28, sl.markSize, p);
+          drawBrandMarkCanvas(ctx, sl.mark, W - pad - (sl.markSize * sc) * 0.45, pad + (sl.markSize * sc) * 0.28, sl.markSize * sc, p);
         }
 
         const wc = sl.title.trim().split(/\s+/).filter(Boolean).length;
@@ -787,80 +1006,123 @@
         }
 
         ctx.textAlign = isCenter ? 'center' : 'left';
-        let yBase = Math.round(H * 0.24);
+        let yBase = Math.round(H * 0.21);
         if (sl.mark && sl.mark !== 'none' && sl.markPos === 'above-title') {
-          const mx = isCenter ? W / 2 : pad + sl.markSize * 0.45;
-          drawBrandMarkCanvas(ctx, sl.mark, mx, yBase, sl.markSize, p);
-          yBase += Math.round(sl.markSize * 0.55 + 24);
+          const mx = isCenter ? W / 2 : pad + (sl.markSize * sc) * 0.45;
+          drawBrandMarkCanvas(ctx, sl.mark, mx, yBase, sl.markSize * sc, p);
+          yBase += Math.round((sl.markSize * sc) * 0.55 + 24 * sc);
         }
+
+        const barY = H - pad - Math.round(44 * sc);
+        const maxContentY = barY - Math.round(42 * sc);
 
         if (sl.type === 'capa') {
-          ctx.font = '400 84px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
-          let y = Math.max(yBase, Math.round(H * 0.34));
-          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, tx, y); y += 94; });
+          const fs = Math.round((H < 700 ? 64 : 84) * sc);
+          ctx.font = '400 ' + fs + 'px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
+          let y = Math.max(yBase, Math.round(H * 0.30));
+          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, tx, y); y += Math.round(fs * 1.12); });
           if (sl.body) {
-            y += 24; ctx.font = '400 28px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
-            wrap(ctx, sl.body, innerW - 60).forEach(ln => { ctx.fillText(ln, tx, y); y += 44; });
+            y += Math.round(20 * sc); const bfs = Math.round(28 * sc);
+            ctx.font = '400 ' + bfs + 'px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
+            wrap(ctx, sl.body, innerW - 40 * sc).forEach(ln => { ctx.fillText(ln, tx, y); y += Math.round(bfs * 1.55); });
           }
         } else if (sl.type === 'interno') {
-          ctx.font = '400 62px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
-          let y = Math.max(yBase, Math.round(H * 0.21));
-          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, tx, y); y += 72; });
-          y += 34; ctx.font = '400 32px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
-          wrap(ctx, sl.body, innerW).forEach(ln => { ctx.fillText(ln, tx, y); y += 52; });
+          const fs = Math.round(60 * sc);
+          ctx.font = '400 ' + fs + 'px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
+          let y = Math.max(yBase, Math.round(H * 0.20));
+          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, tx, y); y += Math.round(fs * 1.15); });
+          y += Math.round(28 * sc); const bfs = Math.round(31 * sc);
+          ctx.font = '400 ' + bfs + 'px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
+          wrap(ctx, sl.body, innerW).forEach(ln => { if (y < maxContentY) { ctx.fillText(ln, tx, y); y += Math.round(bfs * 1.6); } });
         } else if (sl.type === 'lista') {
-          ctx.font = '400 58px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
-          let y = Math.max(yBase, Math.round(H * 0.19));
-          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, tx, y); y += 68; });
-          y += 32;
+          const fs = Math.round(54 * sc);
+          ctx.font = '400 ' + fs + 'px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
+          let y = Math.max(yBase, Math.round(H * 0.18));
+          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, tx, y); y += Math.round(fs * 1.15); });
+          y += Math.round(26 * sc);
           const items = sl.body.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 5);
           ctx.textAlign = 'left';
-          const maxContentY = H - pad - 96;
           items.forEach((it, k) => {
-            if (y > maxContentY - 40) return;
+            if (y > maxContentY - 36 * sc) return;
             ctx.strokeStyle = p.line; ctx.lineWidth = 1.5;
             ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke();
-            y += 20;
-            ctx.font = '500 22px "IBM Plex Mono", monospace'; ctx.fillStyle = p.obs;
-            ctx.fillText(String(k + 1).padStart(2, '0'), pad, y + 4);
-            ctx.font = '400 30px "Archivo", sans-serif'; ctx.fillStyle = p.ink;
-            wrap(ctx, it, innerW - 64).forEach(ln => { ctx.fillText(ln, pad + 56, y); y += 44; });
-            y += 18;
+            y += Math.round(18 * sc);
+            ctx.font = '500 ' + Math.round(22 * sc) + 'px "IBM Plex Mono", monospace'; ctx.fillStyle = p.obs;
+            ctx.fillText(String(k + 1).padStart(2, '0'), pad, y + 3);
+            const ifs = Math.round(28 * sc);
+            ctx.font = '400 ' + ifs + 'px "Archivo", sans-serif'; ctx.fillStyle = p.ink;
+            wrap(ctx, it, innerW - 60 * sc).forEach(ln => { ctx.fillText(ln, pad + 52 * sc, y); y += Math.round(ifs * 1.45); });
+            y += Math.round(14 * sc);
           });
         } else if (sl.type === 'destaque') {
-          let y = Math.max(yBase, Math.round(H * 0.30));
-          ctx.font = '400 136px "Newsreader", Georgia, serif'; ctx.fillStyle = p.accent;
+          let y = Math.max(yBase, Math.round(H * 0.28));
+          const kfs = Math.round(132 * sc);
+          ctx.font = '400 ' + kfs + 'px "Newsreader", Georgia, serif'; ctx.fillStyle = p.accent;
           ctx.fillText(sl.title, tx, y);
-          y += 148;
-          ctx.font = '400 32px "Archivo", sans-serif'; ctx.fillStyle = p.ink;
-          wrap(ctx, sl.body, innerW - 40).forEach(ln => { ctx.fillText(ln, tx, y); y += 48; });
+          y += Math.round(kfs * 1.08);
+          const bfs = Math.round(30 * sc);
+          ctx.font = '400 ' + bfs + 'px "Archivo", sans-serif'; ctx.fillStyle = p.ink;
+          wrap(ctx, sl.body, innerW - 36 * sc).forEach(ln => { ctx.fillText(ln, tx, y); y += Math.round(bfs * 1.5); });
+        } else if (sl.type === 'imagem') {
+          ctx.textAlign = 'left';
+          let y = pad + Math.round(64 * sc);
+          if (sl.title) {
+            const fs = Math.round(42 * sc);
+            ctx.font = '400 ' + fs + 'px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
+            wrap(ctx, sl.title, innerW - (sl.mark !== 'none' ? 120 * sc : 0)).slice(0, 2).forEach(ln => { ctx.fillText(ln, pad, y); y += Math.round(fs * 1.15); });
+            y += Math.round(16 * sc);
+          }
+          const imgH = Math.max(180 * sc, maxContentY - y - Math.round(42 * sc));
+          ctx.fillStyle = p.surface; ctx.fillRect(pad, y, innerW, imgH);
+          const im = slideImgCache[idx];
+          if (im) {
+            ctx.save(); ctx.beginPath(); ctx.rect(pad, y, innerW, imgH); ctx.clip();
+            const fitSc = (sl.imgFit === 'contain') ? Math.min(innerW / im.width, imgH / im.height) : Math.max(innerW / im.width, imgH / im.height);
+            const dw = im.width * fitSc, dh = im.height * fitSc;
+            ctx.drawImage(im, pad + (innerW - dw) / 2, y + (imgH - dh) / 2, dw, dh);
+            ctx.restore();
+          } else {
+            ctx.strokeStyle = p.line; ctx.lineWidth = 1.5; ctx.strokeRect(pad, y, innerW, imgH);
+            ctx.font = '400 ' + Math.round(20 * sc) + 'px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('ENVIE OU COLE (CTRL+V) UMA FOTO DOCUMENTAL', W / 2, y + imgH / 2);
+            ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+          }
+          ctx.strokeStyle = p.line; ctx.lineWidth = 1; ctx.strokeRect(pad, y, innerW, imgH);
+          if (sl.body) {
+            ctx.font = '400 ' + Math.round(17 * sc) + 'px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted;
+            ctx.fillText(sl.body.toUpperCase(), pad, y + imgH + Math.round(14 * sc));
+          }
         } else if (sl.type === 'citacao') {
           ctx.textAlign = 'left';
-          ctx.font = 'italic 400 54px "Newsreader", Georgia, serif';
-          const qLines = wrap(ctx, sl.title, innerW - 44);
-          ctx.font = '500 21px "IBM Plex Mono", monospace';
-          const aLines = wrap(ctx, sl.body.toUpperCase(), innerW - 44);
-          const blockH = qLines.length * 68 + (aLines.length ? 28 + aLines.length * 30 : 0);
-          const startY = Math.max(pad + 96, Math.round((H - blockH) * 0.46));
-          ctx.fillStyle = p.obs; ctx.fillRect(pad, startY, 3, Math.max(120, blockH));
-          ctx.font = 'italic 400 54px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
-          let y = startY; qLines.forEach(ln => { ctx.fillText(ln, pad + 32, y); y += 68; });
-          if (aLines.length) { y += 24; ctx.font = '500 21px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted; aLines.forEach(ln => { ctx.fillText(ln, pad + 32, y); y += 30; }); }
+          const qfs = Math.round(52 * sc);
+          ctx.font = 'italic 400 ' + qfs + 'px "Newsreader", Georgia, serif';
+          const qLines = wrap(ctx, sl.title, innerW - 44 * sc);
+          const afs = Math.round(20 * sc);
+          ctx.font = '500 ' + afs + 'px "IBM Plex Mono", monospace';
+          const aLines = wrap(ctx, sl.body.toUpperCase(), innerW - 44 * sc);
+          const blockH = qLines.length * Math.round(qfs * 1.25) + (aLines.length ? 26 * sc + aLines.length * Math.round(afs * 1.4) : 0);
+          const startY = Math.max(pad + 86 * sc, Math.round((H - blockH) * 0.45));
+          ctx.fillStyle = p.obs; ctx.fillRect(pad, startY, 3, Math.max(100 * sc, blockH));
+          ctx.font = 'italic 400 ' + qfs + 'px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
+          let y = startY; qLines.forEach(ln => { ctx.fillText(ln, pad + 30 * sc, y); y += Math.round(qfs * 1.25); });
+          if (aLines.length) { y += Math.round(22 * sc); ctx.font = '500 ' + afs + 'px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted; aLines.forEach(ln => { ctx.fillText(ln, pad + 30 * sc, y); y += Math.round(afs * 1.4); }); }
         } else {
-          const cy = Math.max(yBase, Math.round(H * 0.32));
+          const cy = Math.max(yBase, Math.round(H * 0.30));
           ctx.fillStyle = p.accent;
-          const dotStart = isCenter ? (W / 2 - 32) : (pad + 6);
-          [0, 32, 64].forEach(dx => { ctx.beginPath(); ctx.arc(dotStart + dx, cy, 6, 0, Math.PI * 2); ctx.fill(); });
-          let y = cy + 48;
-          ctx.font = '400 70px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
-          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, tx, y); y += 82; });
-          y += 24; ctx.font = '400 28px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
-          wrap(ctx, sl.body, innerW - 40).forEach(ln => { ctx.fillText(ln, tx, y); y += 44; });
+          const sp = Math.round(30 * sc), dotStart = isCenter ? (W / 2 - sp) : (pad + 6);
+          [0, sp, sp * 2].forEach(dx => { ctx.beginPath(); ctx.arc(dotStart + dx, cy, Math.max(4, 6 * sc), 0, Math.PI * 2); ctx.fill(); });
+          let y = cy + Math.round(44 * sc);
+          const fs = Math.round(68 * sc);
+          ctx.font = '400 ' + fs + 'px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
+          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, tx, y); y += Math.round(fs * 1.15); });
+          y += Math.round(20 * sc); const bfs = Math.round(27 * sc);
+          ctx.font = '400 ' + bfs + 'px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
+          wrap(ctx, sl.body, innerW - 36 * sc).forEach(ln => { ctx.fillText(ln, tx, y); y += Math.round(bfs * 1.55); });
         }
 
-        const barY = H - pad - 44;
         if (sl.mark && sl.mark !== 'none' && sl.markPos === 'footer') {
-          drawBrandMarkCanvas(ctx, sl.mark, W / 2, barY - 46, Math.min(84, sl.markSize), p);
+          drawBrandMarkCanvas(ctx, sl.mark, W / 2, barY - Math.round(44 * sc), Math.min(84, sl.markSize) * sc, p);
         }
         ctx.strokeStyle = p.line; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(pad, barY); ctx.lineTo(W - pad, barY); ctx.stroke();
@@ -869,17 +1131,18 @@
           const cx = n === 1 ? W / 2 : pad + (innerW * i) / (n - 1);
           ctx.fillStyle = i === idx ? p.ink : p.obs;
           ctx.globalAlpha = i === idx ? 1 : 0.55;
-          ctx.beginPath(); ctx.arc(cx, barY, i === idx ? 6 : 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(cx, barY, (i === idx ? 6 : 3.5) * sc, 0, Math.PI * 2); ctx.fill();
         }
         ctx.globalAlpha = 1;
-        ctx.font = '400 20px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted; ctx.textBaseline = 'bottom';
+        ctx.font = '400 ' + Math.round(19 * sc) + 'px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted; ctx.textBaseline = 'bottom';
         ctx.textAlign = 'left'; ctx.fillText('multiversocial.blog', pad, H - pad);
         ctx.textAlign = 'right'; ctx.fillText('@multiversocial', W - pad, H - pad);
+
         if (!sl.extras) sl.extras = [];
-        drawFreeElementsCanvas(ctx, sl.extras, W, H, 1, p, Boolean(isExport));
+        drawFreeElementsCanvas(ctx, sl.extras, W, H, sc, p, Boolean(isExport));
       }
 
-      function scheduleDraw() { if (!rafId) rafId = requestAnimationFrame(() => drawSlide(st.idx)); }
+      function scheduleDraw() { if (!rafId) rafId = requestAnimationFrame(() => drawSlide(st.idx, false)); queueAutoSave(); }
 
       function syncForm() {
         const sl = slides[st.idx];
@@ -892,16 +1155,45 @@
         document.getElementById('sMarkPosSel').value = sl.markPos || 'top-right';
         document.getElementById('sMarkSizeIn').value = sl.markSize || 110;
         document.getElementById('sGridSel').value = sl.grid || 'auto';
+        document.getElementById('slideImgFitSel').value = sl.imgFit || 'cover';
+        document.getElementById('slideImgBox').classList.toggle('hidden', sl.type !== 'imagem');
         document.getElementById('delSlideBtn').disabled = slides.length <= 1;
         document.getElementById('moveUpBtn').disabled = st.idx === 0;
         document.getElementById('moveDnBtn').disabled = st.idx >= slides.length - 1;
-        renderDots(); if (typeof freeCtrl !== 'undefined') freeCtrl.refreshUI(); drawSlide(st.idx, false);
+        renderDots();
+        if (typeof freeCtrl !== 'undefined') freeCtrl.refreshUI();
+        drawSlide(st.idx, false);
       }
 
       function triggerDownload(blob, filename) {
         const url = URL.createObjectURL(blob); const a = document.createElement('a');
         a.href = url; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500);
       }
+
+      function loadSlidePhoto(file) {
+        if (!file || !file.type || !file.type.startsWith('image/')) return showToast('Selecione uma imagem válida.');
+        if (file.size > 20 * 1024 * 1024) return showToast('Imagem acima de 20 MB.');
+        const reader = new FileReader();
+        reader.onload = () => {
+          slides[st.idx].type = 'imagem';
+          slides[st.idx].imgData = reader.result;
+          restoreImageForSlide(st.idx, reader.result);
+          syncForm(); queueAutoSave(); showToast('Foto aplicada ao slide ' + (st.idx + 1));
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById('slideImgIn').addEventListener('change', e => loadSlidePhoto(e.target.files && e.target.files[0]));
+      document.getElementById('clearSlideImgBtn').addEventListener('click', () => {
+        delete slides[st.idx].imgData; delete slideImgCache[st.idx];
+        document.getElementById('slideImgIn').value = ''; scheduleDraw(); showToast('Foto removida do slide');
+      });
+      window.addEventListener('paste', e => {
+        const items = e.clipboardData && e.clipboardData.items; if (!items) return;
+        for (let i = 0; i < items.length; i++) if (items[i].type && items[i].type.startsWith('image/')) {
+          loadSlidePhoto(items[i].getAsFile()); break;
+        }
+      });
 
       document.getElementById('themeBtn').addEventListener('click', () => {
         st.mode = st.mode === 'escuro' ? 'claro' : 'escuro';
@@ -918,29 +1210,34 @@
       document.getElementById('nextSlideBtn').addEventListener('click', () => { st.idx = (st.idx + 1) % slides.length; syncForm(); });
       document.getElementById('moveUpBtn').addEventListener('click', () => {
         if (st.idx === 0) return;
-        const tmp = slides[st.idx - 1]; slides[st.idx - 1] = slides[st.idx]; slides[st.idx] = tmp;
-        st.idx--; syncForm();
+        const t = slides[st.idx - 1]; slides[st.idx - 1] = slides[st.idx]; slides[st.idx] = t;
+        const ti = slideImgCache[st.idx - 1]; slideImgCache[st.idx - 1] = slideImgCache[st.idx]; slideImgCache[st.idx] = ti;
+        st.idx--; syncForm(); queueAutoSave();
       });
       document.getElementById('moveDnBtn').addEventListener('click', () => {
         if (st.idx >= slides.length - 1) return;
-        const tmp = slides[st.idx + 1]; slides[st.idx + 1] = slides[st.idx]; slides[st.idx] = tmp;
-        st.idx++; syncForm();
+        const t = slides[st.idx + 1]; slides[st.idx + 1] = slides[st.idx]; slides[st.idx] = t;
+        const ti = slideImgCache[st.idx + 1]; slideImgCache[st.idx + 1] = slideImgCache[st.idx]; slideImgCache[st.idx] = ti;
+        st.idx++; syncForm(); queueAutoSave();
       });
       document.getElementById('dupSlideBtn').addEventListener('click', () => {
         if (slides.length >= 12) return showToast('Limite de 12 slides atingido.');
-        slides.splice(st.idx + 1, 0, JSON.parse(JSON.stringify(slides[st.idx])));
-        st.idx++; syncForm(); showToast('Slide duplicado');
+        const cp = JSON.parse(JSON.stringify(slides[st.idx]));
+        slides.splice(st.idx + 1, 0, cp);
+        if (cp.imgData) restoreImageForSlide(st.idx + 1, cp.imgData);
+        st.idx++; syncForm(); queueAutoSave(); showToast('Slide duplicado');
       });
       document.getElementById('addSlideBtn').addEventListener('click', () => {
         if (slides.length >= 12) return showToast('Limite de 12 slides atingido.');
-        slides.splice(st.idx + 1, 0, { type: 'interno', align: 'left', mark: 'none', markPos: 'top-right', markSize: 96, grid: 'auto', title: 'Novo ponto de leitura', body: 'Desenvolva a ideia com respiro editorial.' });
-        st.idx++; syncForm(); showToast('Slide ' + (st.idx + 1) + ' adicionado');
+        slides.splice(st.idx + 1, 0, { type: 'interno', align: 'left', mark: 'none', markPos: 'top-right', markSize: 96, grid: 'auto', title: 'Novo ponto de leitura', body: 'Desenvolva a ideia com respiro editorial.', extras: [] });
+        st.idx++; syncForm(); queueAutoSave(); showToast('Slide ' + (st.idx + 1) + ' adicionado');
       });
       document.getElementById('delSlideBtn').addEventListener('click', () => {
         if (slides.length <= 1) return;
-        slides.splice(st.idx, 1); st.idx = Math.min(st.idx, slides.length - 1); syncForm(); showToast('Slide removido');
+        slides.splice(st.idx, 1); delete slideImgCache[st.idx];
+        st.idx = Math.min(st.idx, slides.length - 1); syncForm(); queueAutoSave(); showToast('Slide removido');
       });
-      ['sTypeSel','sAlignSel','sTitleIn','sBodyIn','sMarkSel','sMarkPosSel','sMarkSizeIn','sGridSel','seriesIn','mvsIn'].forEach(id => {
+      ['sTypeSel','sAlignSel','sTitleIn','sBodyIn','sMarkSel','sMarkPosSel','sMarkSizeIn','sGridSel','slideImgFitSel','seriesIn','mvsIn'].forEach(id => {
         const handler = () => {
           const sl = slides[st.idx];
           sl.type = document.getElementById('sTypeSel').value;
@@ -951,11 +1248,34 @@
           sl.markPos = document.getElementById('sMarkPosSel').value;
           sl.markSize = Number(document.getElementById('sMarkSizeIn').value);
           sl.grid = document.getElementById('sGridSel').value;
+          sl.imgFit = document.getElementById('slideImgFitSel').value;
+          document.getElementById('slideImgBox').classList.toggle('hidden', sl.type !== 'imagem');
           scheduleDraw();
         };
         document.getElementById(id).addEventListener('input', handler);
         document.getElementById(id).addEventListener('change', handler);
       });
+
+      document.getElementById('saveJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(exportProjectPayload(), null, 2)], { type: 'application/json' });
+        triggerDownload(blob, 'mv-carrossel-projeto.json'); showToast('Projeto .json salvo');
+      });
+      document.getElementById('loadJsonBtn').addEventListener('click', () => document.getElementById('loadJsonInput').click());
+      document.getElementById('loadJsonInput').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0]; if (!f || f.size > 5 * 1024 * 1024) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try { if (loadProjectPayload(JSON.parse(r.result))) { syncForm(); queueAutoSave(); showToast('Projeto carregado'); } else showToast('Arquivo inválido.'); }
+          catch (err) { showToast('Erro ao ler .json.'); }
+        };
+        r.readAsText(f); e.target.value = '';
+      });
+      document.getElementById('resetProjBtn').addEventListener('click', () => {
+        slides = defaultSlides(); st.idx = 0; Object.keys(slideImgCache).forEach(k => delete slideImgCache[k]);
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        syncForm(); showToast('Modelo padrão restaurado');
+      });
+
       window.addEventListener('keydown', e => {
         if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); st.idx = (st.idx - 1 + slides.length) % slides.length; syncForm(); }
         if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); st.idx = (st.idx + 1) % slides.length; syncForm(); }
@@ -974,17 +1294,37 @@
         const btn = document.getElementById('dlAllBtn'), orig = btn.textContent; btn.disabled = true;
         try {
           for (let i = 0; i < slides.length; i++) {
-            btn.textContent = 'Exportando ' + (i + 1) + '/' + slides.length + '...';
+            btn.textContent = (i + 1) + '/' + slides.length + '...';
             drawSlide(i, true);
             await new Promise(res => canvas.toBlob(b => {
               if (b) triggerDownload(b, 'mv-carrossel-slide-' + String(i + 1).padStart(2, '0') + '-' + st.fmt + '.png');
               setTimeout(res, 260);
             }, 'image/png'));
           }
-          showToast(slides.length + ' slides exportados');
-        } finally { drawSlide(st.idx); btn.textContent = orig; btn.disabled = false; st.exporting = false; }
+          showToast(slides.length + ' PNGs exportados');
+        } finally { drawSlide(st.idx, false); btn.textContent = orig; btn.disabled = false; st.exporting = false; }
       });
-      const freeCtrl = initFreeElementsUI(() => { if (!slides[st.idx].extras) slides[st.idx].extras = []; return slides[st.idx].extras; }, scheduleDraw, canvas, () => 1);
+      document.getElementById('dlPdfBtn').addEventListener('click', () => {
+        if (st.exporting) return; st.exporting = true;
+        const btn = document.getElementById('dlPdfBtn'), orig = btn.textContent;
+        btn.disabled = true; btn.textContent = 'Montando PDF...';
+        try {
+          const pages = [];
+          for (let i = 0; i < slides.length; i++) {
+            drawSlide(i, true);
+            pages.push({ jpegBytes: canvasToJpegBytes(canvas), w: canvas.width, h: canvas.height });
+          }
+          const pdfBlob = buildMultiPagePdfBlob(pages);
+          triggerDownload(pdfBlob, 'mv-carrossel-linkedin-' + st.fmt + '-' + slides.length + 'p.pdf');
+          showToast('PDF pronto para LinkedIn (' + slides.length + ' páginas)');
+        } catch (err) {
+          showToast('Erro ao gerar PDF.');
+        } finally {
+          drawSlide(st.idx, false); btn.textContent = orig; btn.disabled = false; st.exporting = false;
+        }
+      });
+
+      const freeCtrl = initFreeElementsUI(() => { if (!slides[st.idx].extras) slides[st.idx].extras = []; return slides[st.idx].extras; }, scheduleDraw, canvas, () => Math.min(canvas.width, canvas.height) / 1080);
       canvas.addEventListener('pointerdown', e => freeCtrl.handlePointerDown(e));
       canvas.addEventListener('pointermove', e => freeCtrl.handlePointerMove(e));
       canvas.addEventListener('pointerup', () => freeCtrl.handlePointerUp());

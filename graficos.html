@@ -40,6 +40,9 @@
     .mv-choice { background: var(--bg); border: 1px solid var(--border); color: var(--muted); transition: border-color 120ms, color 120ms; min-height: 36px; }
     .mv-choice:hover { border-color: var(--obs); color: var(--ink); }
     .mv-choice.is-active { border-color: var(--accent); color: var(--ink); }
+    .mv-tab { border-bottom: 2px solid transparent; color: var(--muted); min-height: 40px; transition: color 120ms, border-color 120ms; }
+    .mv-tab:hover { color: var(--ink); }
+    .mv-tab.is-active { color: var(--ink); border-bottom-color: var(--accent); }
     .mv-btn-primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); transition: opacity 120ms; min-height: 38px; }
     .mv-btn-primary:hover:not(:disabled) { opacity: 0.9; }
     .mv-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -68,6 +71,7 @@
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
+        <span id="saveBadge" class="hidden sm:inline font-mono-mv text-[10px] mv-muted">Salvo localmente</span>
         <button id="themeBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md font-mono-mv text-[10px] uppercase tracking-[0.08em]" aria-label="Alternar entre modo escuro e claro">Escuro / Claro</button>
       </div>
     </div>
@@ -248,6 +252,18 @@ Fóruns e publicações independentes ; 12</textarea>
           <input id="gridChk" type="checkbox" checked class="w-4 h-4" style="accent-color:var(--accent);" />
           <span>Grade de pontos 24px ao fundo</span>
         </label>
+      
+          <div class="pt-3 border-t mv-border flex flex-col gap-2">
+            <span class="mv-kicker">Projeto local (sem cadastro)</span>
+            <p class="text-[11px] mv-muted leading-relaxed">Seu rascunho salva automaticamente neste navegador. Exporte em <code>.json</code> para abrir em outro aparelho.</p>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="saveJsonBtn" type="button" class="mv-btn-ghost py-1.5 px-2 rounded text-[11px]">Salvar .json</button>
+              <button id="loadJsonBtn" type="button" class="mv-btn-ghost py-1.5 px-2 rounded text-[11px]">Abrir .json</button>
+              <button id="resetProjBtn" type="button" class="mv-btn-ghost py-1.5 px-2 rounded text-[11px]">Restaurar</button>
+            </div>
+            <input id="loadJsonInput" type="file" accept="application/json,.json" class="hidden" />
+          </div>
+
       </aside>
     </div>
   </main>
@@ -1113,7 +1129,7 @@ Fóruns e publicações independentes ; 12</textarea>
         return parts.join('\n');
       }
 
-      function scheduleDraw() { if (!rafId) rafId = requestAnimationFrame(draw); }
+      function scheduleDraw() { if (!rafId) rafId = requestAnimationFrame(() => draw(false)); if (typeof queueAutoSave === 'function') queueAutoSave(); }
       function triggerDownload(blob, filename) {
         const url = URL.createObjectURL(blob); const a = document.createElement('a');
         a.href = url; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500);
@@ -1189,6 +1205,69 @@ Fóruns e publicações independentes ; 12</textarea>
       canvas.addEventListener('pointermove', e => freeCtrl.handlePointerMove(e));
       canvas.addEventListener('pointerup', () => freeCtrl.handlePointerUp());
       canvas.addEventListener('pointercancel', () => freeCtrl.handlePointerUp());
+      
+      const STORAGE_KEY = 'mv-proj-graficos-v1';
+      let saveTimer = null;
+      const saveBadge = document.getElementById('saveBadge');
+      function exportGrafProj() {
+        return {
+          tool: 'multiversocial-graficos', version: 1,
+          fmt: st.fmt, ctype: st.ctype, mode: st.mode,
+          stamp: document.getElementById('stampIn').value,
+          title: document.getElementById('titleIn').value,
+          sub: document.getElementById('subIn').value,
+          data: document.getElementById('dataIn').value,
+          unit: document.getElementById('unitIn').value,
+          source: document.getElementById('sourceIn').value,
+          sort: document.getElementById('sortSel').value,
+          pct: document.getElementById('pctChk').checked,
+          grid: document.getElementById('gridChk').checked,
+          mark: document.getElementById('markSel').value,
+          markPos: document.getElementById('markPosSel').value,
+          markSize: document.getElementById('markSizeIn').value,
+          titleScale: document.getElementById('titleScaleIn').value,
+          extras: st.extras || [],
+        };
+      }
+      function loadGrafProj(d) {
+        if (!d || typeof d !== 'object') return false;
+        if (d.fmt && FMTS[d.fmt]) { st.fmt = d.fmt; document.querySelectorAll('[data-fmt]').forEach(x => { const on = x.dataset.fmt === st.fmt; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', String(on)); }); }
+        if (d.ctype) { st.ctype = d.ctype; document.querySelectorAll('[data-ctype]').forEach(x => { const on = x.dataset.ctype === st.ctype; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', String(on)); }); }
+        [['stampIn','stamp'],['titleIn','title'],['subIn','sub'],['dataIn','data'],['unitIn','unit'],['sourceIn','source'],['sortSel','sort'],['markSel','mark'],['markPosSel','markPos'],['markSizeIn','markSize'],['titleScaleIn','titleScale']].forEach(([id, k]) => {
+          if (d[k] != null) document.getElementById(id).value = d[k];
+        });
+        if (typeof d.pct === 'boolean') document.getElementById('pctChk').checked = d.pct;
+        if (typeof d.grid === 'boolean') document.getElementById('gridChk').checked = d.grid;
+        if (Array.isArray(d.extras)) st.extras = d.extras.slice(0, 12);
+        return true;
+      }
+      function queueAutoSave() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(exportGrafProj())); if (saveBadge) saveBadge.textContent = 'Salvo localmente'; } catch (e) {}
+        }, 450);
+      }
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) loadGrafProj(JSON.parse(raw)); } catch (e) {}
+      document.getElementById('saveJsonBtn').addEventListener('click', () => {
+        triggerDownload(new Blob([JSON.stringify(exportGrafProj(), null, 2)], { type: 'application/json' }), 'mv-grafico-projeto.json');
+        showToast('Projeto .json salvo');
+      });
+      document.getElementById('loadJsonBtn').addEventListener('click', () => document.getElementById('loadJsonInput').click());
+      document.getElementById('loadJsonInput').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0]; if (!f || f.size > 5 * 1024 * 1024) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try { if (loadGrafProj(JSON.parse(r.result))) { freeCtrl.refreshUI(); draw(false); queueAutoSave(); showToast('Projeto carregado'); } else showToast('Arquivo inválido.'); }
+          catch (err) { showToast('Erro ao ler .json.'); }
+        };
+        r.readAsText(f); e.target.value = '';
+      });
+      document.getElementById('resetProjBtn').addEventListener('click', () => {
+        st.extras = []; try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        document.getElementById('presetEdBtn').click(); freeCtrl.refreshUI();
+      });
+
+      freeCtrl.refreshUI();
       window.addEventListener('load', () => { if (document.fonts) document.fonts.ready.then(() => draw(false)); else draw(false); });
     })();
   </script>
