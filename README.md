@@ -36,7 +36,7 @@ Este repositório é o **painel de bordo** dessa jornada. Aqui moram o conceito 
 
 * **Tipografia:** *Newsreader* para os títulos que pedem pausa, *Archivo* para a leitura contínua e *IBM Plex Mono* para datas, séries, códigos MVS e fontes.
 
-* **Quatro leis de bolso:** o texto lidera; respiro é método (margem mínima de 64px); toda peça termina em convite; toda imagem carrega procedência.
+* **Quatro leis de bolso:** instrumento, não paisagem; a complexidade fica visível (margem mínima de 64px); toda peça termina em convite; ninguém observa sozinho.
 
 ## Para abrir no seu computador
 
