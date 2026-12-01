@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Apresentação da Marca · Multiversocial (16:9)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080C16; --surface: #0E1424; --ink: #E9E7E1;
+      --accent: #E0A15C; --obs: #8FB4DE; --border: #1E2538;
+      --sec: #A8B0C0; --muted: #8A93A5;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: #04070E; color: var(--ink);
+      font-family: 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Newsreader', Georgia, serif; font-weight: 400; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+
+    .toolbar {
+      position: sticky; top: 0; z-index: 50;
+      background: #080C16; color: var(--ink); border-bottom: 1px solid var(--border);
+      padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .tb-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 4px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      text-decoration: none; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--ink);
+    }
+    .tb-btn:hover { border-color: var(--obs); color: var(--obs); }
+    .tb-btn-primary { background: var(--accent); color: #080C16; border-color: var(--accent); font-weight: 600; }
+    .tb-hint { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); }
+
+    .deck { padding: 28px 16px 56px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+    .slide {
+      width: 1280px; max-width: 100%; aspect-ratio: 16 / 9; background: var(--bg); color: var(--ink);
+      padding: 52px 64px 44px; display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid var(--border); position: relative; overflow: hidden;
+    }
+    .slide-dots {
+      background-image: radial-gradient(#22304A 1.1px, transparent 1.1px);
+      background-size: 24px 24px;
+    }
+    .slide-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    }
+    .slide-main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 16px; }
+    .slide-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted);
+      border-top: 1px solid var(--border); padding-top: 12px;
+    }
+    h1 { font-family: 'Newsreader', Georgia, serif; font-weight: 300; font-size: 62px; line-height: 1.04; letter-spacing: -0.02em; margin: 0; }
+    h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 18px; }
+    p { font-size: 16px; line-height: 1.6; color: var(--sec); margin: 0 0 12px; }
+
+    .split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+    .cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; border-top: 1px solid var(--border); padding-top: 22px; }
+    .var-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+    .var-cell { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 18px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .var-svg { height: 78px; display: flex; align-items: center; justify-content: center; }
+    .var-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .var-sub { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); }
+
+    .sign-grid { display: grid; grid-template-columns: repeat(8, 1fr); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+    .sign-cell { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 6px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+    .sign-name { font-size: 10px; color: var(--sec); }
+
+    .hair-row { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--border); align-items: baseline; }
+
+    @media (max-width: 900px) {
+      .slide { aspect-ratio: auto; padding: 26px 20px; }
+      .split, .cols-4 { grid-template-columns: 1fr; gap: 20px; }
+      .var-grid { grid-template-columns: repeat(2, 1fr); }
+      .sign-grid { grid-template-columns: repeat(4, 1fr); }
+      h1 { font-size: 36px; }
+      h2 { font-size: 28px; }
+    }
+
+    @page { size: 13.333in 7.5in; margin: 0; }
+    @media print {
+      html, body { background: var(--bg) !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .toolbar { display: none !important; }
+      .deck { padding: 0; gap: 0; display: block; }
+      .slide {
+        width: 13.333in; height: 7.5in; max-width: none; border: none;
+        break-after: page; page-break-after: always;
+      }
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="index.html" class="tb-btn">← Marca</a>
+      <span class="mono" style="font-size:11px;">Apresentação da Marca · 16:9 · Modo Escuro</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <span class="tb-hint">Na impressão: Paisagem · "Gráficos de fundo" · Margens: Nenhuma</span>
+      <button type="button" id="printPdfBtn" class="tb-btn tb-btn-primary">Exportar em PDF</button>
+    </div>
+  </div>
+
+  <div class="deck">
+
+    <!-- SLIDE 1: CAPA -->
+    <section class="slide slide-dots">
+      <div class="slide-top">
+        <span>Multiversocial · Apresentação de Conceito</span>
+        <span>2026 · Augusto Nunes</span>
+      </div>
+      <div class="slide-main">
+        <div class="split">
+          <div>
+            <p class="mono" style="font-size:12px;color:var(--obs);letter-spacing:0.12em;">IDENTIDADE E SISTEMA DE MARCA</p>
+            <h1>Aprendendo a explorar os mundos que só o Humano revela.</h1>
+          </div>
+          <div style="display:flex;justify-content:center;">
+            <div style="width:360px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-340 -220 680 440" style="width:360px;height:auto;display:block;"><ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="#E0A15C" stroke-width="6.5"/><circle cx="-210" cy="-6" r="17" fill="#8FB4DE"/><circle cx="-164" cy="-138" r="27" fill="#8FB4DE"/><circle cx="188" cy="132" r="22" fill="#8FB4DE"/><circle cx="0" cy="0" r="72" fill="#E9E7E1"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>marca.multiversocial.blog</span>
+        <span>01 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: MANIFESTO E ESCALA -->
+    <section class="slide">
+      <div class="slide-top">
+        <span>01 · Conceito</span>
+        <span>Escala de Sentido</span>
+      </div>
+      <div class="slide-main">
+        <h2>Quatro escalas para observar o humano sem pressa.</h2>
+        <div class="cols-4">
+          <div><p class="mono" style="font-size:11px;color:var(--accent);">01 · EU</p><h3 class="serif" style="font-size:22px;margin:0 0 8px;">Olhar atento</h3><p style="font-size:14px;">Experiência vivida, repertório e escuta antes da métrica.</p></div>
+          <div><p class="mono" style="font-size:11px;color:var(--obs);">02 · NÓS</p><h3 class="serif" style="font-size:22px;margin:0 0 8px;">Ubuntu</h3><p style="font-size:14px;">Vínculos, conversas reais e troca entre perspectivas.</p></div>
+          <div><p class="mono" style="font-size:11px;color:var(--ink);">03 · MUNDO</p><h3 class="serif" style="font-size:22px;margin:0 0 8px;">Sistemas</h3><p style="font-size:14px;">Cultura digital, algoritmos, CX e Ciências Sociais.</p></div>
+          <div><p class="mono" style="font-size:11px;color:var(--muted);">04 · COSMOS</p><h3 class="serif" style="font-size:22px;margin:0 0 8px;">Abertura</h3><p style="font-size:14px;">Curiosidade constante e fechamento em pergunta.</p></div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Multiversocial · Conceito</span>
+        <span>02 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ANATOMIA DO SÍMBOLO -->
+    <section class="slide">
+      <div class="slide-top">
+        <span>02 · Geometria</span>
+        <span>Símbolo Oficial</span>
+      </div>
+      <div class="slide-main">
+        <div class="split">
+          <div class="slide-dots" style="border:1px solid var(--border);padding:36px;display:flex;justify-content:center;">
+            <div style="width:420px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-340 -220 680 440" style="width:420px;height:auto;display:block;"><line x1="-325" y1="0" x2="325" y2="0" stroke="#1E2538" stroke-width="2" stroke-dasharray="6 6"/><line x1="0" y1="-205" x2="0" y2="205" stroke="#1E2538" stroke-width="2" stroke-dasharray="6 6"/><line x1="-310" y1="125" x2="310" y2="-125" stroke="#8FB4DE" stroke-width="2" stroke-dasharray="8 6" opacity="0.75"/><text x="188" y="-128" font-family="IBM Plex Mono, monospace" font-size="20" fill="#8FB4DE">-22°</text><ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="#E0A15C" stroke-width="6.5"/><circle cx="-210" cy="-6" r="17" fill="#8FB4DE"/><circle cx="-164" cy="-138" r="27" fill="#8FB4DE"/><circle cx="188" cy="132" r="22" fill="#8FB4DE"/><circle cx="0" cy="0" r="72" fill="#E9E7E1"/></svg></div>
+          </div>
+          <div>
+            <h2>Precisão orbital sem peso visual.</h2>
+            <p>Grade vetorial <code>rx = 300</code> · <code>ry = 110</code>, inclinação fixa em <strong>-22°</strong> e espessura de órbita calibrada em <strong>6,5</strong>.</p>
+            <p>Os três pontos Ubuntu orbitam sempre por trás do núcleo. Abaixo de 44px, os pontos saem e a órbita assume traço <strong>9,5</strong> à frente do núcleo.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Multiversocial · Geometria</span>
+        <span>03 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: AS 7 VARIANTES -->
+    <section class="slide">
+      <div class="slide-top">
+        <span>03 · Sistema Modular</span>
+        <span>7 Variantes + Escala Reduzida</span>
+      </div>
+      <div class="slide-main">
+        <h2>Uma estrutura, múltiplas séries editoriais.</h2>
+        <div class="var-grid"><div class="var-cell">
+      <div class="var-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-340 -220 680 440" style="width:124px;height:auto;display:block;"><ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="#E0A15C" stroke-width="6.5"/><circle cx="-210" cy="-6" r="17" fill="#8FB4DE"/><circle cx="-164" cy="-138" r="27" fill="#8FB4DE"/><circle cx="188" cy="132" r="22" fill="#8FB4DE"/><circle cx="0" cy="0" r="72" fill="#E9E7E1"/></svg></div>
+      <div class="var-name">Oficial (Círculo)</div>
+      <div class="var-sub">Blog oficial e peças estáticas</div>
+    </div><div class="var-cell">
+      <div class="var-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-340 -220 680 440" style="width:124px;height:auto;display:block;"><rect x="-295" y="-108" width="590" height="216" rx="76" transform="rotate(-22)" fill="none" stroke="#E9E7E1" stroke-width="6.5"/><rect x="-225.7" y="-21.7" width="31.5" height="31.5" rx="8.2" fill="#E0A15C"/><rect x="-189.0" y="-163.0" width="50.0" height="50.0" rx="13.0" fill="#E0A15C"/><rect x="167.7" y="111.7" width="40.7" height="40.7" rx="10.6" fill="#E0A15C"/><rect x="-66" y="-66" width="132" height="132" rx="30" fill="#8FB4DE"/></svg></div>
+      <div class="var-name">Retângulo arredondado</div>
+      <div class="var-sub">Série Rascunhos</div>
+    </div><div class="var-cell">
+      <div class="var-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-340 -220 680 440" style="width:124px;height:auto;display:block;"><ellipse cx="0" cy="0" rx="300" ry="96" transform="rotate(-22)" fill="none" stroke="#E9E7E1" stroke-width="6.5"/><circle cx="-210" cy="-6" r="17" fill="#8FB4DE"/><circle cx="-164" cy="-138" r="27" fill="#8FB4DE"/><circle cx="188" cy="132" r="22" fill="#8FB4DE"/><polygon points="0,-76 66,-38 66,38 0,76 -66,38 -66,-38" fill="#E0A15C"/></svg></div>
+      <div class="var-name">Hexágono</div>
+      <div class="var-sub">Série Reflexões</div>
+    </div><div class="var-cell">
+      <div class="var-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-340 -220 680 440" style="width:124px;height:auto;display:block;"><ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="#8FB4DE" stroke-width="6.5"/><polygon points="-210,-25.5 -192.2,8.4 -227.8,8.4" fill="#E9E7E1"/><polygon points="-164,-169.1 -135.7,-115.0 -192.3,-115.0" fill="#E9E7E1"/><polygon points="188,106.7 211.1,150.7 164.9,150.7" fill="#E9E7E1"/><polygon points="0,-78 72,54 -72,54" fill="#E0A15C"/></svg></div>
+      <div class="var-name">Triângulo</div>
+      <div class="var-sub">Séries futuras</div>
+    </div><div class="var-cell">
+      <div class="var-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-340 -220 680 440" style="width:124px;height:auto;display:block;"><rect x="-295" y="-106" width="590" height="212" transform="rotate(-22)" fill="none" stroke="#8FB4DE" stroke-width="6.5"/><rect x="-225.3" y="-21.3" width="30.6" height="30.6" fill="#E0A15C"/><rect x="-188.3" y="-162.3" width="48.6" height="48.6" fill="#E0A15C"/><rect x="168.2" y="112.2" width="39.6" height="39.6" fill="#E0A15C"/><polygon points="0,-78 78,0 0,78 -78,0" fill="#E9E7E1"/></svg></div>
+      <div class="var-name">Quadrado e losango</div>
+      <div class="var-sub">Séries futuras</div>
+    </div><div class="var-cell">
+      <div class="var-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-340 -220 680 440" style="width:124px;height:auto;display:block;"><ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="#E0A15C" stroke-width="6.5"/><rect x="-225.7" y="-21.7" width="31.5" height="31.5" rx="8.2" fill="#E9E7E1"/><rect x="-189.0" y="-163.0" width="50.0" height="50.0" rx="13.0" fill="#E9E7E1"/><rect x="167.7" y="111.7" width="40.7" height="40.7" rx="10.6" fill="#E9E7E1"/><circle cx="0" cy="0" r="72" fill="#8FB4DE"/></svg></div>
+      <div class="var-name">Mista 1</div>
+      <div class="var-sub">Séries futuras</div>
+    </div><div class="var-cell">
+      <div class="var-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-340 -220 680 440" style="width:124px;height:auto;display:block;"><ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="#8FB4DE" stroke-width="6.5"/><polygon points="-210,-25.5 -192.2,8.4 -227.8,8.4" fill="#E0A15C"/><polygon points="-164,-169.1 -135.7,-115.0 -192.3,-115.0" fill="#E0A15C"/><polygon points="188,106.7 211.1,150.7 164.9,150.7" fill="#E0A15C"/><rect x="-66" y="-66" width="132" height="132" rx="30" fill="#E9E7E1"/></svg></div>
+      <div class="var-name">Mista 2</div>
+      <div class="var-sub">Séries futuras</div>
+    </div><div class="var-cell">
+      <div class="var-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-340 -220 680 440" style="width:46px;height:auto;display:block;"><circle cx="0" cy="0" r="72" fill="#E9E7E1"/><ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="#E0A15C" stroke-width="9.5"/></svg></div>
+      <div class="var-name">Escala &lt; 44px</div>
+      <div class="var-sub">Traço 9,5 · Sem pontos</div>
+    </div></div>
+      </div>
+      <div class="slide-foot">
+        <span>Multiversocial · Variantes</span>
+        <span>04 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PALETA E PROPORÇÃO -->
+    <section class="slide">
+      <div class="slide-top">
+        <span>04 · Cromática</span>
+        <span>Modo Escuro e Modo Claro</span>
+      </div>
+      <div class="slide-main">
+        <h2>Proporção 60 · 30 · 10 e Trava de Âmbar.</h2>
+        <div style="height:64px;display:flex;border:1px solid var(--border);margin:14px 0 24px;">
+          <div style="width:60%;background:#080C16;display:flex;align-items:center;padding:0 18px;" class="mono">60% VÁCUO #080C16 / PAPEL #F4F1EA</div>
+          <div style="width:30%;background:#0E1424;display:flex;align-items:center;padding:0 18px;" class="mono">30% NAVE #0E1424</div>
+          <div style="width:10%;background:#E0A15C;color:#080C16;display:flex;align-items:center;justify-content:center;font-weight:600;" class="mono">10%</div>
+        </div>
+        <div class="cols-4" style="padding-top:16px;">
+          <div><span class="mono" style="font-size:11px;color:var(--accent);">ÓRBITA</span><p style="margin-top:6px;">#E0A15C (escuro) · #B96F2E (claro, nunca texto pequeno).</p></div>
+          <div><span class="mono" style="font-size:11px;color:var(--obs);">OBSERVADOR</span><p style="margin-top:6px;">#8FB4DE (escuro) · #3E6B9E (claro) para links e dados.</p></div>
+          <div><span class="mono" style="font-size:11px;color:var(--ink);">LUZ / TINTA</span><p style="margin-top:6px;">#E9E7E1 e #10141F garantindo leitura sem fadiga.</p></div>
+          <div><span class="mono" style="font-size:11px;color:var(--muted);">ZERO GRADIENTE</span><p style="margin-top:6px;">Superfícies planas e divisórias 1px sem efeitos de brilho.</p></div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Multiversocial · Cromática</span>
+        <span>05 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: TIPOGRAFIA E 4 LEIS -->
+    <section class="slide">
+      <div class="slide-top">
+        <span>05 · Tipografia e Regras</span>
+        <span>Newsreader · Archivo · IBM Plex Mono</span>
+      </div>
+      <div class="slide-main">
+        <div class="split">
+          <div>
+            <p class="mono" style="font-size:11px;color:var(--obs);">ESPÉCIME PRINCIPAL</p>
+            <div class="serif" style="font-size:48px;line-height:1.08;margin:10px 0 18px;">O texto lidera. A forma abre espaço.</div>
+            <p>Archivo sustenta ensaios e interfaces; IBM Plex Mono marca datas, fontes, séries e códigos MVS.</p>
+          </div>
+          <div style="border-bottom:1px solid var(--border);">
+            <div class="hair-row"><span class="mono" style="font-size:11px;color:var(--obs);">LEI 01</span><span>O texto lidera a composição.</span></div>
+            <div class="hair-row"><span class="mono" style="font-size:11px;color:var(--obs);">LEI 02</span><span>Respiro é método (margem 64px).</span></div>
+            <div class="hair-row"><span class="mono" style="font-size:11px;color:var(--obs);">LEI 03</span><span>Toda peça termina em convite.</span></div>
+            <div class="hair-row"><span class="mono" style="font-size:11px;color:var(--obs);">LEI 04</span><span>Imagem em retângulo cheio com crédito.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Multiversocial · Tipografia</span>
+        <span>06 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 16 SIGNOS E 5 FERRAMENTAS -->
+    <section class="slide">
+      <div class="slide-top">
+        <span>06 · Ecossistema Vivo</span>
+        <span>16 Signos e 5 Ferramentas no Navegador</span>
+      </div>
+      <div class="slide-main">
+        <h2 style="font-size:32px;margin-bottom:14px;">Dezesseis signos autorais (Editorial + CX, Dados e IA)</h2>
+        <div class="sign-grid"><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><circle cx="0" cy="0" r="28" fill="none" stroke="#1E2538" stroke-width="2"/><circle cx="0" cy="0" r="17" fill="none" stroke="#8FB4DE" stroke-width="2" stroke-dasharray="4 3"/><circle cx="21" cy="-15" r="4" fill="#E0A15C"/><circle cx="0" cy="0" r="7" fill="#E9E7E1"/></svg>
+      <div class="sign-name">Astrolábio / Mira</div>
+    </div><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><ellipse cx="-7" cy="2" rx="28" ry="11" transform="rotate(-22 -7 2)" fill="none" stroke="#E0A15C" stroke-width="2.4"/><ellipse cx="7" cy="-2" rx="28" ry="11" transform="rotate(22 7 -2)" fill="none" stroke="#8FB4DE" stroke-width="2.2"/><circle cx="-10" cy="2" r="6" fill="#E9E7E1"/><circle cx="10" cy="-2" r="6" fill="#E9E7E1"/></svg>
+      <div class="sign-name">Órbitas Cruzadas</div>
+    </div><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><path d="M -30 12 A 34 15 -22 1 1 28 -16" fill="none" stroke="#1E2538" stroke-width="2"/><ellipse cx="-2" cy="1" rx="24" ry="10" transform="rotate(-22)" fill="none" stroke="#E0A15C" stroke-width="2.4"/><circle cx="-8" cy="2" r="10" fill="none" stroke="#8FB4DE" stroke-width="1.8"/><circle cx="-8" cy="2" r="5" fill="#E9E7E1"/></svg>
+      <div class="sign-name">Arcos Expansivos</div>
+    </div><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><g transform="rotate(-22)"><path d="M -28 0 Q 0 -24 28 0 Q 0 24 -28 0 Z" fill="none" stroke="#E9E7E1" stroke-width="2.4"/><circle cx="0" cy="0" r="6" fill="#E0A15C"/></g></svg>
+      <div class="sign-name">Lente de Olhar</div>
+    </div><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><polyline points="-28,12 -12,-10 7,5 26,-12 32,8" fill="none" stroke="#1E2538" stroke-width="2"/><circle cx="-28" cy="12" r="3.5" fill="#8FB4DE"/><circle cx="-12" cy="-10" r="5.5" fill="#E9E7E1"/><circle cx="7" cy="5" r="5" fill="#E0A15C"/><circle cx="26" cy="-12" r="5" fill="#E9E7E1"/></svg>
+      <div class="sign-name">Constelação Aberta</div>
+    </div><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><g transform="rotate(-22)"><path d="M 22 -8 A 30 12 0 1 0 24 8" fill="none" stroke="#E9E7E1" stroke-width="2.8" stroke-linecap="round"/><circle cx="28" cy="5" r="4.5" fill="#E0A15C"/></g><circle cx="-2" cy="0" r="7" fill="#E9E7E1"/></svg>
+      <div class="sign-name">Órbita em Aberto</div>
+    </div><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><circle cx="0" cy="0" r="20" fill="none" stroke="#8FB4DE" stroke-width="1.8"/><g transform="rotate(-22)"><polygon points="0,-26 5,0 -5,0" fill="#E0A15C"/><polygon points="0,-26 6,0 0,26 -6,0" fill="none" stroke="#E9E7E1" stroke-width="2"/></g></svg>
+      <div class="sign-name">Bússola</div>
+    </div><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><g transform="rotate(-22)"><circle cx="-15" cy="0" r="13" fill="none" stroke="#8FB4DE" stroke-width="2"/><circle cx="0" cy="0" r="13" fill="#080C16" stroke="#E9E7E1" stroke-width="2"/><circle cx="15" cy="0" r="13" fill="#E9E7E1"/><circle cx="-28" cy="-12" r="3.5" fill="#E0A15C"/></g></svg>
+      <div class="sign-name">Camadas do Real</div>
+    </div><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><g transform="rotate(-22)"><path d="M -8 -12 A 15 15 0 0 1 -8 12" fill="none" stroke="#8FB4DE" stroke-width="2.2"/><path d="M 4 -20 A 24 24 0 0 1 4 20" fill="none" stroke="#E9E7E1" stroke-width="2.4"/><circle cx="24" cy="-8" r="4" fill="#E0A15C"/><circle cx="-22" cy="0" r="7" fill="#E9E7E1"/></g></svg>
+      <div class="sign-name">Sinal e Escuta</div>
+    </div><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><path d="M -32 14 C -16 14, -12 -14, 0 -4 C 12 6, 18 -16, 32 -12" fill="none" stroke="#E9E7E1" stroke-width="2.5"/><circle cx="0" cy="-4" r="5" fill="#E0A15C"/><circle cx="32" cy="-12" r="5.5" fill="#E9E7E1"/></svg>
+      <div class="sign-name">Trajetória e Atrito</div>
+    </div><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><line x1="-26" y1="20" x2="26" y2="20" stroke="#1E2538" stroke-width="1.8"/><rect x="-20" y="6" width="8" height="14" fill="#8FB4DE"/><rect x="-8" y="-4" width="8" height="24" fill="#E9E7E1"/><rect x="4" y="-16" width="8" height="36" fill="#E0A15C"/><rect x="16" y="0" width="8" height="20" fill="#8FB4DE"/></svg>
+      <div class="sign-name">Pulso de Dados</div>
+    </div><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><g transform="rotate(-22)"><path d="M -26 -3 A 27 13 0 0 1 25 -5" fill="none" stroke="#E9E7E1" stroke-width="2.4"/><path d="M 26 3 A 27 13 0 0 1 -25 5" fill="none" stroke="#8FB4DE" stroke-width="2.2"/></g><circle cx="18" cy="-14" r="4" fill="#E0A15C"/><circle cx="0" cy="0" r="7" fill="#E9E7E1"/></svg>
+      <div class="sign-name">Ciclo de Vínculo</div>
+    </div><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><ellipse cx="0" cy="0" rx="30" ry="12" transform="rotate(-22)" fill="none" stroke="#8FB4DE" stroke-width="2"/><polygon points="0,-22 22,0 0,22 -22,0" fill="none" stroke="#E9E7E1" stroke-width="2"/><circle cx="22" cy="0" r="4" fill="#E0A15C"/><circle cx="0" cy="0" r="6" fill="#E9E7E1"/></svg>
+      <div class="sign-name">Núcleo Sintético</div>
+    </div><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><circle cx="0" cy="0" r="24" fill="none" stroke="#1E2538" stroke-width="1.6" stroke-dasharray="3 4"/><circle cx="5" cy="0" r="14" fill="none" stroke="#E9E7E1" stroke-width="2.2"/><circle cx="10" cy="-2" r="4.5" fill="#E0A15C"/><circle cx="0" cy="-5" r="3" fill="#8FB4DE"/></svg>
+      <div class="sign-name">Amostra e Universo</div>
+    </div><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><g transform="rotate(-22)"><path d="M -14 -18 A 20 20 0 0 0 -14 18" fill="none" stroke="#E9E7E1" stroke-width="2.6"/><path d="M 14 -18 A 20 20 0 0 1 14 18" fill="none" stroke="#8FB4DE" stroke-width="2.6"/><circle cx="0" cy="0" r="5.5" fill="#E0A15C"/></g></svg>
+      <div class="sign-name">Chão Comum</div>
+    </div><div class="sign-cell">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -30 84 60" style="width:54px;height:38px;display:block;"><path d="M -28 14 Q -4 18 14 -6" fill="none" stroke="#1E2538" stroke-width="2" stroke-dasharray="3 3"/><circle cx="-12" cy="12" r="3.5" fill="#8FB4DE"/><circle cx="2" cy="6" r="4.5" fill="#E0A15C"/><g transform="translate(18,-10) rotate(24)"><polygon points="0,-14 6,4 0,10 -6,4" fill="none" stroke="#E9E7E1" stroke-width="2"/></g></svg>
+      <div class="sign-name">Traço e Caderno</div>
+    </div></div>
+        <p class="mono" style="font-size:12px;color:var(--obs);margin-top:20px;">
+          ESTÚDIO DE ANIMAÇÃO · GERADOR DE GRÁFICOS · ESTÚDIO DE CARROSSÉIS · ENQUADRADOR DOCUMENTAL · REVISOR DE VOZ
+        </p>
+      </div>
+      <div class="slide-foot">
+        <span>marca.multiversocial.blog</span>
+        <span>07 / 08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: ENCERRAMENTO EM CONVITE -->
+    <section class="slide slide-dots">
+      <div class="slide-top">
+        <span>Multiversocial · Encerramento</span>
+        <span>Lei 3 · Convite</span>
+      </div>
+      <div class="slide-main">
+        <div style="display:flex;gap:12px;margin-bottom:24px;">
+          <span style="width:10px;height:10px;border-radius:999px;background:var(--accent);display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:999px;background:var(--accent);display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:999px;background:var(--accent);display:inline-block;"></span>
+        </div>
+        <h1>Topa embarcar nessa comigo?</h1>
+        <p style="font-size:18px;margin-top:18px;max-width:60ch;">
+          Explore o caderno interativo, os ensaios do blog e as cinco ferramentas abertas no navegador.
+        </p>
+        <p class="mono" style="font-size:13px;color:var(--obs);margin-top:22px;">
+          marca.multiversocial.blog · multiversocial.blog · augusto@multiversocial.blog · @multiversocial
+        </p>
+      </div>
+      <div class="slide-foot">
+        <span>Por Augusto Nunes · São Paulo</span>
+        <span>08 / 08</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      document.getElementById('printPdfBtn').addEventListener('click', function () { window.print(); });
+    })();
+  </script>
+</body>
+</html>
