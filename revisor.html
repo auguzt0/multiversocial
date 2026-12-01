@@ -72,8 +72,8 @@
     </div>
   </header>
   <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3 lg:py-4 lg:h-[calc(100vh-56px)] lg:overflow-hidden">
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_420px] gap-4 items-start lg:items-stretch lg:h-full">
-      <section class="mv-surface border mv-border rounded-lg p-4 sm:p-5 flex flex-col gap-3.5 lg:h-full lg:overflow-y-auto mv-scroll">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_420px] lg:grid-rows-[minmax(0,1fr)] gap-4 items-start lg:items-stretch lg:h-full lg:min-h-0">
+      <section class="mv-surface border mv-border rounded-lg p-4 sm:p-5 flex flex-col gap-3.5 lg:h-full lg:min-h-0 lg:overflow-y-auto mv-scroll">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="mv-kicker">Auditoria instantânea de texto ou legenda</span>
           <span id="wordStats" class="font-mono-mv text-[11px] mv-obs">0 palavras</span>
@@ -89,7 +89,7 @@
         <div id="auditResults" class="flex flex-col gap-2 text-xs" aria-live="polite"></div>
       </section>
 
-      <aside class="mv-surface border mv-border rounded-lg p-4 sm:p-5 flex flex-col gap-3.5 lg:h-full lg:overflow-y-auto mv-scroll">
+      <aside class="mv-surface border mv-border rounded-lg p-4 sm:p-5 flex flex-col gap-3.5 lg:h-full lg:min-h-0 lg:overflow-y-auto mv-scroll">
         <div class="mv-kicker">Gerador de nomenclatura e carimbo</div>
         <div class="grid grid-cols-2 gap-2">
           <div>

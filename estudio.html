@@ -459,13 +459,13 @@
 
   <!-- Layout UX: Palco fixo no topo no celular (nunca some ao rolar controles) e à esquerda no desktop -->
   <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3 lg:py-4 lg:h-[calc(100vh-56px)] lg:overflow-hidden">
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_410px] gap-4 lg:gap-5 items-start lg:items-stretch lg:h-full">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_410px] lg:grid-rows-[minmax(0,1fr)] gap-4 lg:gap-5 items-start lg:items-stretch lg:h-full lg:min-h-0">
 
       <!-- =====================================================================
            PALCO PROTAGONISTA (Sticky no mobile; altura 100% fixa no desktop)
            ===================================================================== -->
-      <section class="mv-stage-sticky flex flex-col gap-2.5 min-w-0 pb-2 lg:pb-0 lg:static lg:h-full" aria-label="Palco de visualização">
-        <div class="mv-surface border mv-border rounded-lg p-3 sm:p-4 flex flex-col gap-2.5 sm:gap-3 lg:h-full">
+      <section class="mv-stage-sticky flex flex-col gap-2.5 min-w-0 pb-2 lg:pb-0 lg:static lg:h-full lg:min-h-0 lg:overflow-hidden" aria-label="Palco de visualização">
+        <div class="mv-surface border mv-border rounded-lg p-3 sm:p-4 flex flex-col gap-2.5 sm:gap-3 lg:h-full lg:min-h-0 lg:overflow-hidden">
           <!-- Barra superior minimalista -->
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -481,8 +481,8 @@
           </div>
 
           <!-- Palco central (compacto no celular para sobrar espaço aos controles abaixo) -->
-          <div id="stageShell" class="w-full h-[31vh] min-h-[196px] max-h-[270px] sm:h-[38vh] sm:max-h-[360px] lg:h-auto lg:max-h-none lg:flex-1 lg:min-h-0 mv-backdrop border mv-border rounded-md p-2.5 sm:p-3.5 flex items-center justify-center overflow-hidden">
-            <div id="stageFrame" class="relative border mv-border mv-bg overflow-hidden select-none shrink-0">
+          <div id="stageShell" class="relative w-full h-[31vh] min-h-[196px] max-h-[270px] sm:h-[38vh] sm:max-h-[360px] lg:h-auto lg:max-h-none lg:flex-1 lg:min-h-0 mv-backdrop border mv-border rounded-md p-2.5 sm:p-3.5 flex items-center justify-center overflow-hidden">
+            <div id="stageFrame" class="relative border mv-border mv-bg overflow-hidden select-none shrink-0" style="width:1px;height:1px;">
               <canvas id="previewCanvas" width="1080" height="1920" class="block w-full h-full"></canvas>
               <div id="guidesOverlay" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
             </div>
@@ -4479,9 +4479,11 @@
       /** Redimensiona suavemente a moldura de prévia respeitando a proporção real */
       function resizeStageFrame() {
         const fmt = getCurrentFormat();
+        dom.stageFrame.style.width = '1px';
+        dom.stageFrame.style.height = '1px';
         const shellRect = dom.stageShell.getBoundingClientRect();
-        const maxW = Math.max(200, shellRect.width - 32);
-        const maxH = Math.max(170, shellRect.height - 20);
+        const maxW = Math.max(160, shellRect.width - 28);
+        const maxH = Math.max(160, shellRect.height - 24);
 
         const aspect = fmt.w / fmt.h;
         let boxW = maxW;
@@ -5876,6 +5878,7 @@
 
         // Redimensionamento e atalhos
         window.addEventListener('resize', resizeStageFrame);
+      if (typeof ResizeObserver !== 'undefined') { new ResizeObserver(() => resizeStageFrame()).observe(dom.stageShell); }
         window.addEventListener('keydown', (e) => {
           const tag = e.target && e.target.tagName;
           if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'BUTTON') return;

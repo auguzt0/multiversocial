@@ -72,9 +72,9 @@
     </div>
   </header>
   <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3 lg:py-4 lg:h-[calc(100vh-56px)] lg:overflow-hidden">
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_390px] gap-4 items-start lg:items-stretch lg:h-full">
-      <section class="sticky top-12 z-20 lg:static mv-bg pb-2 lg:pb-0 lg:h-full">
-        <div class="mv-surface border mv-border rounded-lg p-3 sm:p-4 flex flex-col gap-3 lg:h-full">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_390px] lg:grid-rows-[minmax(0,1fr)] gap-4 items-start lg:items-stretch lg:h-full lg:min-h-0">
+      <section class="sticky top-12 z-20 lg:static mv-bg pb-2 lg:pb-0 lg:h-full lg:min-h-0 lg:overflow-hidden">
+        <div class="mv-surface border mv-border rounded-lg p-3 sm:p-4 flex flex-col gap-3 lg:h-full lg:min-h-0 lg:overflow-hidden">
           <div class="flex items-center justify-between gap-2">
             <span class="mv-kicker">Prévia com procedência oficial</span>
             <span class="font-mono-mv text-[10px] mv-obs">Sem borda arredondada · Sem sombra</span>
@@ -92,7 +92,7 @@
         </div>
       </section>
 
-      <aside class="mv-surface border mv-border rounded-lg p-4 flex flex-col gap-3.5 lg:h-full lg:overflow-y-auto mv-scroll">
+      <aside class="mv-surface border mv-border rounded-lg p-4 flex flex-col gap-3.5 lg:h-full lg:min-h-0 lg:overflow-y-auto mv-scroll">
         <div>
           <label for="imgInput" class="block mv-kicker mb-1.5">Imagem ou captura de tela (até 25 MB)</label>
           <input id="imgInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="mv-input w-full px-2.5 py-2 rounded-md text-xs" />
