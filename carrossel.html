@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+  <title>Estúdio de Carrosséis · Multiversocial</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root, [data-theme='escuro'] {
+      --bg: #080C16; --surface: #0E1424; --ink: #E9E7E1;
+      --accent: #E0A15C; --accent-ink: #080C16; --obs: #8FB4DE;
+      --grid: #22304A; --border: #1E2538; --sec: #A8B0C0; --muted: #8A93A5;
+      --backdrop: #050810; --ok: #6BA387; --warn: #E07A5F;
+    }
+    [data-theme='claro'] {
+      --bg: #F4F1EA; --surface: #ECE8DE; --ink: #10141F;
+      --accent: #B96F2E; --accent-ink: #F4F1EA; --obs: #3E6B9E;
+      --grid: #DCD6C8; --border: #DCD6C8; --sec: #4B5263; --muted: #5B6374;
+      --backdrop: #E5E0D4; --ok: #2E6F52; --warn: #A63429;
+    }
+    html, body { background: var(--bg); color: var(--ink); font-family: 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    .font-serif-mv { font-family: 'Newsreader', Georgia, serif; }
+    .font-mono-mv { font-family: 'IBM Plex Mono', monospace; }
+    .mv-bg { background: var(--bg); } .mv-surface { background: var(--surface); } .mv-backdrop { background: var(--backdrop); }
+    .mv-border { border-color: var(--border); } .mv-ink { color: var(--ink); } .mv-sec { color: var(--sec); }
+    .mv-muted { color: var(--muted); } .mv-accent { color: var(--accent); } .mv-obs { color: var(--obs); }
+    .mv-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .mv-input, .mv-select { background: var(--bg); border: 1px solid var(--border); color: var(--ink); transition: border-color 120ms; }
+    .mv-input:focus, .mv-select:focus { outline: none; border-color: var(--obs); }
+    @media (max-width: 1023px) {
+      .mv-input, .mv-select { font-size: 16px; }
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--obs); outline-offset: 2px;
+    }
+    .mv-choice { background: var(--bg); border: 1px solid var(--border); color: var(--muted); transition: border-color 120ms, color 120ms; min-height: 38px; }
+    .mv-choice:hover { border-color: var(--obs); color: var(--ink); }
+    .mv-choice.is-active { border-color: var(--accent); color: var(--ink); }
+    .mv-btn-primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); transition: opacity 120ms; min-height: 38px; }
+    .mv-btn-primary:hover:not(:disabled) { opacity: 0.9; }
+    .mv-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .mv-btn-ghost { background: var(--bg); color: var(--ink); border: 1px solid var(--border); transition: border-color 120ms, color 120ms; min-height: 38px; }
+    .mv-btn-ghost:hover:not(:disabled) { border-color: var(--obs); color: var(--obs); }
+    .mv-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+    .mv-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .mv-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    .mv-toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; transition: opacity 180ms, transform 180ms; z-index: 60; }
+    .mv-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body class="min-h-screen mv-bg mv-ink">
+  <header class="sticky top-0 z-30 border-b mv-border mv-bg">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-12 lg:h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="index.html" class="mv-btn-ghost px-2.5 py-1.5 rounded-md font-mono-mv text-[10px] uppercase tracking-[0.08em] inline-flex items-center shrink-0">← Marca</a>
+        <svg class="w-6 h-4 shrink-0 hidden sm:block" viewBox="-340 -200 680 400" aria-hidden="true">
+          <circle cx="0" cy="0" r="72" fill="var(--ink)" />
+          <ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="var(--accent)" stroke-width="26" />
+        </svg>
+        <div class="flex items-baseline gap-2 min-w-0">
+          <h1 class="font-serif-mv text-base sm:text-lg font-normal mv-ink truncate">Estúdio de Carrosséis</h1>
+          <span class="hidden md:inline font-mono-mv text-[10px] mv-muted">Margem 64px · Barra Orbital · Convite</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="themeBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md font-mono-mv text-[10px] uppercase tracking-[0.08em]" aria-label="Alternar entre modo escuro e claro">Escuro / Claro</button>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3 lg:py-4 lg:h-[calc(100vh-56px)] lg:overflow-hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_410px] gap-4 items-start lg:items-stretch lg:h-full">
+      <section class="sticky top-12 z-20 lg:static mv-bg pb-2 lg:pb-0 lg:h-full">
+        <div class="mv-surface border mv-border rounded-lg p-3 sm:p-4 flex flex-col gap-3 lg:h-full">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button id="prevSlideBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded text-xs" aria-label="Slide anterior">←</button>
+              <span id="slideCounter" class="font-mono-mv text-xs mv-obs px-2">Slide 1 / 4</span>
+              <button id="nextSlideBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded text-xs" aria-label="Próximo slide">→</button>
+            </div>
+            <div id="slideDots" class="flex items-center gap-1.5 overflow-x-auto mv-scroll" role="tablist" aria-label="Selecionar slide"></div>
+            <span id="coverWarn" class="hidden font-mono-mv text-[10px] px-2 py-0.5 rounded border" style="border-color:var(--warn); color:var(--warn);">Capa acima de 4 palavras</span>
+          </div>
+          <div class="w-full h-[32vh] min-h-[190px] max-h-[280px] lg:max-h-none lg:h-auto lg:flex-1 lg:min-h-0 mv-backdrop border mv-border rounded-md p-3 flex items-center justify-center overflow-hidden">
+            <canvas id="slideCanvas" width="1080" height="1350" class="max-w-full max-h-full block border mv-border" aria-label="Prévia do slide atual"></canvas>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono-mv text-[10px] mv-muted">MVS apenas na capa · Alt + ←/→ navega entre slides</span>
+            <div class="flex gap-2">
+              <button id="dlOneBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md text-xs font-medium">Baixar Slide</button>
+              <button id="dlAllBtn" type="button" class="mv-btn-primary px-3.5 py-1.5 rounded-md text-xs font-semibold">Baixar Todos (PNG)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="mv-surface border mv-border rounded-lg p-4 flex flex-col gap-3.5 lg:h-full lg:overflow-y-auto mv-scroll">
+        <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Formato do carrossel">
+          <button type="button" data-fmt="4x5" aria-pressed="true" class="mv-choice is-active py-1.5 rounded font-mono-mv text-xs">4:5 (1080×1350)</button>
+          <button type="button" data-fmt="1x1" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-xs">1:1 (1080×1080)</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="seriesIn" class="block mv-kicker mb-1">Série</label>
+            <input id="seriesIn" type="text" value="RASCUNHO #3" maxlength="32" class="mv-input w-full px-2.5 py-2 rounded-md font-mono-mv text-xs" />
+          </div>
+          <div>
+            <label for="mvsIn" class="block mv-kicker mb-1">Código MVS (só capa)</label>
+            <input id="mvsIn" type="text" value="MVS 0007" maxlength="16" class="mv-input w-full px-2.5 py-2 rounded-md font-mono-mv text-xs" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t mv-border gap-2">
+          <span class="mv-kicker">Editar slide atual</span>
+          <div class="flex gap-1.5">
+            <button id="addSlideBtn" type="button" class="mv-btn-ghost px-2.5 py-1 rounded text-xs">+ Slide</button>
+            <button id="delSlideBtn" type="button" class="mv-btn-ghost px-2.5 py-1 rounded text-xs">Remover</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="sTypeSel" class="block mv-kicker mb-1">Tipo do slide</label>
+          <select id="sTypeSel" class="mv-select w-full px-2.5 py-2 rounded-md text-xs">
+            <option value="capa">Capa (até 4 palavras + MVS)</option>
+            <option value="interno">Página interna (título + corpo)</option>
+            <option value="citacao">Citação editorial</option>
+            <option value="encerramento">Encerramento em convite (● ● ●)</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="sTitleIn" class="mv-kicker">Título / Frase principal</label>
+            <span id="titleCount" class="font-mono-mv text-[10px] mv-muted"></span>
+          </div>
+          <input id="sTitleIn" type="text" maxlength="180" class="mv-input w-full px-2.5 py-2 rounded-md text-xs" />
+        </div>
+
+        <div>
+          <label for="sBodyIn" class="block mv-kicker mb-1">Corpo / Apoio / Autoria</label>
+          <textarea id="sBodyIn" rows="4" maxlength="500" class="mv-input w-full px-2.5 py-2 rounded-md text-xs leading-relaxed"></textarea>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite" class="mv-toast mv-surface border mv-border px-4 py-2 rounded-md font-mono-mv text-xs mv-ink shadow-lg"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const PAL = {
+        escuro: { bg: '#080C16', ink: '#E9E7E1', accent: '#E0A15C', obs: '#8FB4DE', line: '#1E2538', sec: '#A8B0C0', muted: '#8A93A5', grid: '#22304A' },
+        claro:  { bg: '#F4F1EA', ink: '#10141F', accent: '#B96F2E', obs: '#3E6B9E', line: '#DCD6C8', sec: '#4B5263', muted: '#5B6374', grid: '#DCD6C8' },
+      };
+      const slides = [
+        { type: 'capa', title: 'O espaço entre as coisas', body: 'Aprendendo a explorar os mundos que só o Humano revela.' },
+        { type: 'interno', title: 'Nem tudo precisa chegar pronto', body: 'Às vezes, uma ideia cresce no intervalo entre o que já sabemos e o que ainda aprendemos a nomear. É nesse espaço que as perguntas ganham forma.' },
+        { type: 'citacao', title: '“Somos uma maneira do cosmos conhecer a si mesmo.”', body: 'Carl Sagan · Cosmos, 1980' },
+        { type: 'encerramento', title: 'Topa embarcar nessa comigo?', body: 'Qual perspectiva faltou nesta conversa? Deixe nos comentários ou envie para alguém que observa isso de perto.' },
+      ];
+      const st = { mode: 'escuro', fmt: '4x5', idx: 0, exporting: false };
+      try { const saved = localStorage.getItem('mv-theme'); if (saved === 'claro' || saved === 'escuro') st.mode = saved; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', st.mode);
+
+      const canvas = document.getElementById('slideCanvas');
+      const ctx = canvas.getContext('2d');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null, rafId = 0;
+      const gridCache = {};
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function getGridPattern(mode) {
+        if (gridCache[mode]) return gridCache[mode];
+        const tile = document.createElement('canvas');
+        tile.width = 24; tile.height = 24;
+        const tctx = tile.getContext('2d');
+        tctx.fillStyle = PAL[mode].grid;
+        tctx.beginPath(); tctx.arc(12, 12, 1.3, 0, Math.PI * 2); tctx.fill();
+        gridCache[mode] = ctx.createPattern(tile, 'repeat');
+        return gridCache[mode];
+      }
+
+      function wrap(c, text, maxW) {
+        const words = (text || '').trim().split(/\s+/).filter(Boolean);
+        if (!words.length) return [];
+        const out = []; let cur = words[0];
+        for (let i = 1; i < words.length; i++) {
+          if (c.measureText(cur + ' ' + words[i]).width <= maxW) cur += ' ' + words[i];
+          else { out.push(cur); cur = words[i]; }
+        }
+        out.push(cur); return out;
+      }
+
+      function renderDots() {
+        const wrapEl = document.getElementById('slideDots');
+        wrapEl.textContent = '';
+        slides.forEach((_, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', String(i === st.idx));
+          btn.textContent = String(i + 1);
+          btn.className = 'font-mono-mv text-[10px] w-7 h-7 rounded border transition ' + (i === st.idx ? 'mv-choice is-active' : 'mv-choice');
+          btn.addEventListener('click', () => { st.idx = i; syncForm(); });
+          wrapEl.appendChild(btn);
+        });
+      }
+
+      function drawSlide(idx) {
+        rafId = 0;
+        const W = 1080, H = st.fmt === '4x5' ? 1350 : 1080;
+        canvas.width = W; canvas.height = H;
+        const p = PAL[st.mode], sl = slides[idx], pad = 64, innerW = W - pad * 2;
+        const series = document.getElementById('seriesIn').value.trim().toUpperCase();
+        const mvs = document.getElementById('mvsIn').value.trim().toUpperCase();
+
+        ctx.fillStyle = p.bg; ctx.fillRect(0, 0, W, H);
+        if (sl.type !== 'interno') {
+          ctx.fillStyle = getGridPattern(st.mode);
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        ctx.font = '500 20px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        const topText = sl.type === 'capa' ? [series, mvs].filter(Boolean).join(' · ') : ([series, (idx + 1) + ' DE ' + slides.length].filter(Boolean).join(' · '));
+        ctx.fillText(topText, pad, pad);
+
+        ctx.textAlign = 'left';
+        const wc = sl.title.trim().split(/\s+/).filter(Boolean).length;
+        if (idx === st.idx) {
+          document.getElementById('titleCount').textContent = sl.type === 'capa' ? (wc + '/4 palavras') : (wc + ' palavras');
+          document.getElementById('coverWarn').classList.toggle('hidden', sl.type !== 'capa' || wc <= 4);
+        }
+
+        if (sl.type === 'capa') {
+          ctx.font = '400 84px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
+          let y = Math.round(H * 0.34);
+          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, pad, y); y += 94; });
+          if (sl.body) {
+            y += 24; ctx.font = '400 28px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
+            wrap(ctx, sl.body, innerW - 60).forEach(ln => { ctx.fillText(ln, pad, y); y += 44; });
+          }
+        } else if (sl.type === 'interno') {
+          ctx.font = '400 62px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
+          let y = Math.round(H * 0.20);
+          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, pad, y); y += 72; });
+          y += 36; ctx.font = '400 32px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
+          wrap(ctx, sl.body, innerW).forEach(ln => { ctx.fillText(ln, pad, y); y += 52; });
+        } else if (sl.type === 'citacao') {
+          ctx.font = 'italic 400 54px "Newsreader", Georgia, serif';
+          const qLines = wrap(ctx, sl.title, innerW - 44);
+          ctx.font = '500 21px "IBM Plex Mono", monospace';
+          const aLines = wrap(ctx, sl.body.toUpperCase(), innerW - 44);
+          const blockH = qLines.length * 68 + (aLines.length ? 28 + aLines.length * 30 : 0);
+          const startY = Math.max(pad + 96, Math.round((H - blockH) * 0.46));
+
+          ctx.fillStyle = p.obs; ctx.fillRect(pad, startY, 3, Math.max(120, blockH));
+          ctx.font = 'italic 400 54px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
+          let y = startY;
+          qLines.forEach(ln => { ctx.fillText(ln, pad + 32, y); y += 68; });
+          if (aLines.length) {
+            y += 24; ctx.font = '500 21px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted;
+            aLines.forEach(ln => { ctx.fillText(ln, pad + 32, y); y += 30; });
+          }
+        } else {
+          const cy = Math.round(H * 0.33);
+          ctx.fillStyle = p.accent;
+          [0, 32, 64].forEach(dx => { ctx.beginPath(); ctx.arc(pad + 6 + dx, cy, 6, 0, Math.PI * 2); ctx.fill(); });
+          let y = cy + 48;
+          ctx.font = '400 72px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
+          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, pad, y); y += 84; });
+          y += 24; ctx.font = '400 28px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
+          wrap(ctx, sl.body, innerW - 40).forEach(ln => { ctx.fillText(ln, pad, y); y += 44; });
+        }
+
+        const barY = H - pad - 44;
+        ctx.strokeStyle = p.line; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(pad, barY); ctx.lineTo(W - pad, barY); ctx.stroke();
+        const n = slides.length;
+        for (let i = 0; i < n; i++) {
+          const cx = n === 1 ? W / 2 : pad + (innerW * i) / (n - 1);
+          ctx.fillStyle = i === idx ? p.ink : p.obs;
+          ctx.globalAlpha = i === idx ? 1 : 0.55;
+          ctx.beginPath(); ctx.arc(cx, barY, i === idx ? 6 : 3.5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.font = '400 20px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted; ctx.textBaseline = 'bottom';
+        ctx.textAlign = 'left'; ctx.fillText('multiversocial.blog', pad, H - pad);
+        ctx.textAlign = 'right'; ctx.fillText('@multiversocial', W - pad, H - pad);
+      }
+
+      function scheduleDraw() {
+        if (!rafId) rafId = requestAnimationFrame(() => drawSlide(st.idx));
+      }
+
+      function syncForm() {
+        const sl = slides[st.idx];
+        document.getElementById('slideCounter').textContent = 'Slide ' + (st.idx + 1) + ' / ' + slides.length;
+        document.getElementById('sTypeSel').value = sl.type;
+        document.getElementById('sTitleIn').value = sl.title;
+        document.getElementById('sBodyIn').value = sl.body;
+        document.getElementById('delSlideBtn').disabled = slides.length <= 1;
+        renderDots();
+        drawSlide(st.idx);
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        st.mode = st.mode === 'escuro' ? 'claro' : 'escuro';
+        document.documentElement.setAttribute('data-theme', st.mode);
+        try { localStorage.setItem('mv-theme', st.mode); } catch (e) {}
+        scheduleDraw();
+      });
+      document.querySelectorAll('[data-fmt]').forEach(b => b.addEventListener('click', () => {
+        st.fmt = b.dataset.fmt;
+        document.querySelectorAll('[data-fmt]').forEach(x => {
+          x.classList.toggle('is-active', x === b);
+          x.setAttribute('aria-pressed', String(x === b));
+        });
+        scheduleDraw();
+      }));
+      document.getElementById('prevSlideBtn').addEventListener('click', () => { st.idx = (st.idx - 1 + slides.length) % slides.length; syncForm(); });
+      document.getElementById('nextSlideBtn').addEventListener('click', () => { st.idx = (st.idx + 1) % slides.length; syncForm(); });
+      document.getElementById('addSlideBtn').addEventListener('click', () => {
+        if (slides.length >= 12) return showToast('Limite editorial de 12 slides atingido.');
+        slides.splice(st.idx + 1, 0, { type: 'interno', title: 'Novo ponto de leitura', body: 'Desenvolva a ideia com respiro editorial.' });
+        st.idx++; syncForm(); showToast('Slide ' + (st.idx + 1) + ' adicionado');
+      });
+      document.getElementById('delSlideBtn').addEventListener('click', () => {
+        if (slides.length <= 1) return;
+        slides.splice(st.idx, 1); st.idx = Math.min(st.idx, slides.length - 1); syncForm(); showToast('Slide removido');
+      });
+      ['sTypeSel','sTitleIn','sBodyIn','seriesIn','mvsIn'].forEach(id => {
+        const handler = () => {
+          slides[st.idx].type = document.getElementById('sTypeSel').value;
+          slides[st.idx].title = document.getElementById('sTitleIn').value;
+          slides[st.idx].body = document.getElementById('sBodyIn').value;
+          scheduleDraw();
+        };
+        document.getElementById(id).addEventListener('input', handler);
+        document.getElementById(id).addEventListener('change', handler);
+      });
+      window.addEventListener('keydown', e => {
+        if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); st.idx = (st.idx - 1 + slides.length) % slides.length; syncForm(); }
+        if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); st.idx = (st.idx + 1) % slides.length; syncForm(); }
+      });
+      document.getElementById('dlOneBtn').addEventListener('click', () => {
+        drawSlide(st.idx);
+        canvas.toBlob(b => {
+          if (!b) return showToast('Não foi possível exportar o slide.');
+          triggerDownload(b, 'mv-carrossel-slide-' + String(st.idx + 1).padStart(2, '0') + '-' + st.fmt + '.png');
+          showToast('Slide ' + (st.idx + 1) + ' exportado');
+        }, 'image/png');
+      });
+      document.getElementById('dlAllBtn').addEventListener('click', async () => {
+        if (st.exporting) return;
+        st.exporting = true;
+        const btn = document.getElementById('dlAllBtn');
+        const orig = btn.textContent;
+        btn.disabled = true;
+        try {
+          for (let i = 0; i < slides.length; i++) {
+            btn.textContent = 'Exportando ' + (i + 1) + '/' + slides.length + '...';
+            drawSlide(i);
+            await new Promise(res => canvas.toBlob(b => {
+              if (b) triggerDownload(b, 'mv-carrossel-slide-' + String(i + 1).padStart(2, '0') + '-' + st.fmt + '.png');
+              setTimeout(res, 260);
+            }, 'image/png'));
+          }
+          showToast(slides.length + ' slides exportados');
+        } finally {
+          drawSlide(st.idx);
+          btn.textContent = orig;
+          btn.disabled = false;
+          st.exporting = false;
+        }
+      });
+      window.addEventListener('load', () => { if (document.fonts) document.fonts.ready.then(syncForm); else syncForm(); });
+    })();
+  </script>
+</body>
+</html>

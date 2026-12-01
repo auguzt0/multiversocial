@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+  <title>Gerador de Gráficos Editoriais · Multiversocial</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root, [data-theme='escuro'] {
+      --bg: #080C16; --surface: #0E1424; --ink: #E9E7E1;
+      --accent: #E0A15C; --accent-ink: #080C16; --obs: #8FB4DE;
+      --grid: #22304A; --border: #1E2538; --sec: #A8B0C0; --muted: #8A93A5;
+      --backdrop: #050810; --ok: #6BA387; --warn: #E07A5F;
+    }
+    [data-theme='claro'] {
+      --bg: #F4F1EA; --surface: #ECE8DE; --ink: #10141F;
+      --accent: #B96F2E; --accent-ink: #F4F1EA; --obs: #3E6B9E;
+      --grid: #DCD6C8; --border: #DCD6C8; --sec: #4B5263; --muted: #5B6374;
+      --backdrop: #E5E0D4; --ok: #2E6F52; --warn: #A63429;
+    }
+    html, body { background: var(--bg); color: var(--ink); font-family: 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    .font-serif-mv { font-family: 'Newsreader', Georgia, serif; }
+    .font-mono-mv { font-family: 'IBM Plex Mono', monospace; }
+    .mv-bg { background: var(--bg); } .mv-surface { background: var(--surface); } .mv-backdrop { background: var(--backdrop); }
+    .mv-border { border-color: var(--border); } .mv-ink { color: var(--ink); } .mv-sec { color: var(--sec); }
+    .mv-muted { color: var(--muted); } .mv-accent { color: var(--accent); } .mv-obs { color: var(--obs); }
+    .mv-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .mv-input, .mv-select { background: var(--bg); border: 1px solid var(--border); color: var(--ink); transition: border-color 120ms; }
+    .mv-input:focus, .mv-select:focus { outline: none; border-color: var(--obs); }
+    @media (max-width: 1023px) {
+      .mv-input, .mv-select { font-size: 16px; }
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--obs); outline-offset: 2px;
+    }
+    .mv-choice { background: var(--bg); border: 1px solid var(--border); color: var(--muted); transition: border-color 120ms, color 120ms; min-height: 38px; }
+    .mv-choice:hover { border-color: var(--obs); color: var(--ink); }
+    .mv-choice.is-active { border-color: var(--accent); color: var(--ink); }
+    .mv-btn-primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); transition: opacity 120ms; min-height: 38px; }
+    .mv-btn-primary:hover:not(:disabled) { opacity: 0.9; }
+    .mv-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .mv-btn-ghost { background: var(--bg); color: var(--ink); border: 1px solid var(--border); transition: border-color 120ms, color 120ms; min-height: 38px; }
+    .mv-btn-ghost:hover:not(:disabled) { border-color: var(--obs); color: var(--obs); }
+    .mv-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+    .mv-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .mv-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    .mv-toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; transition: opacity 180ms, transform 180ms; z-index: 60; }
+    .mv-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body class="min-h-screen mv-bg mv-ink">
+  <header class="sticky top-0 z-30 border-b mv-border mv-bg">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-12 lg:h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="index.html" class="mv-btn-ghost px-2.5 py-1.5 rounded-md font-mono-mv text-[10px] uppercase tracking-[0.08em] inline-flex items-center shrink-0">← Marca</a>
+        <svg class="w-6 h-4 shrink-0 hidden sm:block" viewBox="-340 -200 680 400" aria-hidden="true">
+          <circle cx="0" cy="0" r="72" fill="var(--ink)" />
+          <ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="var(--accent)" stroke-width="26" />
+        </svg>
+        <div class="flex items-baseline gap-2 min-w-0">
+          <h1 class="font-serif-mv text-base sm:text-lg font-normal mv-ink truncate">Gerador de Gráficos</h1>
+          <span class="hidden md:inline font-mono-mv text-[10px] mv-muted">CX Analytics · Pesquisa · Editorial</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="themeBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md font-mono-mv text-[10px] uppercase tracking-[0.08em]" aria-label="Alternar entre modo escuro e claro">Escuro / Claro</button>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3 lg:py-4 lg:h-[calc(100vh-56px)] lg:overflow-hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_400px] gap-4 items-start lg:items-stretch lg:h-full">
+      <section class="sticky top-12 z-20 lg:static mv-bg pb-2 lg:pb-0 lg:h-full">
+        <div class="mv-surface border mv-border rounded-lg p-3 sm:p-4 flex flex-col gap-3 lg:h-full">
+          <div class="flex items-center justify-between gap-2">
+            <span class="mv-kicker">Prévia vetorial ao vivo</span>
+            <span id="fmtBadge" class="font-mono-mv text-[10px] mv-obs">1080 × 1350 · 4:5</span>
+          </div>
+          <div class="w-full h-[32vh] min-h-[190px] max-h-[280px] lg:max-h-none lg:h-auto lg:flex-1 lg:min-h-0 mv-backdrop border mv-border rounded-md p-3 flex items-center justify-center overflow-hidden">
+            <canvas id="chartCanvas" width="1080" height="1350" class="max-w-full max-h-full block border mv-border" aria-label="Prévia do gráfico editorial"></canvas>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono-mv text-[10px] mv-muted">Ordem oficial: Âmbar · Azul · Luz/Tinta · Verde · Sem eixo vertical</span>
+            <div class="flex gap-2">
+              <button id="dlSvgBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md text-xs font-medium">Exportar SVG</button>
+              <button id="dlPngBtn" type="button" class="mv-btn-primary px-3.5 py-1.5 rounded-md text-xs font-semibold">Exportar PNG</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="mv-surface border mv-border rounded-lg p-4 flex flex-col gap-3.5 lg:h-full lg:overflow-y-auto mv-scroll">
+        <div class="flex items-center justify-between gap-2">
+          <span class="mv-kicker">Modelo inicial</span>
+          <div class="flex gap-1.5">
+            <button type="button" id="presetEdBtn" class="mv-btn-ghost px-2.5 py-1 rounded text-[11px]">Editorial</button>
+            <button type="button" id="presetCxBtn" class="mv-btn-ghost px-2.5 py-1 rounded text-[11px]">CX / VoC</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Tipo de gráfico">
+          <button type="button" data-ctype="barras" aria-pressed="true" class="mv-choice is-active py-2 rounded text-xs font-medium">Barras horizontais</button>
+          <button type="button" data-ctype="empilhada" aria-pressed="false" class="mv-choice py-2 rounded text-xs font-medium">Distribuição 100%</button>
+        </div>
+
+        <div>
+          <span class="block mv-kicker mb-1.5">Formato</span>
+          <div class="grid grid-cols-4 gap-1.5" role="group" aria-label="Formato de saída">
+            <button type="button" data-fmt="4x5" aria-pressed="true" class="mv-choice is-active py-1.5 rounded font-mono-mv text-[10px]">4:5</button>
+            <button type="button" data-fmt="1x1" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">1:1</button>
+            <button type="button" data-fmt="16x9" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">16:9</button>
+            <button type="button" data-fmt="191x1" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">1.91:1</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="stampIn" class="block mv-kicker mb-1">Carimbo de série (topo)</label>
+          <input id="stampIn" type="text" value="RASCUNHO #2 · 4 DE 8" maxlength="60" class="mv-input w-full px-2.5 py-2 rounded-md font-mono-mv text-xs" />
+        </div>
+
+        <div>
+          <label for="titleIn" class="block mv-kicker mb-1">Título (Newsreader)</label>
+          <input id="titleIn" type="text" value="Onde a conversa acontece de fato" maxlength="120" class="mv-input w-full px-2.5 py-2 rounded-md text-xs" />
+        </div>
+
+        <div>
+          <label for="subIn" class="block mv-kicker mb-1">Apoio curto (opcional)</label>
+          <input id="subIn" type="text" value="Distribuição percentual dos relatos analisados na escuta ativa." maxlength="160" class="mv-input w-full px-2.5 py-2 rounded-md text-xs" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="dataIn" class="mv-kicker">Dados (Rótulo ; Valor · até 4 linhas)</label>
+            <input id="unitIn" type="text" value="%" maxlength="6" aria-label="Unidade dos valores" class="mv-input w-16 px-2 py-1 rounded font-mono-mv text-[11px] text-center" title="Unidade" />
+          </div>
+          <textarea id="dataIn" rows="4" class="mv-input w-full px-2.5 py-2 rounded-md font-mono-mv text-xs leading-relaxed">Feeds mediados por algoritmo ; 64,5
+Grupos fechados e mensagens ; 23,5
+Fóruns e publicações independentes ; 12</textarea>
+          <p class="font-mono-mv text-[10px] mv-muted mt-1">Use ponto e vírgula (;) entre rótulo e valor. Aceita vírgula decimal.</p>
+        </div>
+
+        <div>
+          <label for="sourceIn" class="block mv-kicker mb-1">Fonte obrigatória (Mono 11px)</label>
+          <input id="sourceIn" type="text" value="FONTE: PESQUISA MULTIVERSOCIAL, 2026 · N = 1.200" maxlength="110" class="mv-input w-full px-2.5 py-2 rounded-md font-mono-mv text-xs" />
+        </div>
+
+        <label class="flex items-center gap-2.5 text-xs mv-sec cursor-pointer py-1">
+          <input id="gridChk" type="checkbox" checked class="w-4 h-4" style="accent-color:var(--accent);" />
+          <span>Grade de pontos 24px ao fundo</span>
+        </label>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite" class="mv-toast mv-surface border mv-border px-4 py-2 rounded-md font-mono-mv text-xs mv-ink shadow-lg"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const FMTS = { '4x5': [1080, 1350, '4:5'], '1x1': [1080, 1080, '1:1'], '16x9': [1920, 1080, '16:9'], '191x1': [1200, 628, '1.91:1'] };
+      const PAL = {
+        escuro: { bg: '#080C16', surface: '#0E1424', ink: '#E9E7E1', accent: '#E0A15C', valAccent: '#E0A15C', obs: '#8FB4DE', green: '#6BA387', line: '#1E2538', sec: '#A8B0C0', muted: '#8A93A5', grid: '#22304A' },
+        claro:  { bg: '#F4F1EA', surface: '#ECE8DE', ink: '#10141F', accent: '#B96F2E', valAccent: '#10141F', obs: '#3E6B9E', green: '#2E6F52', line: '#DCD6C8', sec: '#4B5263', muted: '#5B6374', grid: '#DCD6C8' },
+      };
+      const st = { mode: 'escuro', fmt: '4x5', ctype: 'barras' };
+      try { const saved = localStorage.getItem('mv-theme'); if (saved === 'claro' || saved === 'escuro') st.mode = saved; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', st.mode);
+
+      const canvas = document.getElementById('chartCanvas');
+      const ctx = canvas.getContext('2d');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null, rafId = 0;
+      const gridCache = {};
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function getGridPattern(mode) {
+        if (gridCache[mode]) return gridCache[mode];
+        const tile = document.createElement('canvas');
+        tile.width = 24; tile.height = 24;
+        const tctx = tile.getContext('2d');
+        tctx.fillStyle = PAL[mode].grid;
+        tctx.beginPath(); tctx.arc(12, 12, 1.3, 0, Math.PI * 2); tctx.fill();
+        gridCache[mode] = ctx.createPattern(tile, 'repeat');
+        return gridCache[mode];
+      }
+
+      function escXml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function formatVal(v) {
+        const n = Math.round(v * 100) / 100;
+        return String(n).replace('.', ',');
+      }
+
+      function parseRows() {
+        return document.getElementById('dataIn').value.split(/\r?\n/)
+          .map(l => l.trim()).filter(Boolean).slice(0, 4)
+          .map(l => {
+            const sep = l.includes(';') ? ';' : (l.includes('\t') ? '\t' : (l.includes('|') ? '|' : null));
+            const parts = sep ? l.split(sep) : [l, '0'];
+            const label = (parts[0] || '').trim();
+            const rawNum = (parts[1] || '0').trim().replace(/\s+/g, '').replace(',', '.');
+            const parsed = parseFloat(rawNum);
+            const val = Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+            return { label, val };
+          });
+      }
+
+      function wrapLines(c, text, maxW) {
+        const words = (text || '').trim().split(/\s+/).filter(Boolean);
+        if (!words.length) return [];
+        const lines = []; let cur = words[0];
+        for (let i = 1; i < words.length; i++) {
+          if (c.measureText(cur + ' ' + words[i]).width <= maxW) cur += ' ' + words[i];
+          else { lines.push(cur); cur = words[i]; }
+        }
+        lines.push(cur); return lines;
+      }
+
+      function clipText(c, text, maxW) {
+        let s = String(text || '');
+        if (c.measureText(s).width <= maxW) return s;
+        while (s.length > 1 && c.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+        return s + '…';
+      }
+
+      function collectModel() {
+        const [W, H, ratio] = FMTS[st.fmt];
+        const p = PAL[st.mode];
+        const pad = W >= 1600 ? 96 : 64;
+        const innerW = W - pad * 2;
+        const sc = Math.min(W, H) / 1080;
+        return {
+          W, H, ratio, p, pad, innerW, sc,
+          grid: document.getElementById('gridChk').checked,
+          stamp: document.getElementById('stampIn').value.trim().toUpperCase(),
+          title: document.getElementById('titleIn').value.trim(),
+          sub: document.getElementById('subIn').value.trim(),
+          unit: document.getElementById('unitIn').value.trim(),
+          source: document.getElementById('sourceIn').value.trim().toUpperCase(),
+          rows: parseRows(),
+          seriesCols: [p.accent, p.obs, p.ink, p.green],
+          valCols: [p.valAccent, p.obs, p.ink, p.green],
+        };
+      }
+
+      function draw() {
+        rafId = 0;
+        const m = collectModel();
+        const { W, H, ratio, p, pad, innerW, sc, rows, seriesCols, valCols } = m;
+        canvas.width = W; canvas.height = H;
+        document.getElementById('fmtBadge').textContent = W + ' × ' + H + ' · ' + ratio;
+
+        ctx.fillStyle = p.bg; ctx.fillRect(0, 0, W, H);
+        if (m.grid) {
+          ctx.fillStyle = getGridPattern(st.mode);
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        ctx.font = '500 ' + Math.round(20 * sc) + 'px "IBM Plex Mono", monospace';
+        ctx.fillStyle = p.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        if (m.stamp) ctx.fillText(clipText(ctx, m.stamp, innerW * 0.62), pad, pad);
+        ctx.textAlign = 'right'; ctx.fillText('MULTIVERSOCIAL.BLOG', W - pad, pad);
+
+        let y = pad + Math.round(78 * sc);
+        const tFs = Math.round((H < 700 ? 48 : 60) * sc);
+        ctx.font = '400 ' + tFs + 'px "Newsreader", Georgia, serif';
+        ctx.fillStyle = p.ink; ctx.textAlign = 'left';
+        wrapLines(ctx, m.title, innerW).slice(0, 3).forEach(ln => { ctx.fillText(ln, pad, y); y += Math.round(tFs * 1.15); });
+        if (m.sub) {
+          y += Math.round(8 * sc);
+          const sFs = Math.round((H < 700 ? 22 : 26) * sc);
+          ctx.font = '400 ' + sFs + 'px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
+          wrapLines(ctx, m.sub, innerW).slice(0, 2).forEach(ln => { ctx.fillText(ln, pad, y); y += Math.round(sFs * 1.45); });
+        }
+
+        y += Math.round(40 * sc);
+        const maxVal = Math.max(1, ...rows.map(r => r.val));
+        const totalVal = Math.max(1, rows.reduce((a, b) => a + b.val, 0));
+
+        if (!rows.length) {
+          ctx.font = '400 ' + Math.round(22 * sc) + 'px "IBM Plex Mono", monospace';
+          ctx.fillStyle = p.muted; ctx.fillText('ADICIONE LINHAS NO FORMATO RÓTULO ; VALOR', pad, y);
+        } else if (st.ctype === 'barras') {
+          const barH = Math.round(22 * sc);
+          const gap = Math.round((H < 700 ? 38 : 58) * sc);
+          rows.forEach((r, i) => {
+            const vTxt = formatVal(r.val) + m.unit;
+            ctx.font = '500 ' + Math.round(26 * sc) + 'px "IBM Plex Mono", monospace';
+            const vW = ctx.measureText(vTxt).width;
+            ctx.fillStyle = valCols[i % 4]; ctx.textAlign = 'right';
+            ctx.fillText(vTxt, W - pad, y);
+
+            const lFs = Math.round(24 * sc);
+            ctx.font = '400 ' + lFs + 'px "Archivo", sans-serif'; ctx.fillStyle = p.ink; ctx.textAlign = 'left';
+            ctx.fillText(clipText(ctx, r.label, innerW - vW - 24), pad, y);
+
+            const by = y + Math.round(lFs + 12 * sc);
+            ctx.fillStyle = p.surface; ctx.fillRect(pad, by, innerW, barH);
+            ctx.strokeStyle = p.line; ctx.lineWidth = 1; ctx.strokeRect(pad, by, innerW, barH);
+            ctx.fillStyle = seriesCols[i % 4]; ctx.fillRect(pad, by, innerW * (r.val / maxVal), barH);
+            y = by + barH + gap;
+          });
+        } else {
+          const barH = Math.round(48 * sc);
+          let cx = pad;
+          rows.forEach((r, i) => {
+            const wSeg = innerW * (r.val / totalVal);
+            ctx.fillStyle = seriesCols[i % 4]; ctx.fillRect(cx, y, wSeg, barH);
+            cx += wSeg;
+          });
+          y += barH + Math.round(36 * sc);
+          rows.forEach((r, i) => {
+            const vTxt = formatVal(r.val) + m.unit;
+            ctx.font = '500 ' + Math.round(24 * sc) + 'px "IBM Plex Mono", monospace';
+            const vW = ctx.measureText(vTxt).width;
+            ctx.fillStyle = valCols[i % 4]; ctx.textAlign = 'right';
+            ctx.fillText(vTxt, W - pad, y);
+
+            ctx.fillStyle = seriesCols[i % 4]; ctx.fillRect(pad, y + 4, Math.round(14 * sc), Math.round(14 * sc));
+            ctx.font = '400 ' + Math.round(23 * sc) + 'px "Archivo", sans-serif'; ctx.fillStyle = p.ink; ctx.textAlign = 'left';
+            ctx.fillText(clipText(ctx, r.label, innerW - vW - Math.round(48 * sc)), pad + Math.round(26 * sc), y);
+            y += Math.round(40 * sc);
+          });
+        }
+
+        const fy = H - pad;
+        ctx.strokeStyle = p.line; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(pad, fy - Math.round(34 * sc)); ctx.lineTo(W - pad, fy - Math.round(34 * sc)); ctx.stroke();
+        ctx.font = '400 ' + Math.round(18 * sc) + 'px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted;
+        ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+        ctx.fillText(clipText(ctx, m.source, innerW * 0.72), pad, fy);
+        ctx.textAlign = 'right'; ctx.fillText('@multiversocial', W - pad, fy);
+      }
+
+      function buildVectorSvg() {
+        const m = collectModel();
+        const { W, H, p, pad, innerW, sc, rows, seriesCols, valCols } = m;
+        const parts = [];
+        parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`);
+        parts.push(`<defs><pattern id="mvGrid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.3" fill="${p.grid}"/></pattern></defs>`);
+        parts.push(`<rect width="${W}" height="${H}" fill="${p.bg}"/>`);
+        if (m.grid) parts.push(`<rect width="${W}" height="${H}" fill="url(#mvGrid)"/>`);
+
+        const topFs = Math.round(20 * sc);
+        if (m.stamp) parts.push(`<text x="${pad}" y="${pad + topFs}" font-family="IBM Plex Mono, monospace" font-size="${topFs}" font-weight="500" fill="${p.muted}">${escXml(m.stamp)}</text>`);
+        parts.push(`<text x="${W - pad}" y="${pad + topFs}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="${topFs}" font-weight="500" fill="${p.muted}">MULTIVERSOCIAL.BLOG</text>`);
+
+        let y = pad + Math.round(78 * sc);
+        const tFs = Math.round((H < 700 ? 48 : 60) * sc);
+        ctx.font = '400 ' + tFs + 'px "Newsreader", Georgia, serif';
+        wrapLines(ctx, m.title, innerW).slice(0, 3).forEach(ln => {
+          parts.push(`<text x="${pad}" y="${y + Math.round(tFs * 0.85)}" font-family="Newsreader, Georgia, serif" font-size="${tFs}" fill="${p.ink}">${escXml(ln)}</text>`);
+          y += Math.round(tFs * 1.15);
+        });
+        if (m.sub) {
+          y += Math.round(8 * sc);
+          const sFs = Math.round((H < 700 ? 22 : 26) * sc);
+          ctx.font = '400 ' + sFs + 'px "Archivo", sans-serif';
+          wrapLines(ctx, m.sub, innerW).slice(0, 2).forEach(ln => {
+            parts.push(`<text x="${pad}" y="${y + Math.round(sFs * 0.85)}" font-family="Archivo, sans-serif" font-size="${sFs}" fill="${p.sec}">${escXml(ln)}</text>`);
+            y += Math.round(sFs * 1.45);
+          });
+        }
+
+        y += Math.round(40 * sc);
+        const maxVal = Math.max(1, ...rows.map(r => r.val));
+        const totalVal = Math.max(1, rows.reduce((a, b) => a + b.val, 0));
+
+        if (st.ctype === 'barras') {
+          const barH = Math.round(22 * sc);
+          const gap = Math.round((H < 700 ? 38 : 58) * sc);
+          rows.forEach((r, i) => {
+            const lFs = Math.round(24 * sc);
+            const vFs = Math.round(26 * sc);
+            const vTxt = formatVal(r.val) + m.unit;
+            parts.push(`<text x="${pad}" y="${y + Math.round(lFs * 0.85)}" font-family="Archivo, sans-serif" font-size="${lFs}" fill="${p.ink}">${escXml(r.label)}</text>`);
+            parts.push(`<text x="${W - pad}" y="${y + Math.round(vFs * 0.85)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="${vFs}" font-weight="500" fill="${valCols[i % 4]}">${escXml(vTxt)}</text>`);
+            const by = y + Math.round(lFs + 12 * sc);
+            const bw = (innerW * (r.val / maxVal)).toFixed(1);
+            parts.push(`<rect x="${pad}" y="${by}" width="${innerW}" height="${barH}" fill="${p.surface}" stroke="${p.line}" stroke-width="1"/>`);
+            parts.push(`<rect x="${pad}" y="${by}" width="${bw}" height="${barH}" fill="${seriesCols[i % 4]}"/>`);
+            y = by + barH + gap;
+          });
+        } else {
+          const barH = Math.round(48 * sc);
+          let cx = pad;
+          rows.forEach((r, i) => {
+            const wSeg = innerW * (r.val / totalVal);
+            parts.push(`<rect x="${cx.toFixed(1)}" y="${y}" width="${wSeg.toFixed(1)}" height="${barH}" fill="${seriesCols[i % 4]}"/>`);
+            cx += wSeg;
+          });
+          y += barH + Math.round(36 * sc);
+          rows.forEach((r, i) => {
+            const lFs = Math.round(23 * sc);
+            const vFs = Math.round(24 * sc);
+            const sq = Math.round(14 * sc);
+            parts.push(`<rect x="${pad}" y="${y + 4}" width="${sq}" height="${sq}" fill="${seriesCols[i % 4]}"/>`);
+            parts.push(`<text x="${pad + Math.round(26 * sc)}" y="${y + Math.round(lFs * 0.85)}" font-family="Archivo, sans-serif" font-size="${lFs}" fill="${p.ink}">${escXml(r.label)}</text>`);
+            parts.push(`<text x="${W - pad}" y="${y + Math.round(vFs * 0.85)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="${vFs}" font-weight="500" fill="${valCols[i % 4]}">${escXml(formatVal(r.val) + m.unit)}</text>`);
+            y += Math.round(40 * sc);
+          });
+        }
+
+        const fy = H - pad;
+        const fFs = Math.round(18 * sc);
+        parts.push(`<line x1="${pad}" y1="${fy - Math.round(34 * sc)}" x2="${W - pad}" y2="${fy - Math.round(34 * sc)}" stroke="${p.line}" stroke-width="1.5"/>`);
+        parts.push(`<text x="${pad}" y="${fy}" font-family="IBM Plex Mono, monospace" font-size="${fFs}" fill="${p.muted}">${escXml(m.source)}</text>`);
+        parts.push(`<text x="${W - pad}" y="${fy}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="${fFs}" fill="${p.muted}">@multiversocial</text>`);
+        parts.push('</svg>');
+        return parts.join('\n');
+      }
+
+      function scheduleDraw() {
+        if (!rafId) rafId = requestAnimationFrame(draw);
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        st.mode = st.mode === 'escuro' ? 'claro' : 'escuro';
+        document.documentElement.setAttribute('data-theme', st.mode);
+        try { localStorage.setItem('mv-theme', st.mode); } catch (e) {}
+        scheduleDraw();
+      });
+      document.querySelectorAll('[data-fmt]').forEach(b => b.addEventListener('click', () => {
+        st.fmt = b.dataset.fmt;
+        document.querySelectorAll('[data-fmt]').forEach(x => {
+          x.classList.toggle('is-active', x === b);
+          x.setAttribute('aria-pressed', String(x === b));
+        });
+        scheduleDraw();
+      }));
+      document.querySelectorAll('[data-ctype]').forEach(b => b.addEventListener('click', () => {
+        st.ctype = b.dataset.ctype;
+        document.querySelectorAll('[data-ctype]').forEach(x => {
+          x.classList.toggle('is-active', x === b);
+          x.setAttribute('aria-pressed', String(x === b));
+        });
+        scheduleDraw();
+      }));
+      document.getElementById('presetEdBtn').addEventListener('click', () => {
+        document.getElementById('stampIn').value = 'RASCUNHO #2 · 4 DE 8';
+        document.getElementById('titleIn').value = 'Onde a conversa acontece de fato';
+        document.getElementById('subIn').value = 'Distribuição percentual dos relatos analisados na escuta ativa.';
+        document.getElementById('unitIn').value = '%';
+        document.getElementById('dataIn').value = 'Feeds mediados por algoritmo ; 64,5\nGrupos fechados e mensagens ; 23,5\nFóruns e publicações independentes ; 12';
+        document.getElementById('sourceIn').value = 'FONTE: PESQUISA MULTIVERSOCIAL, 2026 · N = 1.200';
+        scheduleDraw(); showToast('Modelo editorial carregado');
+      });
+      document.getElementById('presetCxBtn').addEventListener('click', () => {
+        document.getElementById('stampIn').value = 'CX ANALYTICS · ESCUTA ATIVA';
+        document.getElementById('titleIn').value = 'Principais pontos de atrito na jornada';
+        document.getElementById('subIn').value = 'Frequência dos motivos citados em entrevistas e chamados abertos.';
+        document.getElementById('unitIn').value = '%';
+        document.getElementById('dataIn').value = 'Tempo de resposta no atendimento ; 42\nClareza na cobrança e fatura ; 29\nAcompanhamento de entrega ; 18\nOnboarding inicial ; 11';
+        document.getElementById('sourceIn').value = 'FONTE: ANÁLISE VOC INTERNA · BASE EXEMPLO';
+        scheduleDraw(); showToast('Modelo CX / VoC carregado');
+      });
+      ['stampIn','titleIn','subIn','dataIn','unitIn','sourceIn','gridChk'].forEach(id => {
+        document.getElementById(id).addEventListener('input', scheduleDraw);
+        document.getElementById(id).addEventListener('change', scheduleDraw);
+      });
+      document.getElementById('dlPngBtn').addEventListener('click', () => {
+        draw();
+        canvas.toBlob(blob => {
+          if (!blob) return showToast('Não foi possível gerar o PNG.');
+          triggerDownload(blob, 'mv-grafico-' + st.fmt + '-' + st.mode + '.png');
+          showToast('PNG exportado (' + st.fmt + ')');
+        }, 'image/png');
+      });
+      document.getElementById('dlSvgBtn').addEventListener('click', () => {
+        const svg = buildVectorSvg();
+        triggerDownload(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), 'mv-grafico-' + st.fmt + '-' + st.mode + '.svg');
+        showToast('SVG vetorial exportado');
+      });
+      window.addEventListener('load', () => { if (document.fonts) document.fonts.ready.then(draw); else draw(); });
+    })();
+  </script>
+</body>
+</html>

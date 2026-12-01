@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Multiversocial · Brand Center</title>
+  <meta name="description" content="Sistema de marca, conceito, geometria vetorial, 16 signos gráficos e estúdio de animação da Multiversocial, por Augusto Nunes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root, [data-theme='escuro'] {
+      --bg: #080C16;
+      --surface: #0E1424;
+      --ink: #E9E7E1;
+      --accent: #E0A15C;
+      --accent-ink: #080C16;
+      --obs: #8FB4DE;
+      --grid: #22304A;
+      --border: #1E2538;
+      --sec: #A8B0C0;
+      --muted: #8A93A5;
+    }
+    [data-theme='claro'] {
+      --bg: #F4F1EA;
+      --surface: #ECE8DE;
+      --ink: #10141F;
+      --accent: #B96F2E;
+      --accent-ink: #F4F1EA;
+      --obs: #3E6B9E;
+      --grid: #DCD6C8;
+      --border: #DCD6C8;
+      --sec: #4B5263;
+      --muted: #5B6374;
+    }
+    html { scroll-behavior: smooth; }
+    html, body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Archivo', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .font-serif-mv { font-family: 'Newsreader', Georgia, serif; }
+    .font-mono-mv { font-family: 'IBM Plex Mono', monospace; }
+    .mv-bg { background-color: var(--bg); }
+    .mv-surface { background-color: var(--surface); }
+    .mv-border { border-color: var(--border); }
+    .mv-ink { color: var(--ink); }
+    .mv-sec { color: var(--sec); }
+    .mv-muted { color: var(--muted); }
+    .mv-accent { color: var(--accent); }
+    .mv-obs { color: var(--obs); }
+    .mv-dot-grid {
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--grid) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+      background-position: 12px 12px;
+    }
+    .mv-btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      transition: opacity 140ms ease;
+    }
+    .mv-btn-primary:hover { opacity: 0.9; }
+    .mv-btn-ghost {
+      background-color: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+    .mv-btn-ghost:hover { border-color: var(--obs); color: var(--obs); }
+    .mv-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--obs);
+    }
+    .mv-swatch-btn {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 140ms ease;
+    }
+    .mv-swatch-btn:hover { border-color: var(--obs); }
+    #copyToast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--obs);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    #copyToast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="min-h-screen mv-bg mv-ink">
+  <!-- Cabeçalho fixo enxuto -->
+  <header class="sticky top-0 z-40 border-b mv-border mv-bg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="#topo" class="flex items-center gap-2.5 min-w-0">
+        <svg class="w-7 h-5 shrink-0 block" viewBox="-340 -200 680 400" aria-hidden="true">
+          <circle cx="0" cy="0" r="72" fill="var(--ink)" />
+          <ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="var(--accent)" stroke-width="26" />
+        </svg>
+        <span class="font-serif-mv text-lg tracking-tight mv-ink truncate">Multiversocial</span>
+        <span class="hidden sm:inline font-mono-mv text-[10px] uppercase tracking-[0.1em] mv-muted">Brand Center</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 font-mono-mv text-[11px] uppercase tracking-[0.1em] mv-muted" aria-label="Navegação principal">
+        <a href="#conceito" class="hover:opacity-80">Conceito</a>
+        <a href="#sistema" class="hover:opacity-80">Sistema</a>
+        <a href="#signos" class="hover:opacity-80">Signos</a>
+        <a href="#materiais" class="hover:opacity-80">Materiais</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="themeToggleBtn" type="button" class="mv-btn-ghost px-2.5 py-1.5 rounded-md font-mono-mv text-[10px] uppercase tracking-[0.08em]">
+          Escuro / Claro
+        </button>
+        <a href="estudio.html" class="mv-btn-primary px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap">
+          Abrir Estúdio →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO -->
+    <section class="mv-dot-grid border-b mv-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-10 items-center">
+        <div class="flex flex-col gap-5">
+          <div class="mv-kicker">Sistema de Marca · Multiversocial</div>
+          <h1 class="font-serif-mv text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.06] tracking-tight mv-ink">
+            Instrumentos precisos apontados para gente.
+          </h1>
+          <p class="text-base sm:text-lg mv-sec max-w-xl leading-relaxed">
+            Aprendendo a explorar os mundos que só o Humano revela. Este é o guia vivo de identidade visual, geometria vetorial, signos gráficos e ferramentas de criação da Multiversocial, por Augusto Nunes.
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5 pt-2">
+            <a href="estudio.html" class="mv-btn-primary px-4 py-2.5 rounded-md text-xs sm:text-sm font-semibold">
+              Abrir Estúdio de Animação →
+            </a>
+            <a href="mv-manual-da-marca.pdf" target="_blank" rel="noopener" class="mv-btn-ghost px-4 py-2.5 rounded-md text-xs sm:text-sm font-medium">
+              Manual da Marca (PDF)
+            </a>
+            <a href="mv-apresentacao-da-marca.pdf" target="_blank" rel="noopener" class="mv-btn-ghost px-4 py-2.5 rounded-md text-xs sm:text-sm font-medium">
+              Apresentação (PDF)
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center justify-center p-6 sm:p-8 mv-surface border mv-border rounded-lg">
+          <div id="heroSymbolStage" class="w-full flex items-center justify-center py-4"></div>
+          <div class="font-mono-mv text-[10px] uppercase tracking-[0.12em] mv-muted mt-4 text-center">
+            Órbita (-22°) · 3 pontos Ubuntu atrás do núcleo · 24%
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCEITO, QUATRO LEIS E DUAS CAMADAS -->
+    <section id="conceito" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b mv-border">
+      <div class="mv-kicker mb-2">01 · Conceito e Fundamento</div>
+      <h2 class="font-serif-mv text-3xl sm:text-4xl font-normal tracking-tight mb-4">
+        Ciência social sob olhar de observatório
+      </h2>
+      <p class="mv-sec max-w-3xl leading-relaxed mb-8">
+        O cosmos nunca aparece como paisagem decorativa (nebulosa, planeta, foguete ou astronauta); o que aparece é o instrumento e o gesto de observar. Carl Sagan (<em>“Somos uma maneira do cosmos conhecer a si mesmo”</em>) indica de onde parte o olhar; o princípio ubuntu (<em>“Umuntu ngumuntu ngabantu”</em>) indica o que se encontra.
+      </p>
+
+      <!-- Escala de sentido -->
+      <div class="mv-surface border mv-border rounded-lg p-5 sm:p-6 mb-8">
+        <div class="font-mono-mv text-[10px] uppercase tracking-[0.12em] mv-muted mb-3">Escala de Sentido</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="border-l-2 pl-3" style="border-color:var(--ink);">
+            <div class="font-serif-mv text-lg mv-ink">Cada pessoa</div>
+            <div class="font-mono-mv text-[11px] mv-muted uppercase">Um novo mundo</div>
+          </div>
+          <div class="border-l-2 pl-3" style="border-color:var(--obs);">
+            <div class="font-serif-mv text-lg mv-ink">Cada ideia</div>
+            <div class="font-mono-mv text-[11px] mv-muted uppercase">Uma nova dimensão</div>
+          </div>
+          <div class="border-l-2 pl-3" style="border-color:var(--accent);">
+            <div class="font-serif-mv text-lg mv-ink">Cada livro</div>
+            <div class="font-mono-mv text-[11px] mv-muted uppercase">Uma nova galáxia</div>
+          </div>
+          <div class="border-l-2 pl-3" style="border-color:var(--obs);">
+            <div class="font-serif-mv text-lg mv-ink">Cada cultura</div>
+            <div class="font-mono-mv text-[11px] mv-muted uppercase">Um novo universo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quatro Leis -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <div class="mv-surface border mv-border rounded-lg p-4">
+          <div class="font-mono-mv text-[10px] mv-obs mb-1.5">LEI 01</div>
+          <h3 class="font-serif-mv text-lg mv-ink mb-1.5">Instrumento, não paisagem</h3>
+          <p class="text-xs mv-sec leading-relaxed">Órbita, grade, coordenada conceitual ou lente; nunca paisagem cósmica ilustrativa.</p>
+        </div>
+        <div class="mv-surface border mv-border rounded-lg p-4">
+          <div class="font-mono-mv text-[10px] mv-obs mb-1.5">LEI 02</div>
+          <h3 class="font-serif-mv text-lg mv-ink mb-1.5">Complexidade visível</h3>
+          <p class="text-xs mv-sec leading-relaxed">Respiro editorial para ideias densas em vez de fatiar tudo em cards empilhados.</p>
+        </div>
+        <div class="mv-surface border mv-border rounded-lg p-4">
+          <div class="font-mono-mv text-[10px] mv-obs mb-1.5">LEI 03</div>
+          <h3 class="font-serif-mv text-lg mv-ink mb-1.5">Fechamento em convite</h3>
+          <p class="text-xs mv-sec leading-relaxed">Toda peça encerra com pergunta aberta ou convite genuíno ao diálogo.</p>
+        </div>
+        <div class="mv-surface border mv-border rounded-lg p-4">
+          <div class="font-mono-mv text-[10px] mv-obs mb-1.5">LEI 04</div>
+          <h3 class="font-serif-mv text-lg mv-ink mb-1.5">Ninguém observa só</h3>
+          <p class="text-xs mv-sec leading-relaxed">Fontes sempre creditadas com contexto e leitor convidado a participar da leitura.</p>
+        </div>
+      </div>
+
+      <!-- Duas camadas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="mv-surface border mv-border rounded-lg p-5 border-t-2" style="border-top-color:var(--accent);">
+          <div class="font-mono-mv text-[10px] mv-obs mb-1">CAMADA EDITORIAL</div>
+          <h3 class="font-serif-mv text-xl mv-ink mb-2">Multiversocial abre · por Augusto Nunes</h3>
+          <p class="text-sm mv-sec leading-relaxed">Publicação autoral em <code class="font-mono-mv text-xs">multiversocial.blog</code>, redes sociais, vídeos e newsletter. Articula sociologia, comportamento contemporâneo, filosofia existencial, algoritmos, IA e cultura.</p>
+        </div>
+        <div class="mv-surface border mv-border rounded-lg p-5 border-t-2" style="border-top-color:var(--obs);">
+          <div class="font-mono-mv text-[10px] mv-obs mb-1">CAMADA AUTORAL · CARREIRA</div>
+          <h3 class="font-serif-mv text-xl mv-ink mb-2">Augusto Nunes abre · símbolo como monograma</h3>
+          <p class="text-sm mv-sec leading-relaxed">Estudos de caso, portfólio, LinkedIn e apresentações profissionais unindo Ciências Sociais (UFC) com <strong>CX Analytics, Voice of Customer, CRM, Pesquisa de Mercado, Power BI e IA Aplicada a Processos</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SISTEMA VISUAL: 7 VARIANTES + PALETAS + TIPOGRAFIA -->
+    <section id="sistema" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b mv-border">
+      <div class="mv-kicker mb-2">02 · Sistema Visual</div>
+      <h2 class="font-serif-mv text-3xl sm:text-4xl font-normal tracking-tight mb-3">
+        Sete variações, paletas irmãs e tipografia
+      </h2>
+      <p class="mv-sec max-w-3xl leading-relaxed mb-8">
+        Alterne entre <strong>Escuro / Claro</strong> no topo para testar a adaptação real da paleta irmã. Clique em qualquer amostra de cor para copiar o código hexadecimal.
+      </p>
+
+      <!-- 7 Variantes -->
+      <div class="mb-10">
+        <div class="font-mono-mv text-[10px] uppercase tracking-[0.12em] mv-muted mb-3">As 7 variações do símbolo (inclinação fixa -22°)</div>
+        <div id="variantsShowcase" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Paletas irmãs clicáveis -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+        <div>
+          <div class="font-mono-mv text-[10px] uppercase tracking-[0.12em] mv-muted mb-3">Modo Escuro · Digital, Redes e Vídeo</div>
+          <div id="darkSwatches" class="grid grid-cols-2 gap-2"></div>
+        </div>
+        <div>
+          <div class="font-mono-mv text-[10px] uppercase tracking-[0.12em] mv-muted mb-3">Modo Claro · Papel, Documentos e E-mail</div>
+          <div id="lightSwatches" class="grid grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Tipografia -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="mv-surface border mv-border rounded-lg p-5">
+          <div class="font-mono-mv text-[10px] mv-obs mb-2">TÍTULOS · 300–500</div>
+          <div class="font-serif-mv text-2xl mv-ink mb-2">Newsreader</div>
+          <p class="text-xs mv-sec leading-relaxed">Entrelinha 1,05 a 1,25, tracking negativo em tamanhos grandes e capas de carrossel com até 4 palavras.</p>
+        </div>
+        <div class="mv-surface border mv-border rounded-lg p-5">
+          <div class="font-mono-mv text-[10px] mv-obs mb-2">CORPO · 400–600</div>
+          <div class="text-2xl font-semibold mv-ink mb-2">Archivo</div>
+          <p class="text-xs mv-sec leading-relaxed">Entrelinha 1,6, medida de 62 a 72 caracteres por linha e legendas queimadas em vídeo (peso 600).</p>
+        </div>
+        <div class="mv-surface border mv-border rounded-lg p-5">
+          <div class="font-mono-mv text-[10px] mv-obs mb-2">DADOS E RÓTULOS</div>
+          <div class="font-mono-mv text-xl mv-ink mb-2">IBM Plex Mono</div>
+          <p class="text-xs mv-sec leading-relaxed">Carimbos de série (<code>RASCUNHO #2 · MVS 0003</code>), créditos documentais em 11px e fontes de gráficos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOCABULÁRIO GRÁFICO EXPANDIDO: 16 SIGNOS -->
+    <section id="signos" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b mv-border">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="mv-kicker mb-2">03 · Vocabulário Gráfico Expandido</div>
+          <h2 class="font-serif-mv text-3xl sm:text-4xl font-normal tracking-tight">
+            16 novos signos derivados do logotipo
+          </h2>
+        </div>
+        <a href="estudio.html" class="mv-btn-ghost px-3.5 py-2 rounded-md text-xs font-medium">
+          Animar signos no Estúdio →
+        </a>
+      </div>
+
+      <div class="mb-8">
+        <div class="font-mono-mv text-[10px] uppercase tracking-[0.12em] mv-muted mb-3">Família 1 · Conceitos da Marca</div>
+        <div id="signsFamily1" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </div>
+
+      <div>
+        <div class="font-mono-mv text-[10px] uppercase tracking-[0.12em] mv-muted mb-3">Família 2 · Blog e Carreira (CX Analytics, VoC, CRM, Pesquisa e IA)</div>
+        <div id="signsFamily2" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- MATERIAIS E DOWNLOADS -->
+    <section id="materiais" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b mv-border">
+      <div class="mv-kicker mb-2">04 · Ferramentas e Documentos</div>
+      <h2 class="font-serif-mv text-3xl sm:text-4xl font-normal tracking-tight mb-8">
+        Acesse o estúdio e baixe os manuais
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        <a href="estudio.html" class="mv-surface border mv-border rounded-lg p-5 flex flex-col justify-between gap-4 hover:border-[var(--accent)] transition-colors">
+          <div>
+            <div class="font-mono-mv text-[10px] mv-accent mb-1.5">FERRAMENTA 01 · VÍDEO E MOVIMENTO</div>
+            <h3 class="font-serif-mv text-xl mv-ink mb-2">Estúdio de Animação</h3>
+            <p class="text-xs mv-sec leading-relaxed">Vinhetas oficiais, loops contínuos, WebM com canal alfa e os 16 signos animados em 11 formatos.</p>
+          </div>
+          <span class="font-mono-mv text-xs mv-accent">Abrir estúdio →</span>
+        </a>
+
+        <a href="graficos.html" class="mv-surface border mv-border rounded-lg p-5 flex flex-col justify-between gap-4 hover:border-[var(--obs)] transition-colors">
+          <div>
+            <div class="font-mono-mv text-[10px] mv-obs mb-1.5">FERRAMENTA 02 · CX ANALYTICS &amp; DADOS</div>
+            <h3 class="font-serif-mv text-xl mv-ink mb-2">Gerador de Gráficos</h3>
+            <p class="text-xs mv-sec leading-relaxed">Gráficos editoriais limpos sem eixo vertical, com grade de 24px, ordem oficial de cores e rodapé FONTE · N.</p>
+          </div>
+          <span class="font-mono-mv text-xs mv-obs">Abrir gerador →</span>
+        </a>
+
+        <a href="carrossel.html" class="mv-surface border mv-border rounded-lg p-5 flex flex-col justify-between gap-4 hover:border-[var(--obs)] transition-colors">
+          <div>
+            <div class="font-mono-mv text-[10px] mv-obs mb-1.5">FERRAMENTA 03 · REDES SOCIAIS</div>
+            <h3 class="font-serif-mv text-xl mv-ink mb-2">Estúdio de Carrosséis</h3>
+            <p class="text-xs mv-sec leading-relaxed">Diagramação automática em 4:5 e 1:1 com margem 64px, alerta de capa (4 palavras), barra orbital e convite.</p>
+          </div>
+          <span class="font-mono-mv text-xs mv-obs">Abrir carrosséis →</span>
+        </a>
+
+        <a href="enquadrador.html" class="mv-surface border mv-border rounded-lg p-5 flex flex-col justify-between gap-4 hover:border-[var(--obs)] transition-colors">
+          <div>
+            <div class="font-mono-mv text-[10px] mv-obs mb-1.5">FERRAMENTA 04 · LEI 4 E PROCEDÊNCIA</div>
+            <h3 class="font-serif-mv text-xl mv-ink mb-2">Enquadrador Documental</h3>
+            <p class="text-xs mv-sec leading-relaxed">Enquadre prints e fotos em retângulo cheio com crédito em IBM Plex Mono e miras sutis de observatório.</p>
+          </div>
+          <span class="font-mono-mv text-xs mv-obs">Abrir enquadrador →</span>
+        </a>
+
+        <a href="revisor.html" class="mv-surface border mv-border rounded-lg p-5 flex flex-col justify-between gap-4 hover:border-[var(--obs)] transition-colors">
+          <div>
+            <div class="font-mono-mv text-[10px] mv-obs mb-1.5">FERRAMENTA 05 · VOZ E NOMENCLATURA</div>
+            <h3 class="font-serif-mv text-xl mv-ink mb-2">Revisor de Voz e MVS</h3>
+            <p class="text-xs mv-sec leading-relaxed">Audita travessões, termos vetados, gerúndios empilhados e gera nomes oficiais de arquivo (mv-/an-).</p>
+          </div>
+          <span class="font-mono-mv text-xs mv-obs">Abrir revisor →</span>
+        </a>
+
+        <div class="mv-surface border mv-border rounded-lg p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="font-mono-mv text-[10px] mv-muted mb-1.5">DOCUMENTAÇÃO OFICIAL EM PDF</div>
+            <h3 class="font-serif-mv text-xl mv-ink mb-2">Manuais da Marca</h3>
+            <p class="text-xs mv-sec leading-relaxed">Baixe o Manual completo (11 págs., modo claro) e a Apresentação executiva (12 slides, modo escuro).</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="mv-manual-da-marca.pdf" target="_blank" rel="noopener" class="mv-btn-ghost px-2.5 py-1.5 rounded font-mono-mv text-[11px]">Manual PDF →</a>
+            <a href="mv-apresentacao-da-marca.pdf" target="_blank" rel="noopener" class="mv-btn-ghost px-2.5 py-1.5 rounded font-mono-mv text-[11px]">Deck PDF →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENCERRAMENTO EM CONVITE (LEI 3) -->
+    <footer class="mv-dot-grid">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div>
+          <div class="flex gap-2.5 mb-5" aria-hidden="true">
+            <span class="w-2.5 h-2.5 rounded-full" style="background:var(--accent);"></span>
+            <span class="w-2.5 h-2.5 rounded-full" style="background:var(--accent);"></span>
+            <span class="w-2.5 h-2.5 rounded-full" style="background:var(--accent);"></span>
+          </div>
+          <h2 class="font-serif-mv text-3xl sm:text-4xl font-normal mv-ink mb-3">
+            Topa embarcar nessa comigo?
+          </h2>
+          <p class="font-mono-mv text-xs mv-muted">
+            <a href="https://multiversocial.blog" target="_blank" rel="noopener" class="underline hover:opacity-80">multiversocial.blog</a>
+            · @multiversocial · augusto@multiversocial.blog
+          </p>
+        </div>
+        <div class="font-mono-mv text-[11px] mv-muted">
+          Multiversocial · por Augusto Nunes · MVS 0000
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div id="copyToast" role="status" aria-live="polite">Cor copiada</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PAL = {
+        escuro: { bg: '#080C16', surface: '#0E1424', ink: '#E9E7E1', accent: '#E0A15C', obs: '#8FB4DE', line: '#1E2538' },
+        claro:  { bg: '#F4F1EA', surface: '#ECE8DE', ink: '#10141F', accent: '#B96F2E', obs: '#3E6B9E', line: '#DCD6C8' },
+      };
+
+      const DARK_SWATCHES = [
+        { name: 'Vácuo (Fundo)', hex: '#080C16' },
+        { name: 'Nave (Blocos)', hex: '#0E1424' },
+        { name: 'Luz (Texto / Núcleo)', hex: '#E9E7E1' },
+        { name: 'Órbita (Acento 10%)', hex: '#E0A15C' },
+        { name: 'Observador (Links)', hex: '#8FB4DE' },
+        { name: 'Grade 24px', hex: '#22304A' },
+      ];
+      const LIGHT_SWATCHES = [
+        { name: 'Papel (Fundo)', hex: '#F4F1EA' },
+        { name: 'Blocos', hex: '#ECE8DE' },
+        { name: 'Tinta (Texto / Núcleo)', hex: '#10141F' },
+        { name: 'Órbita impressa', hex: '#B96F2E' },
+        { name: 'Observador escuro', hex: '#3E6B9E' },
+        { name: 'Rótulos Mono', hex: '#5B6374' },
+      ];
+
+      function variantSvg(kind, mode, w) {
+        const p = PAL[mode];
+        const I = p.ink, A = p.accent, B = p.obs;
+        const pts = [[-210, -6, 17], [-164, -138, 27], [188, 132, 22]];
+        const c = (x, y, r, col) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+        const rr = (x, y, r, col) => { const s = r * 1.85; return `<rect x="${(x-s/2).toFixed(1)}" y="${(y-s/2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" rx="${(s*0.26).toFixed(1)}" fill="${col}"/>`; };
+        const sq = (x, y, r, col) => { const s = r * 1.8; return `<rect x="${(x-s/2).toFixed(1)}" y="${(y-s/2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" fill="${col}"/>`; };
+        const tr = (x, y, r, col) => `<polygon points="${x},${(y-r*1.15).toFixed(1)} ${(x+r*1.05).toFixed(1)},${(y+r*0.85).toFixed(1)} ${(x-r*1.05).toFixed(1)},${(y+r*0.85).toFixed(1)}" fill="${col}"/>`;
+        let body = '';
+        if (kind === 'oficial') body = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${A}" stroke-width="14"/>${pts.map(q=>c(q[0],q[1],q[2],B)).join('')}<circle cx="0" cy="0" r="72" fill="${I}"/>`;
+        else if (kind === 'rascunhos') body = `<rect x="-295" y="-108" width="590" height="216" rx="76" transform="rotate(-22)" fill="none" stroke="${I}" stroke-width="14"/>${pts.map(q=>rr(q[0],q[1],q[2],A)).join('')}<rect x="-66" y="-66" width="132" height="132" rx="30" fill="${B}"/>`;
+        else if (kind === 'reflexoes') body = `<ellipse cx="0" cy="0" rx="300" ry="96" transform="rotate(-22)" fill="none" stroke="${I}" stroke-width="14"/>${pts.map(q=>c(q[0],q[1],q[2],B)).join('')}<polygon points="0,-76 66,-38 66,38 0,76 -66,38 -66,-38" fill="${A}"/>`;
+        else if (kind === 'triangulo') body = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="14"/>${pts.map(q=>tr(q[0],q[1],q[2],I)).join('')}<polygon points="0,-78 72,54 -72,54" fill="${A}"/>`;
+        else if (kind === 'losango') body = `<rect x="-295" y="-106" width="590" height="212" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="14"/>${pts.map(q=>sq(q[0],q[1],q[2],A)).join('')}<polygon points="0,-78 78,0 0,78 -78,0" fill="${I}"/>`;
+        else if (kind === 'mista1') body = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${A}" stroke-width="14"/>${pts.map(q=>rr(q[0],q[1],q[2],I)).join('')}<circle cx="0" cy="0" r="72" fill="${B}"/>`;
+        else if (kind === 'mista2') body = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="14"/>${pts.map(q=>tr(q[0],q[1],q[2],A)).join('')}<rect x="-66" y="-66" width="132" height="132" rx="30" fill="${I}"/>`;
+        return `<svg class="max-w-full h-auto" width="${w}" viewBox="-340 -220 680 440" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+      }
+
+      const VARIANTS_LIST = [
+        ['oficial', 'Oficial (Círculo)', 'Blog oficial e estáticos'],
+        ['rascunhos', 'Retângulo arred.', 'Série Rascunhos'],
+        ['reflexoes', 'Hexágono', 'Série Reflexões'],
+        ['triangulo', 'Triângulo', 'Séries futuras'],
+        ['losango', 'Quadrado e losango', 'Séries futuras'],
+        ['mista1', 'Mista', 'Séries futuras'],
+        ['mista2', 'Mista 2', 'Séries futuras'],
+      ];
+
+      function signSvg(key, mode) {
+        const p = PAL[mode];
+        const I = p.ink, A = p.accent, B = p.obs, L = p.line;
+        const m = {
+          astrolabio: `<circle cx="0" cy="0" r="28" fill="none" stroke="${L}" stroke-width="2"/><circle cx="0" cy="0" r="17" fill="none" stroke="${B}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="21" cy="-15" r="4" fill="${A}"/><circle cx="0" cy="0" r="7" fill="${I}"/>`,
+          orbitas: `<ellipse cx="-7" cy="2" rx="28" ry="11" transform="rotate(-22 -7 2)" fill="none" stroke="${A}" stroke-width="2.4"/><ellipse cx="7" cy="-2" rx="28" ry="11" transform="rotate(22 7 -2)" fill="none" stroke="${B}" stroke-width="2.2"/><circle cx="-10" cy="2" r="6" fill="${I}"/><circle cx="10" cy="-2" r="6" fill="${I}"/>`,
+          escala: `<path d="M -30 12 A 34 15 -22 1 1 28 -16" fill="none" stroke="${L}" stroke-width="2"/><ellipse cx="-2" cy="1" rx="24" ry="10" transform="rotate(-22)" fill="none" stroke="${A}" stroke-width="2.4"/><circle cx="-8" cy="2" r="10" fill="none" stroke="${B}" stroke-width="1.8"/><circle cx="-8" cy="2" r="5" fill="${I}"/>`,
+          lente: `<g transform="rotate(-22)"><path d="M -28 0 Q 0 -24 28 0 Q 0 24 -28 0 Z" fill="none" stroke="${I}" stroke-width="2.4"/><circle cx="0" cy="0" r="6" fill="${A}"/></g>`,
+          constelacao: `<polyline points="-28,12 -12,-10 7,5 26,-12 32,8" fill="none" stroke="${L}" stroke-width="2"/><circle cx="-28" cy="12" r="3.5" fill="${B}"/><circle cx="-12" cy="-10" r="5.5" fill="${I}"/><circle cx="7" cy="5" r="5" fill="${A}"/><circle cx="26" cy="-12" r="5" fill="${I}"/>`,
+          convite: `<g transform="rotate(-22)"><path d="M 22 -8 A 30 12 0 1 0 24 8" fill="none" stroke="${I}" stroke-width="2.8" stroke-linecap="round"/><circle cx="28" cy="5" r="4.5" fill="${A}"/></g><circle cx="-2" cy="0" r="7" fill="${I}"/>`,
+          bussola: `<circle cx="0" cy="0" r="20" fill="none" stroke="${B}" stroke-width="1.8"/><g transform="rotate(-22)"><polygon points="0,-26 5,0 -5,0" fill="${A}"/><polygon points="0,-26 6,0 0,26 -6,0" fill="none" stroke="${I}" stroke-width="2"/></g>`,
+          camadas: `<g transform="rotate(-22)"><circle cx="-15" cy="0" r="13" fill="none" stroke="${B}" stroke-width="2"/><circle cx="0" cy="0" r="13" fill="${p.bg}" stroke="${I}" stroke-width="2"/><circle cx="15" cy="0" r="13" fill="${I}"/><circle cx="-28" cy="-12" r="3.5" fill="${A}"/></g>`,
+          escuta: `<g transform="rotate(-22)"><path d="M -8 -12 A 15 15 0 0 1 -8 12" fill="none" stroke="${B}" stroke-width="2.2"/><path d="M 4 -20 A 24 24 0 0 1 4 20" fill="none" stroke="${I}" stroke-width="2.4"/><circle cx="24" cy="-8" r="4" fill="${A}"/><circle cx="-22" cy="0" r="7" fill="${I}"/></g>`,
+          jornada: `<path d="M -32 14 C -16 14, -12 -14, 0 -4 C 12 6, 18 -16, 32 -12" fill="none" stroke="${I}" stroke-width="2.5"/><circle cx="0" cy="-4" r="5" fill="${A}"/><circle cx="32" cy="-12" r="5.5" fill="${I}"/>`,
+          dados: `<line x1="-26" y1="20" x2="26" y2="20" stroke="${L}" stroke-width="1.8"/><rect x="-20" y="6" width="8" height="14" fill="${B}"/><rect x="-8" y="-4" width="8" height="24" fill="${I}"/><rect x="4" y="-16" width="8" height="36" fill="${A}"/><rect x="16" y="0" width="8" height="20" fill="${B}"/>`,
+          vinculo: `<g transform="rotate(-22)"><path d="M -26 -3 A 27 13 0 0 1 25 -5" fill="none" stroke="${I}" stroke-width="2.4"/><path d="M 26 3 A 27 13 0 0 1 -25 5" fill="none" stroke="${B}" stroke-width="2.2"/></g><circle cx="18" cy="-14" r="4" fill="${A}"/><circle cx="0" cy="0" r="7" fill="${I}"/>`,
+          sintetico: `<ellipse cx="0" cy="0" rx="30" ry="12" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="2"/><polygon points="0,-22 22,0 0,22 -22,0" fill="none" stroke="${I}" stroke-width="2"/><circle cx="22" cy="0" r="4" fill="${A}"/><circle cx="0" cy="0" r="6" fill="${I}"/>`,
+          amostra: `<circle cx="0" cy="0" r="24" fill="none" stroke="${L}" stroke-width="1.6" stroke-dasharray="3 4"/><circle cx="5" cy="0" r="14" fill="none" stroke="${I}" stroke-width="2.2"/><circle cx="10" cy="-2" r="4.5" fill="${A}"/><circle cx="0" cy="-5" r="3" fill="${B}"/>`,
+          dialogo: `<g transform="rotate(-22)"><path d="M -14 -18 A 20 20 0 0 0 -14 18" fill="none" stroke="${I}" stroke-width="2.6"/><path d="M 14 -18 A 20 20 0 0 1 14 18" fill="none" stroke="${B}" stroke-width="2.6"/><circle cx="0" cy="0" r="5.5" fill="${A}"/></g>`,
+          caderno: `<path d="M -28 14 Q -4 18 14 -6" fill="none" stroke="${L}" stroke-width="2" stroke-dasharray="3 3"/><circle cx="-12" cy="12" r="3.5" fill="${B}"/><circle cx="2" cy="6" r="4.5" fill="${A}"/><g transform="translate(18,-10) rotate(24)"><polygon points="0,-14 6,4 0,10 -6,4" fill="none" stroke="${I}" stroke-width="2"/></g>`,
+        };
+        return `<svg class="w-20 h-14 mx-auto block" viewBox="-42 -30 84 60" xmlns="http://www.w3.org/2000/svg">${m[key] || ''}</svg>`;
+      }
+
+      const F1 = [
+        ['astrolabio', 'Astrolábio / Mira', 'Observação'],
+        ['orbitas', 'Órbitas Cruzadas', 'Ubuntu'],
+        ['escala', 'Arcos Expansivos', 'Escala de sentido'],
+        ['lente', 'Lente de Olhar', 'Perspectiva'],
+        ['constelacao', 'Constelação Aberta', 'Coletivo'],
+        ['convite', 'Órbita em Aberto', 'Convite'],
+        ['bussola', 'Bússola de Coordenadas', 'Exploração'],
+        ['camadas', 'Camadas do Real', 'Complexidade'],
+      ];
+      const F2 = [
+        ['escuta', 'Sinal e Escuta', 'VoC & Listening'],
+        ['jornada', 'Trajetória e Atrito', 'CX & Retenção'],
+        ['dados', 'Pulso de Dados', 'CX Analytics & BI'],
+        ['vinculo', 'Ciclo de Vínculo', 'CRM & Fidelidade'],
+        ['sintetico', 'Núcleo Sintético', 'IA & Algoritmos'],
+        ['amostra', 'Amostra e Universo', 'Pesquisa & Insights'],
+        ['dialogo', 'Chão Comum', 'Diálogo & Cultura'],
+        ['caderno', 'Traço e Caderno', 'Ensaio & Método'],
+      ];
+
+      let currentTheme = 'escuro';
+      try { const saved = localStorage.getItem('mv-theme'); if (saved === 'claro' || saved === 'escuro') currentTheme = saved; } catch (e) {}
+      const toast = document.getElementById('copyToast');
+      let toastTimer = null;
+
+      function copyHex(hex) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(hex).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = hex;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        toast.textContent = 'Copiado: ' + hex;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+
+      function renderAll() {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        document.getElementById('heroSymbolStage').innerHTML = variantSvg('oficial', currentTheme, 240);
+
+        document.getElementById('variantsShowcase').innerHTML =
+          VARIANTS_LIST.map(([k, name, sub]) =>
+            `<div class="mv-surface border mv-border rounded-lg p-4 text-center flex flex-col items-center gap-2">
+              <div class="h-16 flex items-center justify-center">${variantSvg(k, currentTheme, 98)}</div>
+              <div class="text-xs font-semibold mv-ink">${name}</div>
+              <div class="font-mono-mv text-[10px] mv-muted">${sub}</div>
+            </div>`
+          ).join('') +
+          `<div class="mv-surface border mv-border rounded-lg p-4 flex flex-col justify-center">
+            <div class="font-mono-mv text-[10px] mv-obs mb-1">TRAVA DE ÂMBAR</div>
+            <p class="text-xs mv-sec leading-relaxed">No máximo 1 elemento em âmbar por peça. Em modo claro, <code>#B96F2E</code> nunca vai em texto pequeno.</p>
+          </div>`;
+
+        const renderSwatches = (elId, list) => {
+          const el = document.getElementById(elId);
+          el.innerHTML = list.map((s) =>
+            `<button type="button" data-copy-hex="${s.hex}" class="mv-swatch-btn rounded-md p-2.5 flex items-center gap-2.5 text-left">
+              <span class="w-7 h-7 rounded shrink-0 border" style="background:${s.hex}; border-color:var(--border);"></span>
+              <span class="min-w-0">
+                <span class="block text-xs font-semibold mv-ink truncate">${s.name}</span>
+                <span class="block font-mono-mv text-[10px] mv-muted">${s.hex}</span>
+              </span>
+            </button>`
+          ).join('');
+          el.querySelectorAll('[data-copy-hex]').forEach((b) => {
+            b.addEventListener('click', () => copyHex(b.getAttribute('data-copy-hex')));
+          });
+        };
+        renderSwatches('darkSwatches', DARK_SWATCHES);
+        renderSwatches('lightSwatches', LIGHT_SWATCHES);
+
+        const renderSigns = (elId, list) => {
+          document.getElementById(elId).innerHTML = list.map(([k, name, sub]) =>
+            `<div class="mv-surface border mv-border rounded-lg p-4 text-center flex flex-col items-center gap-1.5">
+              ${signSvg(k, currentTheme)}
+              <div class="text-xs font-semibold mv-ink mt-1">${name}</div>
+              <div class="font-mono-mv text-[10px] mv-muted">${sub}</div>
+            </div>`
+          ).join('');
+        };
+        renderSigns('signsFamily1', F1);
+        renderSigns('signsFamily2', F2);
+      }
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        currentTheme = currentTheme === 'escuro' ? 'claro' : 'escuro';
+        try { localStorage.setItem('mv-theme', currentTheme); } catch (e) {}
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

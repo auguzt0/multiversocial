@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+  <title>Enquadrador Documental · Multiversocial</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root, [data-theme='escuro'] {
+      --bg: #080C16; --surface: #0E1424; --ink: #E9E7E1;
+      --accent: #E0A15C; --accent-ink: #080C16; --obs: #8FB4DE;
+      --grid: #22304A; --border: #1E2538; --sec: #A8B0C0; --muted: #8A93A5;
+      --backdrop: #050810; --ok: #6BA387; --warn: #E07A5F;
+    }
+    [data-theme='claro'] {
+      --bg: #F4F1EA; --surface: #ECE8DE; --ink: #10141F;
+      --accent: #B96F2E; --accent-ink: #F4F1EA; --obs: #3E6B9E;
+      --grid: #DCD6C8; --border: #DCD6C8; --sec: #4B5263; --muted: #5B6374;
+      --backdrop: #E5E0D4; --ok: #2E6F52; --warn: #A63429;
+    }
+    html, body { background: var(--bg); color: var(--ink); font-family: 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    .font-serif-mv { font-family: 'Newsreader', Georgia, serif; }
+    .font-mono-mv { font-family: 'IBM Plex Mono', monospace; }
+    .mv-bg { background: var(--bg); } .mv-surface { background: var(--surface); } .mv-backdrop { background: var(--backdrop); }
+    .mv-border { border-color: var(--border); } .mv-ink { color: var(--ink); } .mv-sec { color: var(--sec); }
+    .mv-muted { color: var(--muted); } .mv-accent { color: var(--accent); } .mv-obs { color: var(--obs); }
+    .mv-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .mv-input, .mv-select { background: var(--bg); border: 1px solid var(--border); color: var(--ink); transition: border-color 120ms; }
+    .mv-input:focus, .mv-select:focus { outline: none; border-color: var(--obs); }
+    @media (max-width: 1023px) {
+      .mv-input, .mv-select { font-size: 16px; }
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--obs); outline-offset: 2px;
+    }
+    .mv-choice { background: var(--bg); border: 1px solid var(--border); color: var(--muted); transition: border-color 120ms, color 120ms; min-height: 38px; }
+    .mv-choice:hover { border-color: var(--obs); color: var(--ink); }
+    .mv-choice.is-active { border-color: var(--accent); color: var(--ink); }
+    .mv-btn-primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); transition: opacity 120ms; min-height: 38px; }
+    .mv-btn-primary:hover:not(:disabled) { opacity: 0.9; }
+    .mv-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .mv-btn-ghost { background: var(--bg); color: var(--ink); border: 1px solid var(--border); transition: border-color 120ms, color 120ms; min-height: 38px; }
+    .mv-btn-ghost:hover:not(:disabled) { border-color: var(--obs); color: var(--obs); }
+    .mv-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+    .mv-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .mv-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    .mv-toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; transition: opacity 180ms, transform 180ms; z-index: 60; }
+    .mv-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body class="min-h-screen mv-bg mv-ink">
+  <header class="sticky top-0 z-30 border-b mv-border mv-bg">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-12 lg:h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="index.html" class="mv-btn-ghost px-2.5 py-1.5 rounded-md font-mono-mv text-[10px] uppercase tracking-[0.08em] inline-flex items-center shrink-0">← Marca</a>
+        <svg class="w-6 h-4 shrink-0 hidden sm:block" viewBox="-340 -200 680 400" aria-hidden="true">
+          <circle cx="0" cy="0" r="72" fill="var(--ink)" />
+          <ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="var(--accent)" stroke-width="26" />
+        </svg>
+        <div class="flex items-baseline gap-2 min-w-0">
+          <h1 class="font-serif-mv text-base sm:text-lg font-normal mv-ink truncate">Enquadrador Documental</h1>
+          <span class="hidden md:inline font-mono-mv text-[10px] mv-muted">Lei 4 · Retângulo cheio · Crédito Mono 11px</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="themeBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md font-mono-mv text-[10px] uppercase tracking-[0.08em]" aria-label="Alternar entre modo escuro e claro">Escuro / Claro</button>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3 lg:py-4 lg:h-[calc(100vh-56px)] lg:overflow-hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_390px] gap-4 items-start lg:items-stretch lg:h-full">
+      <section class="sticky top-12 z-20 lg:static mv-bg pb-2 lg:pb-0 lg:h-full">
+        <div class="mv-surface border mv-border rounded-lg p-3 sm:p-4 flex flex-col gap-3 lg:h-full">
+          <div class="flex items-center justify-between gap-2">
+            <span class="mv-kicker">Prévia com procedência oficial</span>
+            <span class="font-mono-mv text-[10px] mv-obs">Sem borda arredondada · Sem sombra</span>
+          </div>
+          <div id="dropZone" class="w-full h-[32vh] min-h-[190px] max-h-[280px] lg:max-h-none lg:h-auto lg:flex-1 lg:min-h-0 mv-backdrop border mv-border rounded-md p-3 flex items-center justify-center overflow-hidden transition-colors">
+            <canvas id="frameCanvas" width="1080" height="1350" class="max-w-full max-h-full block border mv-border" aria-label="Prévia da imagem enquadrada"></canvas>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono-mv text-[10px] mv-muted">Dica: arraste um arquivo ou cole um print com Ctrl+V</span>
+            <div class="flex gap-2">
+              <button id="clearImgBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md text-xs font-medium" disabled>Limpar</button>
+              <button id="dlPngBtn" type="button" class="mv-btn-primary px-4 py-1.5 rounded-md text-xs font-semibold">Exportar PNG</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="mv-surface border mv-border rounded-lg p-4 flex flex-col gap-3.5 lg:h-full lg:overflow-y-auto mv-scroll">
+        <div>
+          <label for="imgInput" class="block mv-kicker mb-1.5">Imagem ou captura de tela (até 25 MB)</label>
+          <input id="imgInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="mv-input w-full px-2.5 py-2 rounded-md text-xs" />
+        </div>
+        <div>
+          <span class="block mv-kicker mb-1.5">Enquadramento</span>
+          <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Modo de enquadramento">
+            <button type="button" data-fit="cover" aria-pressed="true" class="mv-choice is-active py-1.5 rounded text-xs font-medium">Preencher (Lei 4)</button>
+            <button type="button" data-fit="contain" aria-pressed="false" class="mv-choice py-1.5 rounded text-xs font-medium">Conter (sem corte)</button>
+          </div>
+        </div>
+        <div>
+          <span class="block mv-kicker mb-1.5">Formato de saída</span>
+          <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Formato de saída">
+            <button type="button" data-fmt="4x5" aria-pressed="true" class="mv-choice is-active py-1.5 rounded font-mono-mv text-[11px]">4:5</button>
+            <button type="button" data-fmt="1x1" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[11px]">1:1</button>
+            <button type="button" data-fmt="16x9" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[11px]">16:9</button>
+          </div>
+        </div>
+        <div>
+          <label for="kindIn" class="block mv-kicker mb-1">Tipo de procedência</label>
+          <select id="kindIn" class="mv-select w-full px-2.5 py-2 rounded-md text-xs">
+            <option value="CAPTURA DE TELA">Captura de tela</option>
+            <option value="FOTOGRAFIA DOCUMENTAL">Fotografia documental</option>
+            <option value="ARQUIVO">Arquivo</option>
+            <option value="FOTO AUTORAL">Foto autoral</option>
+            <option value="STILL">Still</option>
+          </select>
+        </div>
+        <div>
+          <label for="creditIn" class="block mv-kicker mb-1">Fonte / Autoria e Ano</label>
+          <input id="creditIn" type="text" value="REPRODUÇÃO · ACERVO EDITORIAL · 2026" maxlength="100" class="mv-input w-full px-2.5 py-2 rounded-md font-mono-mv text-xs" />
+        </div>
+        <label class="flex items-center gap-2.5 text-xs mv-sec cursor-pointer py-1">
+          <input id="crossChk" type="checkbox" checked class="w-4 h-4" style="accent-color:var(--accent);" />
+          <span>Adicionar miras sutis (+) nos cantos</span>
+        </label>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite" class="mv-toast mv-surface border mv-border px-4 py-2 rounded-md font-mono-mv text-xs mv-ink shadow-lg"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const FMTS = { '4x5': [1080, 1350], '1x1': [1080, 1080], '16x9': [1920, 1080] };
+      const PAL = {
+        escuro: { bg: '#080C16', surface: '#0E1424', ink: '#E9E7E1', obs: '#8FB4DE', line: '#1E2538', muted: '#8A93A5' },
+        claro:  { bg: '#F4F1EA', surface: '#ECE8DE', ink: '#10141F', obs: '#3E6B9E', line: '#DCD6C8', muted: '#5B6374' },
+      };
+      const MAX_BYTES = 25 * 1024 * 1024;
+      const st = { mode: 'escuro', fmt: '4x5', fit: 'cover', img: null, imgUrl: null };
+      try { const saved = localStorage.getItem('mv-theme'); if (saved === 'claro' || saved === 'escuro') st.mode = saved; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', st.mode);
+
+      const canvas = document.getElementById('frameCanvas');
+      const ctx = canvas.getContext('2d');
+      const toastEl = document.getElementById('toast');
+      const clearBtn = document.getElementById('clearImgBtn');
+      const dropZone = document.getElementById('dropZone');
+      let toastTimer = null, rafId = 0;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function clipText(c, text, maxW) {
+        let s = String(text || '');
+        if (c.measureText(s).width <= maxW) return s;
+        while (s.length > 1 && c.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+        return s + '…';
+      }
+
+      function draw() {
+        rafId = 0;
+        const [W, H] = FMTS[st.fmt];
+        canvas.width = W; canvas.height = H;
+        const p = PAL[st.mode], pad = 64, creditH = 72;
+        const boxW = W - pad * 2, boxH = H - pad * 2 - creditH;
+
+        ctx.fillStyle = p.bg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = p.surface; ctx.fillRect(pad, pad, boxW, boxH);
+
+        if (st.img) {
+          ctx.save();
+          ctx.beginPath(); ctx.rect(pad, pad, boxW, boxH); ctx.clip();
+          const sc = st.fit === 'cover'
+            ? Math.max(boxW / st.img.width, boxH / st.img.height)
+            : Math.min(boxW / st.img.width, boxH / st.img.height);
+          const dw = st.img.width * sc, dh = st.img.height * sc;
+          ctx.drawImage(st.img, pad + (boxW - dw) / 2, pad + (boxH - dh) / 2, dw, dh);
+          ctx.restore();
+        } else {
+          ctx.strokeStyle = p.line; ctx.lineWidth = 1.5;
+          ctx.strokeRect(pad, pad, boxW, boxH);
+          ctx.font = '400 22px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('ENVIE, ARRASTE OU COLE (CTRL+V) UMA IMAGEM', W / 2, pad + boxH / 2);
+        }
+
+        if (document.getElementById('crossChk').checked) {
+          ctx.strokeStyle = p.obs; ctx.lineWidth = 2;
+          [[pad, pad], [pad + boxW, pad], [pad, pad + boxH], [pad + boxW, pad + boxH]].forEach(([x, y]) => {
+            ctx.beginPath(); ctx.moveTo(x - 10, y); ctx.lineTo(x + 10, y); ctx.moveTo(x, y - 10); ctx.lineTo(x, y + 10); ctx.stroke();
+          });
+        }
+
+        const cy = pad + boxH + 34;
+        ctx.fillStyle = p.obs; ctx.beginPath(); ctx.arc(pad + 5, cy, 4, 0, Math.PI * 2); ctx.fill();
+        const credit = document.getElementById('creditIn').value.trim().toUpperCase();
+        const txt = [document.getElementById('kindIn').value, credit].filter(Boolean).join(' · ');
+        ctx.font = '400 18px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted;
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(clipText(ctx, txt, boxW - 24), pad + 20, cy);
+        ctx.strokeStyle = p.line; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad, cy + 26); ctx.lineTo(W - pad, cy + 26); ctx.stroke();
+      }
+
+      function scheduleDraw() {
+        if (!rafId) rafId = requestAnimationFrame(draw);
+      }
+
+      function loadFile(f) {
+        if (!f) return;
+        if (!f.type || !f.type.startsWith('image/')) return showToast('Selecione um arquivo de imagem válido.');
+        if (f.size > MAX_BYTES) return showToast('Imagem acima de 25 MB.');
+        const url = URL.createObjectURL(f);
+        const img = new Image();
+        img.onload = () => {
+          if (st.imgUrl) URL.revokeObjectURL(st.imgUrl);
+          st.img = img; st.imgUrl = url;
+          clearBtn.disabled = false;
+          draw(); showToast('Imagem carregada');
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          showToast('Não foi possível ler esta imagem.');
+        };
+        img.src = url;
+      }
+
+      document.getElementById('imgInput').addEventListener('change', e => loadFile(e.target.files && e.target.files[0]));
+      clearBtn.addEventListener('click', () => {
+        if (st.imgUrl) URL.revokeObjectURL(st.imgUrl);
+        st.img = null; st.imgUrl = null;
+        document.getElementById('imgInput').value = '';
+        clearBtn.disabled = true;
+        draw(); showToast('Imagem removida');
+      });
+      ['dragenter', 'dragover'].forEach(ev => dropZone.addEventListener(ev, e => {
+        e.preventDefault(); dropZone.style.borderColor = 'var(--accent)';
+      }));
+      ['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, e => {
+        e.preventDefault(); dropZone.style.borderColor = '';
+      }));
+      dropZone.addEventListener('drop', e => {
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) loadFile(f);
+      });
+      window.addEventListener('paste', e => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].type && items[i].type.startsWith('image/')) {
+            loadFile(items[i].getAsFile()); break;
+          }
+        }
+      });
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        st.mode = st.mode === 'escuro' ? 'claro' : 'escuro';
+        document.documentElement.setAttribute('data-theme', st.mode);
+        try { localStorage.setItem('mv-theme', st.mode); } catch (e) {}
+        scheduleDraw();
+      });
+      document.querySelectorAll('[data-fmt]').forEach(b => b.addEventListener('click', () => {
+        st.fmt = b.dataset.fmt;
+        document.querySelectorAll('[data-fmt]').forEach(x => {
+          x.classList.toggle('is-active', x === b);
+          x.setAttribute('aria-pressed', String(x === b));
+        });
+        scheduleDraw();
+      }));
+      document.querySelectorAll('[data-fit]').forEach(b => b.addEventListener('click', () => {
+        st.fit = b.dataset.fit;
+        document.querySelectorAll('[data-fit]').forEach(x => {
+          x.classList.toggle('is-active', x === b);
+          x.setAttribute('aria-pressed', String(x === b));
+        });
+        scheduleDraw();
+      }));
+      ['kindIn','creditIn','crossChk'].forEach(id => {
+        document.getElementById(id).addEventListener('input', scheduleDraw);
+        document.getElementById(id).addEventListener('change', scheduleDraw);
+      });
+      document.getElementById('dlPngBtn').addEventListener('click', () => {
+        draw();
+        canvas.toBlob(b => {
+          if (!b) return showToast('Não foi possível gerar o PNG.');
+          const url = URL.createObjectURL(b);
+          const a = document.createElement('a'); a.href = url;
+          a.download = 'mv-documental-' + st.fmt + '-' + st.mode + '.png'; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast('PNG enquadrado exportado');
+        }, 'image/png');
+      });
+      window.addEventListener('load', () => { if (document.fonts) document.fonts.ready.then(draw); else draw(); });
+    })();
+  </script>
+</body>
+</html>

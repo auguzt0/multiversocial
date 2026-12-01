@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+  <title>Revisor Editorial e Nomenclatura · Multiversocial</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root, [data-theme='escuro'] {
+      --bg: #080C16; --surface: #0E1424; --ink: #E9E7E1;
+      --accent: #E0A15C; --accent-ink: #080C16; --obs: #8FB4DE;
+      --grid: #22304A; --border: #1E2538; --sec: #A8B0C0; --muted: #8A93A5;
+      --backdrop: #050810; --ok: #6BA387; --warn: #E07A5F;
+    }
+    [data-theme='claro'] {
+      --bg: #F4F1EA; --surface: #ECE8DE; --ink: #10141F;
+      --accent: #B96F2E; --accent-ink: #F4F1EA; --obs: #3E6B9E;
+      --grid: #DCD6C8; --border: #DCD6C8; --sec: #4B5263; --muted: #5B6374;
+      --backdrop: #E5E0D4; --ok: #2E6F52; --warn: #A63429;
+    }
+    html, body { background: var(--bg); color: var(--ink); font-family: 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    .font-serif-mv { font-family: 'Newsreader', Georgia, serif; }
+    .font-mono-mv { font-family: 'IBM Plex Mono', monospace; }
+    .mv-bg { background: var(--bg); } .mv-surface { background: var(--surface); } .mv-backdrop { background: var(--backdrop); }
+    .mv-border { border-color: var(--border); } .mv-ink { color: var(--ink); } .mv-sec { color: var(--sec); }
+    .mv-muted { color: var(--muted); } .mv-accent { color: var(--accent); } .mv-obs { color: var(--obs); }
+    .mv-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .mv-input, .mv-select { background: var(--bg); border: 1px solid var(--border); color: var(--ink); transition: border-color 120ms; }
+    .mv-input:focus, .mv-select:focus { outline: none; border-color: var(--obs); }
+    @media (max-width: 1023px) {
+      .mv-input, .mv-select { font-size: 16px; }
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--obs); outline-offset: 2px;
+    }
+    .mv-choice { background: var(--bg); border: 1px solid var(--border); color: var(--muted); transition: border-color 120ms, color 120ms; min-height: 38px; }
+    .mv-choice:hover { border-color: var(--obs); color: var(--ink); }
+    .mv-choice.is-active { border-color: var(--accent); color: var(--ink); }
+    .mv-btn-primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); transition: opacity 120ms; min-height: 38px; }
+    .mv-btn-primary:hover:not(:disabled) { opacity: 0.9; }
+    .mv-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .mv-btn-ghost { background: var(--bg); color: var(--ink); border: 1px solid var(--border); transition: border-color 120ms, color 120ms; min-height: 38px; }
+    .mv-btn-ghost:hover:not(:disabled) { border-color: var(--obs); color: var(--obs); }
+    .mv-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+    .mv-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .mv-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    .mv-toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; transition: opacity 180ms, transform 180ms; z-index: 60; }
+    .mv-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body class="min-h-screen mv-bg mv-ink">
+  <header class="sticky top-0 z-30 border-b mv-border mv-bg">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-12 lg:h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="index.html" class="mv-btn-ghost px-2.5 py-1.5 rounded-md font-mono-mv text-[10px] uppercase tracking-[0.08em] inline-flex items-center shrink-0">← Marca</a>
+        <svg class="w-6 h-4 shrink-0 hidden sm:block" viewBox="-340 -200 680 400" aria-hidden="true">
+          <circle cx="0" cy="0" r="72" fill="var(--ink)" />
+          <ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="var(--accent)" stroke-width="26" />
+        </svg>
+        <div class="flex items-baseline gap-2 min-w-0">
+          <h1 class="font-serif-mv text-base sm:text-lg font-normal mv-ink truncate">Revisor de Voz e Nomenclatura</h1>
+          <span class="hidden md:inline font-mono-mv text-[10px] mv-muted">Travessão · Termos Vetados · Padrão mv-/an-</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="themeBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md font-mono-mv text-[10px] uppercase tracking-[0.08em]" aria-label="Alternar entre modo escuro e claro">Escuro / Claro</button>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3 lg:py-4 lg:h-[calc(100vh-56px)] lg:overflow-hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_420px] gap-4 items-start lg:items-stretch lg:h-full">
+      <section class="mv-surface border mv-border rounded-lg p-4 sm:p-5 flex flex-col gap-3.5 lg:h-full lg:overflow-y-auto mv-scroll">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="mv-kicker">Auditoria instantânea de texto ou legenda</span>
+          <span id="wordStats" class="font-mono-mv text-[11px] mv-obs">0 palavras</span>
+        </div>
+        <textarea id="txtIn" rows="9" class="mv-input w-full p-3 rounded-md text-sm leading-relaxed" placeholder="Cole aqui seu rascunho de post, ensaio ou legenda...">MVS 0007 — Quando olhamos para os feeds hoje, percebemos um sistema robusto que vai moldando e direcionando nossa atenção. Topa embarcar nessa comigo?</textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="charLimits" class="font-mono-mv text-[10px] mv-muted"></span>
+          <div class="flex gap-2">
+            <button id="clearTxtBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md text-xs">Limpar</button>
+            <button id="copyTxtBtn" type="button" class="mv-btn-primary px-3.5 py-1.5 rounded-md text-xs font-semibold">Copiar texto</button>
+          </div>
+        </div>
+        <div id="auditResults" class="flex flex-col gap-2 text-xs" aria-live="polite"></div>
+      </section>
+
+      <aside class="mv-surface border mv-border rounded-lg p-4 sm:p-5 flex flex-col gap-3.5 lg:h-full lg:overflow-y-auto mv-scroll">
+        <div class="mv-kicker">Gerador de nomenclatura e carimbo</div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="layerSel" class="block text-[11px] mv-muted mb-1">Camada</label>
+            <select id="layerSel" class="mv-select w-full px-2.5 py-2 rounded-md text-xs">
+              <option value="mv">mv- (Editorial)</option>
+              <option value="an">an- (Autoral)</option>
+            </select>
+          </div>
+          <div>
+            <label for="mvsNumIn" class="block text-[11px] mv-muted mb-1">Código MVS (4 dígitos)</label>
+            <input id="mvsNumIn" type="text" inputmode="numeric" value="0007" maxlength="4" class="mv-input w-full px-2.5 py-2 rounded-md font-mono-mv text-xs" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="serNameSel" class="block text-[11px] mv-muted mb-1">Série</label>
+            <select id="serNameSel" class="mv-select w-full px-2.5 py-2 rounded-md text-xs">
+              <option value="RASCUNHO">Rascunho</option>
+              <option value="REFLEXÕES">Reflexões</option>
+              <option value="OFICIAL">Oficial</option>
+            </select>
+          </div>
+          <div>
+            <label for="serIdxIn" class="block text-[11px] mv-muted mb-1">Número da série</label>
+            <input id="serIdxIn" type="text" inputmode="numeric" value="3" maxlength="3" class="mv-input w-full px-2.5 py-2 rounded-md font-mono-mv text-xs" />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="pieceIn" class="block text-[11px] mv-muted mb-1">Peça</label>
+            <input id="pieceIn" type="text" value="capa" maxlength="32" class="mv-input w-full px-2 py-2 rounded-md font-mono-mv text-xs" />
+          </div>
+          <div>
+            <label for="ratioSel" class="block text-[11px] mv-muted mb-1">Formato</label>
+            <select id="ratioSel" class="mv-select w-full px-2 py-2 rounded-md font-mono-mv text-xs">
+              <option value="4x5">4x5</option><option value="1x1">1x1</option>
+              <option value="9x16">9x16</option><option value="16x9">16x9</option><option value="191x1">191x1</option>
+            </select>
+          </div>
+          <div>
+            <label for="extSel" class="block text-[11px] mv-muted mb-1">Extensão</label>
+            <select id="extSel" class="mv-select w-full px-2 py-2 rounded-md font-mono-mv text-xs">
+              <option value="png">.png</option><option value="mp4">.mp4</option><option value="webm">.webm</option><option value="svg">.svg</option><option value="pdf">.pdf</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-md mv-bg border mv-border flex flex-col gap-3">
+          <div>
+            <div class="mv-kicker mb-1">Nome oficial do arquivo</div>
+            <div class="flex items-center justify-between gap-2">
+              <code id="outFile" class="font-mono-mv text-xs mv-obs break-all"></code>
+              <button id="copyFileBtn" type="button" class="mv-btn-ghost px-2.5 py-1.5 rounded text-[11px] shrink-0">Copiar</button>
+            </div>
+          </div>
+          <div class="pt-3 border-t mv-border">
+            <div class="mv-kicker mb-1">Carimbo de série</div>
+            <div class="flex items-center justify-between gap-2">
+              <code id="outStamp" class="font-mono-mv text-xs mv-ink break-all"></code>
+              <button id="copyStampBtn" type="button" class="mv-btn-ghost px-2.5 py-1.5 rounded text-[11px] shrink-0">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite" class="mv-toast mv-surface border mv-border px-4 py-2 rounded-md font-mono-mv text-xs mv-ink shadow-lg"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const BANNED = ['acionáveis','acionavel','acionável','subsidiou','assertivo','assertiva','gerando visibilidade de','alavancas de inovação','com impacto em resultado','robusto','robusta','crucial','equivalente a','nativos','condução de'];
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      try {
+        const saved = localStorage.getItem('mv-theme');
+        if (saved === 'claro' || saved === 'escuro') document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function copyText(val, label) {
+        if (!val) return showToast('Nada para copiar.');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(() => showToast(label)).catch(() => fallbackCopy(val, label));
+        } else {
+          fallbackCopy(val, label);
+        }
+      }
+
+      function fallbackCopy(val, label) {
+        const ta = document.createElement('textarea');
+        ta.value = val; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast(label); } catch (e) { showToast('Não foi possível copiar.'); }
+        document.body.removeChild(ta);
+      }
+
+      function renderIssues(issues) {
+        const container = document.getElementById('auditResults');
+        container.textContent = '';
+        issues.forEach(([kind, msg]) => {
+          const row = document.createElement('div');
+          row.className = 'p-2.5 rounded-md mv-bg border leading-relaxed';
+          row.style.borderColor = kind === 'ok' ? 'var(--ok)' : 'var(--warn)';
+          row.style.borderLeftWidth = '3px';
+          const badge = document.createElement('strong');
+          badge.className = 'font-mono-mv text-[10px] uppercase mr-2';
+          badge.style.color = kind === 'ok' ? 'var(--ok)' : 'var(--warn)';
+          badge.textContent = kind === 'ok' ? 'OK' : 'AJUSTE';
+          const body = document.createElement('span');
+          body.className = 'mv-ink';
+          body.textContent = msg;
+          row.appendChild(badge);
+          row.appendChild(body);
+          container.appendChild(row);
+        });
+      }
+
+      function runAudit() {
+        const raw = document.getElementById('txtIn').value || '';
+        const trimmed = raw.trim();
+        const words = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
+        const chars = raw.length;
+        document.getElementById('wordStats').textContent = words.length + ' palavras · ~' + Math.max(1, Math.round(words.length / 200)) + ' min leitura';
+        document.getElementById('charLimits').textContent = chars + ' caracteres · IG ' + chars + '/2200 · LI ' + chars + '/3000';
+
+        if (!trimmed) {
+          renderIssues([['ok', 'Cole ou digite um texto acima para iniciar a auditoria editorial.']]);
+          return;
+        }
+
+        const issues = [];
+        // 1. Travessão fora da abertura MVS 0000 —
+        const strippedMvs = raw.replace(/^\s*MVS\s+\d{4}\s+[—–]\s+/i, '');
+        if (/[—–]/.test(strippedMvs)) {
+          issues.push(['warn', 'Travessão detectado fora da abertura MVS (regra do guia: usar apenas após MVS 0000 no início).']);
+        } else {
+          issues.push(['ok', 'Regra do travessão respeitada.']);
+        }
+
+        // 2. Termos vetados
+        const low = raw.toLowerCase();
+        const foundBanned = BANNED.filter(t => low.includes(t));
+        if (foundBanned.length) issues.push(['warn', 'Termos vetados encontrados: ' + foundBanned.join(', ') + '.']);
+        else issues.push(['ok', 'Nenhum termo corporativo vetado encontrado.']);
+
+        // 3. Gerúndios empilhados (suporta acentos em português)
+        const gerMatch = raw.match(/\b[a-zA-ZÀ-ÿ]+ndo\b(?:\s+[a-zA-ZÀ-ÿ]+){0,3}\s+\b[a-zA-ZÀ-ÿ]+ndo\b/i);
+        if (gerMatch) issues.push(['warn', 'Possível empilhamento de gerúndios: "' + gerMatch[0] + '".']);
+        else issues.push(['ok', 'Sem gerúndios empilhados próximos.']);
+
+        // 4. Fechamento em convite (Lei 3)
+        if (/\?\s*$/.test(trimmed)) issues.push(['ok', 'Fechamento em pergunta/convite detectado (Lei 3).']);
+        else issues.push(['warn', 'O texto não termina com pergunta aberta (verifique a Lei 3: toda peça termina em convite).']);
+
+        renderIssues(issues);
+      }
+
+      function updateNames() {
+        const layer = document.getElementById('layerSel').value;
+        const mvs = document.getElementById('mvsNumIn').value.replace(/\D/g, '').padStart(4, '0');
+        const ser = document.getElementById('serNameSel').value;
+        const idx = document.getElementById('serIdxIn').value.replace(/\D/g, '');
+        const piece = (document.getElementById('pieceIn').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) || 'peca';
+        const ratio = document.getElementById('ratioSel').value;
+        const ext = document.getElementById('extSel').value;
+        document.getElementById('outFile').textContent = layer + '-mvs' + mvs + '-' + piece + '-' + ratio + '.' + ext;
+        document.getElementById('outStamp').textContent = (ser === 'OFICIAL' ? 'MVS ' + mvs : ser + (idx ? ' #' + idx : '') + ' · MVS ' + mvs);
+      }
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'escuro' ? 'claro' : 'escuro';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('mv-theme', next); } catch (e) {}
+      });
+      document.getElementById('txtIn').addEventListener('input', runAudit);
+      document.getElementById('clearTxtBtn').addEventListener('click', () => {
+        document.getElementById('txtIn').value = '';
+        runAudit(); showToast('Campo limpo');
+      });
+      document.getElementById('copyTxtBtn').addEventListener('click', () => copyText(document.getElementById('txtIn').value, 'Texto copiado'));
+      ['layerSel','mvsNumIn','serNameSel','serIdxIn','pieceIn','ratioSel','extSel'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateNames);
+        document.getElementById(id).addEventListener('change', updateNames);
+      });
+      document.getElementById('copyFileBtn').addEventListener('click', () => copyText(document.getElementById('outFile').textContent, 'Nome do arquivo copiado'));
+      document.getElementById('copyStampBtn').addEventListener('click', () => copyText(document.getElementById('outStamp').textContent, 'Carimbo copiado'));
+      runAudit(); updateNames();
+    })();
+  </script>
+</body>
+</html>
