@@ -14,7 +14,7 @@ Este repositório é o **painel de bordo** dessa jornada. Aqui moram o conceito 
 
 ## O que vive aqui dentro
 
-* [**Caderno de Marca Interativo (index.html)**](https://www.google.com/search?q=https%3A%2F%2Fmarca.multiversocial.blog%2F)**:** a vitrine viva do sistema. Dá para percorrer a Escala de Sentido, testar as 7 variantes do símbolo em escala reduzida, digitar direto na tipografia oficial, baixar qualquer um dos 16 signos em SVG e comparar o tom de voz.
+* [**Caderno da Marca Interativo (index.html)**](https://www.google.com/search?q=https%3A%2F%2Fmarca.multiversocial.blog%2F)**:** a vitrine viva do sistema. Dá para percorrer a Escala de Sentido, testar as 7 variantes do símbolo em escala reduzida, digitar direto na tipografia oficial, baixar qualquer um dos 16 signos em SVG e comparar o tom de voz.
 
 * [**Estúdio de Animação (estudio.html)**](https://www.google.com/search?q=https%3A%2F%2Fmarca.multiversocial.blog%2Festudio.html)**:** vinhetas, variantes do símbolo e os 16 signos animados com exportação em WebM (inclusive com fundo transparente), GIF, PNG e SVG.
 
@@ -26,7 +26,7 @@ Este repositório é o **painel de bordo** dessa jornada. Aqui moram o conceito 
 
 * [**Revisor de Voz e Nomenclatura (revisor.html)**](https://www.google.com/search?q=https%3A%2F%2Fmarca.multiversocial.blog%2Frevisor.html)**:** auditoria rápida de travessão, termos corporativos vetados, gerúndios empilhados e fechamento em convite, junto ao gerador de nomes oficiais (`mv-` e `an-`).
 
-* **Manuais editoriais (com exportação em PDF):** [Manual Oficial da Marca (manual.html)](https://www.google.com/search?q=https%3A%2F%2Fmarca.multiversocial.blog%2Fmanual.html) em Modo Claro (formato A4) e [Apresentação da Marca (apresentacao.html)](https://www.google.com/search?q=https%3A%2F%2Fmarca.multiversocial.blog%2Fapresentacao.html) em Modo Escuro (formato 16:9).
+* **Manuais editoriais (com exportação em PDF):** [Manual Oficial da Marca (`manual.html`)](https://marca.multiversocial.blog/manual.html) em Modo Claro (formato A4) e [Apresentação da Marca (`apresentacao.html`)](https://marca.multiversocial.blog/apresentacao.html) em Modo Escuro (formato 16:9).
 
 ## A gramática em poucas linhas
 
