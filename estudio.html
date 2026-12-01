@@ -988,6 +988,11 @@
               <label for="soundVolInput" class="font-mono-mv text-[10px] mv-muted shrink-0">Volume</label>
               <input id="soundVolInput" type="range" min="0" max="100" value="75" class="w-full" style="accent-color:var(--accent);" />
             </div>
+            <div class="flex items-center justify-between gap-2 pt-1.5 border-t mv-border">
+              <button id="uploadAudioBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-[10px]">Usar áudio próprio (.mp3/.wav)</button>
+              <span id="customAudioLabel" class="font-mono-mv text-[9px] mv-muted truncate">Nenhum arquivo</span>
+              <input id="customAudioInput" type="file" accept="audio/*" class="hidden" />
+            </div>
             <p class="text-[10px] mv-muted leading-snug">O vídeo WebM já sai com som sincronizado. Para CapCut/Reels ou iOS, baixe também a trilha em WAV abaixo.</p>
           </div>
 
@@ -1042,9 +1047,9 @@
 
 
       // =========================================================================
-      // MOTOR DE SOM PROCEDURAL (WEB AUDIO API — OBSERVATÓRIO / CLIQUES / WAV)
+      // MOTOR DE SOM PROCEDURAL CINEMÁTICO (WEB AUDIO + REVERB + G->C->D->Em->G)
       // =========================================================================
-      const soundState = { profile: 'observatorio', volume: 0.75 };
+      const soundState = { profile: 'observatorio', volume: 0.80, customBuffer: null, customName: '' };
       let previewAudioCtx = null;
 
       function stopPreviewAudio() {
@@ -1058,86 +1063,119 @@
       function createNoiseBuffer(ctx, durSec) {
         const sr = ctx.sampleRate;
         const len = Math.max(1, Math.floor(sr * durSec));
-        const buf = ctx.createBuffer(1, len, sr);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * 0.5;
+        const buf = ctx.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buf.getChannelData(ch);
+          for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1);
+        }
         return buf;
       }
 
-      function scheduleTone(ctx, dest, t, dur, freq, type, peakGain, endFreq) {
+      function createStereoReverb(ctx, seconds, decay) {
+        const sr = ctx.sampleRate;
+        const len = Math.floor(sr * seconds);
+        const impulse = ctx.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = impulse.getChannelData(ch);
+          for (let i = 0; i < len; i++) {
+            const env = Math.pow(1 - i / len, decay);
+            d[i] = (Math.random() * 2 - 1) * env;
+          }
+        }
+        const conv = ctx.createConvolver();
+        conv.buffer = impulse;
+        return conv;
+      }
+
+      function scheduleLushChord(ctx, dest, freqs, startT, dur, peakGain, cutoffStart, cutoffEnd) {
+        if (dur <= 0.05) return;
+        const flt = ctx.createBiquadFilter();
+        flt.type = 'lowpass';
+        flt.Q.setValueAtTime(0.7, startT);
+        flt.frequency.setValueAtTime(cutoffStart || 680, startT);
+        flt.frequency.linearRampToValueAtTime(cutoffEnd || 960, startT + dur * 0.65);
+        flt.frequency.linearRampToValueAtTime(Math.max(380, (cutoffStart || 680) * 0.85), startT + dur);
+
+        const g = ctx.createGain();
+        const atk = Math.min(0.85, dur * 0.30);
+        const rel = Math.min(0.95, dur * 0.32);
+        g.gain.setValueAtTime(0.0001, startT);
+        g.gain.linearRampToValueAtTime(peakGain, startT + atk);
+        g.gain.setValueAtTime(peakGain, Math.max(startT + atk, startT + dur - rel));
+        g.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
+
+        flt.connect(g); g.connect(dest);
+
+        freqs.forEach((f, idx) => {
+          // Layered detuned pair (warm string/pad texture instead of dry beep)
+          [-7, 7].forEach((det) => {
+            const osc = ctx.createOscillator();
+            osc.type = idx === 0 ? 'triangle' : 'sawtooth';
+            osc.frequency.setValueAtTime(f, startT);
+            osc.detune.setValueAtTime(det + (idx % 2 ? 2 : -2), startT);
+            const og = ctx.createGain();
+            og.gain.setValueAtTime(idx === 0 ? 0.24 : (idx === 1 ? 0.14 : 0.075), startT);
+            osc.connect(og); og.connect(flt);
+            osc.start(startT); osc.stop(startT + dur + 0.08);
+          });
+        });
+      }
+
+      function scheduleDeepThud(ctx, dest, t, pitch, gainVal) {
         if (t < 0) return;
+        // Deep punchy low-mid impact (50-120Hz) matching the reference syllable flips
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
-        osc.type = type || 'sine';
-        osc.frequency.setValueAtTime(freq, t);
-        if (endFreq && endFreq !== freq) {
-          osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), t + dur);
-        }
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(pitch || 128, t);
+        osc.frequency.exponentialRampToValueAtTime(44, t + 0.16);
         g.gain.setValueAtTime(0.0001, t);
-        g.gain.linearRampToValueAtTime(peakGain, t + Math.min(0.025, dur * 0.25));
-        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        g.gain.linearRampToValueAtTime(gainVal || 0.28, t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.21);
         osc.connect(g); g.connect(dest);
-        osc.start(t); osc.stop(t + dur + 0.02);
-      }
+        osc.start(t); osc.stop(t + 0.24);
 
-      function scheduleClick(ctx, dest, t, pitch, gainVal) {
-        if (t < 0) return;
-        // Crisp tactile analog tick + short wood/bell body
-        scheduleTone(ctx, dest, t, 0.065, pitch || 740, 'triangle', gainVal || 0.12, (pitch || 740) * 0.55);
+        // Soft filtered body transient (no harsh high beep)
         const src = ctx.createBufferSource();
-        src.buffer = createNoiseBuffer(ctx, 0.03);
+        src.buffer = createNoiseBuffer(ctx, 0.06);
         const flt = ctx.createBiquadFilter();
-        flt.type = 'bandpass'; flt.frequency.setValueAtTime(2400, t); flt.Q.setValueAtTime(2.5, t);
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.linearRampToValueAtTime((gainVal || 0.12) * 0.7, t + 0.004);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.028);
-        src.connect(flt); flt.connect(g); g.connect(dest);
-        src.start(t); src.stop(t + 0.035);
+        flt.type = 'bandpass'; flt.frequency.setValueAtTime(480, t); flt.Q.setValueAtTime(1.2, t);
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(0.0001, t);
+        ng.gain.linearRampToValueAtTime((gainVal || 0.28) * 0.45, t + 0.005);
+        ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+        src.connect(flt); flt.connect(ng); ng.connect(dest);
+        src.start(t); src.stop(t + 0.07);
       }
 
-      function scheduleWhoosh(ctx, dest, t, dur, fStart, fEnd, peakGain) {
+      function scheduleAirSweep(ctx, dest, t, dur, fStart, fEnd, peakGain) {
         if (t < 0) return;
         const src = ctx.createBufferSource();
-        src.buffer = createNoiseBuffer(ctx, dur + 0.05);
+        src.buffer = createNoiseBuffer(ctx, dur + 0.1);
         const flt = ctx.createBiquadFilter();
         flt.type = 'bandpass';
         flt.frequency.setValueAtTime(fStart, t);
         flt.frequency.exponentialRampToValueAtTime(fEnd, t + dur);
-        flt.Q.setValueAtTime(1.4, t);
+        flt.Q.setValueAtTime(1.0, t);
         const g = ctx.createGain();
         g.gain.setValueAtTime(0.0001, t);
         g.gain.linearRampToValueAtTime(peakGain, t + dur * 0.45);
         g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
         src.connect(flt); flt.connect(g); g.connect(dest);
-        src.start(t); src.stop(t + dur + 0.05);
+        src.start(t); src.stop(t + dur + 0.1);
       }
 
-      function scheduleOrbitalPad(ctx, dest, startT, dur, peakGain) {
-        // Warm low-passed observatory chord (D2, A2, E3, F#3)
-        const freqs = [73.42, 110.0, 164.81, 185.0];
-        const flt = ctx.createBiquadFilter();
-        flt.type = 'lowpass';
-        flt.frequency.setValueAtTime(260, startT);
-        flt.frequency.linearRampToValueAtTime(640, startT + Math.min(dur * 0.65, 8.5));
-        flt.frequency.linearRampToValueAtTime(320, startT + dur);
-        const padGain = ctx.createGain();
-        padGain.gain.setValueAtTime(0.0001, startT);
-        padGain.gain.linearRampToValueAtTime(peakGain, startT + Math.min(1.4, dur * 0.25));
-        padGain.gain.setValueAtTime(peakGain, Math.max(startT + 0.2, startT + dur - Math.min(1.2, dur * 0.22)));
-        padGain.gain.exponentialRampToValueAtTime(0.0001, startT + dur);
-        flt.connect(padGain); padGain.connect(dest);
-
-        freqs.forEach((f, idx) => {
-          const osc = ctx.createOscillator();
-          osc.type = idx < 2 ? 'sine' : 'triangle';
-          osc.frequency.setValueAtTime(f, startT);
-          osc.detune.setValueAtTime(idx % 2 === 0 ? -4 : 4, startT);
-          const og = ctx.createGain();
-          og.gain.setValueAtTime(idx < 2 ? 0.34 : 0.14, startT);
-          osc.connect(og); og.connect(flt);
-          osc.start(startT); osc.stop(startT + dur + 0.05);
-        });
+      function scheduleShimmerNote(ctx, dest, t, dur, freq, peakGain) {
+        if (t < 0) return;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(peakGain, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(g); g.connect(dest);
+        osc.start(t); osc.stop(t + dur + 0.05);
       }
 
       function scheduleBrandSoundscape(ctx, dest, cfg, offsetSec, startNow) {
@@ -1148,58 +1186,143 @@
 
         const totalDur = getTotalDuration(cfg);
         const baseDur = getPresetDuration(cfg.preset, cfg);
+
+        // If user loaded a custom MP3/WAV file and selected 'custom', play it directly!
+        if (soundState.profile === 'custom' && soundState.customBuffer) {
+          const src = ctx.createBufferSource();
+          src.buffer = soundState.customBuffer;
+          const fade = ctx.createGain();
+          const rem = Math.max(0.1, totalDur - (offsetSec || 0));
+          fade.gain.setValueAtTime(1, startNow);
+          if (rem > 0.6) {
+            fade.gain.setValueAtTime(1, startNow + rem - 0.5);
+            fade.gain.linearRampToValueAtTime(0.0001, startNow + rem);
+          }
+          src.connect(fade); fade.connect(master);
+          src.start(startNow, Math.min(offsetSec || 0, Math.max(0, soundState.customBuffer.duration - 0.05)), rem);
+          return;
+        }
+
+        // Stereo reverb send + dry bus for genuine cinematic depth
+        const dryBus = ctx.createGain(); dryBus.gain.setValueAtTime(0.72, startNow); dryBus.connect(master);
+        const wetBus = ctx.createGain(); wetBus.gain.setValueAtTime(0.45, startNow);
+        const reverb = createStereoReverb(ctx, 2.2, 2.6);
+        reverb.connect(wetBus); wetBus.connect(master);
+
+        const mixBus = ctx.createGain();
+        mixBus.connect(dryBus); mixBus.connect(reverb);
+
         const isObs = soundState.profile === 'observatorio';
         const at = (animSec) => {
-          const rel = animSec - offsetSec;
+          const rel = animSec - (offsetSec || 0);
           return rel >= -0.02 ? startNow + Math.max(0, rel) : -1;
         };
 
-        // 1. Ambient orbital pad (Observatório profile only)
+        // Exact harmonic progression from reference video: G -> C -> D -> Em -> G
+        const CHORDS = {
+          G:  [98.00, 146.83, 196.00, 246.94, 493.88],
+          C:  [65.41, 98.00,  164.81, 196.00, 329.63],
+          D:  [73.42, 110.00, 185.00, 220.00, 369.99],
+          Em: [82.41, 123.47, 164.81, 196.00, 392.00],
+        };
+
+        const P = PRESETS[cfg.preset] || {};
+        const off = offsetSec || 0;
+
         if (isObs && totalDur >= 1.2 && cfg.preset !== 'marcadagua') {
-          const rem = totalDur - offsetSec;
-          if (rem > 0.2) scheduleOrbitalPad(ctx, master, startNow, rem, 0.28);
+          if (cfg.preset === 'decolagem') {
+            // Sincronizado exatamente aos keyframes de PRESETS.decolagem:
+            // 0.00-2.90s (G: Núcleo + Abertura + Piscada) -> 2.90-6.00s (C: Inclinação -22° + Grade + Órbita)
+            // -> 6.00-9.21s (D: Acomodação + Início das sílabas) -> 9.21-11.00s (Em: Pouso em 9.89s) -> 11.00-fim (G: ● ● ● + Resolução)
+            const tTilt = P.TILT ? P.TILT[0] : 2.90;
+            const tLand = P.FS + 6 * P.STEP; // 9.89s
+            const tSep  = P.SEP ? P.SEP[0] : 11.00;
+            const segs = [
+              [0.0,   tTilt + 0.35, CHORDS.G,  0.22, 620, 880],
+              [tTilt, 3.40,         CHORDS.C,  0.26, 720, 940],
+              [6.00,  3.50,         CHORDS.D,  0.28, 640, 820],
+              [tLand - 0.68, (tSep - (tLand - 0.68)) + 0.35, CHORDS.Em, 0.26, 580, 980],
+              [tSep,  Math.max(1.2, totalDur - tSep), CHORDS.G, 0.24, 980, 740],
+            ];
+            segs.forEach(([s0, d0, ch, gVal, c0, c1]) => {
+              const sEnd = Math.min(totalDur, s0 + d0);
+              const effStart = Math.max(s0, off);
+              if (sEnd - effStart > 0.08) {
+                scheduleLushChord(ctx, mixBus, ch, startNow + (effStart - off), sEnd - effStart, gVal, c0, c1);
+              }
+            });
+          } else if (cfg.preset === 'home') {
+            const tTilt = P.TILT ? P.TILT[0] : 2.15;
+            const tLand = P.FS + 6 * P.STEP; // 5.17s
+            const segs = [
+              [0.0,   tTilt + 0.3, CHORDS.G, 0.22, 620, 880],
+              [tTilt, (tLand - tTilt) + 0.25, CHORDS.C, 0.25, 700, 920],
+              [tLand - 0.1, Math.max(0.6, totalDur - tLand + 0.1), CHORDS.G, 0.24, 940, 720],
+            ];
+            segs.forEach(([s0, d0, ch, gVal, c0, c1]) => {
+              const sEnd = Math.min(totalDur, s0 + d0);
+              const effStart = Math.max(s0, off);
+              if (sEnd - effStart > 0.08) {
+                scheduleLushChord(ctx, mixBus, ch, startNow + (effStart - off), sEnd - effStart, gVal, c0, c1);
+              }
+            });
+          } else {
+            const half = totalDur * 0.52;
+            const s1End = Math.min(totalDur, half + 0.35);
+            if (s1End > off) scheduleLushChord(ctx, mixBus, CHORDS.G, startNow, s1End - Math.max(0, off), 0.24, 650, 920);
+            if (totalDur > half) {
+              const e1 = Math.max(half, off);
+              if (totalDur - e1 > 0.08) scheduleLushChord(ctx, mixBus, CHORDS.C, startNow + (e1 - off), totalDur - e1, 0.22, 740, 860);
+            }
+          }
         }
 
-        // 2. Preset-specific synced sound cues
+        // Eventos sonoros travados no milissegundo exato de cada keyframe da animação
         if (cfg.preset === 'decolagem') {
-          scheduleTone(ctx, master, at(0.15), 0.7, 146.83, 'sine', 0.18, 220);
-          scheduleWhoosh(ctx, master, at(0.95), 1.4, 220, 920, 0.14);
-          scheduleWhoosh(ctx, master, at(2.4), 1.3, 300, 760, 0.10);
-          // Ubuntu dots gliding
-          [3.6, 4.3, 5.0].forEach((tDot, i) => scheduleTone(ctx, master, at(tDot), 0.38, [440, 554.37, 659.25][i], 'sine', 0.075));
-          // Rhythmic syllable / variant switches
-          for (let s = 0; s < 7; s++) {
-            scheduleClick(ctx, master, at(6.4 + s * 0.52), 620 + s * 38, 0.13);
+          // Abertura da órbita (OPEN: 1.35-1.80s)
+          scheduleAirSweep(ctx, mixBus, at(P.OPEN[0]), 0.85, 220, 960, 0.12);
+          // Piscada da órbita (SHUT/REOPEN: 2.45-2.92s)
+          scheduleAirSweep(ctx, mixBus, at(P.SHUT[0]), 0.45, 520, 320, 0.07);
+          // Inclinação para -22° (TILT: 2.90-4.05s)
+          scheduleAirSweep(ctx, mixBus, at(P.TILT[0]), P.TILT[1] - P.TILT[0], 260, 880, 0.10);
+          // 6 trocas exatas de sílabas e variantes (FS=7.85s, STEP=0.34s -> 7.85, 8.19, 8.53, 8.87, 9.21, 9.55s)
+          for (let s = 0; s < 6; s++) {
+            scheduleDeepThud(ctx, dryBus, at(P.FS + s * P.STEP), 116 + s * 6, 0.24);
           }
-          // Landing chord bloom
-          const landT = at(10.1);
-          if (landT >= 0) {
-            [293.66, 440.0, 587.33].forEach((f, i) => scheduleTone(ctx, master, landT, 1.8, f, i === 0 ? 'triangle' : 'sine', isObs ? 0.11 : 0.07));
-          }
-          // Separator ● ● ●
-          [11.0, 11.24, 11.48].forEach((tSep, i) => scheduleTone(ctx, master, at(tSep), 0.28, [587.33, 739.99, 880][i], 'sine', 0.10));
+          // Passo 6 (9.89s): pouso exato e unificação em Newsreader 400
+          const tLand = P.FS + 6 * P.STEP;
+          scheduleDeepThud(ctx, mixBus, at(tLand), 94, 0.34);
+          scheduleShimmerNote(ctx, mixBus, at(tLand + 0.04), 1.4, 392.0, 0.09);
+          // Separador ● ● ● (SEP: 11.00-11.65s -> 3 pontos exatos)
+          const sepSpan = P.SEP[1] - P.SEP[0];
+          [0, 0.42, 0.84].forEach((frac, i) => {
+            scheduleShimmerNote(ctx, mixBus, at(P.SEP[0] + sepSpan * frac), 0.75, [392.0, 493.88, 587.33][i], 0.095);
+          });
+          // Brilho aéreo sutil no encerramento
+          scheduleAirSweep(ctx, mixBus, at(P.SEP[1] + 0.05), 0.70, 1200, 2600, 0.055);
         } else if (cfg.preset === 'home') {
-          scheduleWhoosh(ctx, master, at(0.35), 1.0, 240, 860, 0.13);
-          for (let s = 0; s < 6; s++) scheduleClick(ctx, master, at(2.1 + s * 0.42), 660 + s * 35, 0.12);
-          scheduleTone(ctx, master, at(4.7), 0.9, 440, 'sine', 0.12);
+          scheduleAirSweep(ctx, mixBus, at(P.OPEN[0]), 0.65, 240, 920, 0.11);
+          scheduleAirSweep(ctx, mixBus, at(P.TILT[0]), P.TILT[1] - P.TILT[0], 260, 860, 0.09);
+          for (let s = 0; s < 6; s++) {
+            scheduleDeepThud(ctx, dryBus, at(P.FS + s * P.STEP), 118 + s * 5, 0.20);
+          }
+          scheduleDeepThud(ctx, mixBus, at(P.FS + 6 * P.STEP), 96, 0.30);
         } else if (cfg.preset === 'pouso') {
-          scheduleWhoosh(ctx, master, at(0.08), Math.min(0.9, baseDur * 0.45), 240, 820, 0.14);
-          [0.35, 0.52, 0.68].forEach((frac, i) => scheduleClick(ctx, master, at(baseDur * frac), 680 + i * 70, 0.10));
-          scheduleTone(ctx, master, at(baseDur * 0.82), 0.65, 440, 'sine', 0.11);
+          scheduleAirSweep(ctx, mixBus, at(0.06), Math.min(0.85, baseDur * 0.45), 240, 840, 0.11);
+          [0.35, 0.52, 0.68].forEach((frac, i) => scheduleDeepThud(ctx, dryBus, at(baseDur * frac), 124 + i * 8, 0.15));
+          scheduleDeepThud(ctx, mixBus, at(baseDur * 0.82), 98, 0.28);
         } else if (cfg.preset === 'rapida') {
-          scheduleWhoosh(ctx, master, at(0.02), 0.36, 300, 1100, 0.16);
-          scheduleClick(ctx, master, at(0.38), 880, 0.13);
+          scheduleAirSweep(ctx, mixBus, at(0.02), 0.32, 300, 1100, 0.12);
+          scheduleDeepThud(ctx, dryBus, at(0.35), 120, 0.24);
         } else if (cfg.preset === 'separador') {
-          [0.08, 0.30, 0.52].forEach((ts, i) => scheduleTone(ctx, master, at(ts), 0.26, [587.33, 739.99, 880][i], 'sine', 0.13));
+          [0.06, 0.32, 0.58].forEach((frac, i) => scheduleShimmerNote(ctx, mixBus, at(baseDur * frac), 0.55, [392.0, 493.88, 587.33][i], 0.11));
         } else if (cfg.preset === 'encerramento') {
-          scheduleWhoosh(ctx, master, at(0.1), 0.8, 260, 720, 0.10);
-          [0.9, 1.12, 1.34].forEach((ts, i) => scheduleTone(ctx, master, at(ts), 0.30, [587.33, 739.99, 880][i], 'sine', 0.11));
+          scheduleAirSweep(ctx, mixBus, at(0.08), 0.7, 260, 760, 0.09);
+          [0.32, 0.40, 0.48].forEach((frac, i) => scheduleShimmerNote(ctx, mixBus, at(baseDur * frac), 0.65, [392.0, 493.88, 587.33][i], 0.09));
         } else if (cfg.preset === 'signo') {
-          scheduleWhoosh(ctx, master, at(0.06), 0.65, 280, 880, 0.12);
-          scheduleTone(ctx, master, at(0.85), 0.45, 587.33, 'sine', 0.10);
-          scheduleClick(ctx, master, at(1.25), 820, 0.10);
-        } else if (cfg.preset === 'loop') {
-          scheduleTone(ctx, master, at(0.2), 0.6, 293.66, 'sine', 0.08);
+          scheduleAirSweep(ctx, mixBus, at(0.05), 0.6, 280, 860, 0.10);
+          scheduleDeepThud(ctx, mixBus, at(baseDur * 0.55), 112, 0.20);
+          scheduleShimmerNote(ctx, mixBus, at(baseDur * 0.85), 0.55, 493.88, 0.08);
         }
       }
 
@@ -1242,7 +1365,7 @@
 
       async function exportAudioWav() {
         if (soundState.profile === 'mudo') {
-          showStatus('Ative o perfil Observatório ou Cliques para exportar a trilha de áudio.', true);
+          showStatus('Ative um perfil sonoro ou carregue um áudio próprio para exportar em WAV.', true);
           return;
         }
         const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
@@ -6173,7 +6296,7 @@
 
       // Sincronização dos controles de som na prévia e na aba Exportar
       function syncSoundUI() {
-        const lblMap = { observatorio: 'Som: Observatório', mecanico: 'Som: Cliques', mudo: 'Sem som' };
+        const lblMap = { observatorio: 'Som: Observatório', mecanico: 'Som: Pulsos', custom: 'Som: Áudio Próprio', mudo: 'Sem som' };
         const iconEl = document.getElementById('soundToggleIcon');
         const lblEl = document.getElementById('soundToggleLabel');
         const btnEl = document.getElementById('soundToggleBtn');
@@ -6194,7 +6317,38 @@
         soundToggleBtn.addEventListener('click', () => {
           const order = ['observatorio', 'mecanico', 'mudo'];
           soundState.profile = order[(order.indexOf(soundState.profile) + 1) % order.length];
-          syncSoundUI();
+          
+      const uploadAudioBtn = document.getElementById('uploadAudioBtn');
+      const customAudioInput = document.getElementById('customAudioInput');
+      if (uploadAudioBtn && customAudioInput) {
+        uploadAudioBtn.addEventListener('click', () => customAudioInput.click());
+        customAudioInput.addEventListener('change', async (ev) => {
+          const f = ev.target.files && ev.target.files[0];
+          if (!f) return;
+          if (f.size > 25 * 1024 * 1024) { showStatus('Áudio acima de 25 MB.', true); return; }
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const tmpCtx = new AC();
+          try {
+            const ab = await f.arrayBuffer();
+            soundState.customBuffer = await tmpCtx.decodeAudioData(ab);
+            soundState.customName = f.name;
+            soundState.profile = 'custom';
+            const lbl = document.getElementById('customAudioLabel');
+            if (lbl) lbl.textContent = f.name;
+            syncSoundUI();
+            if (state.isPlaying) startPreviewAudio(state.currentTime || 0);
+            showStatus('Áudio carregado: ' + f.name, false);
+          } catch (err) {
+            showStatus('Não foi possível decodificar este arquivo de áudio.', true);
+          } finally {
+            try { tmpCtx.close(); } catch (_) {}
+            ev.target.value = '';
+          }
+        });
+      }
+
+      syncSoundUI();
           if (soundState.profile === 'mudo') stopPreviewAudio();
           else if (state.isPlaying) startPreviewAudio(state.currentTime || 0);
         });
