@@ -169,7 +169,7 @@
       <a href="#topo" class="flex items-center gap-2.5 min-w-0">
         <svg class="w-6 h-4 shrink-0" viewBox="-340 -200 680 400" aria-hidden="true">
           <circle cx="0" cy="0" r="72" fill="var(--ink)" />
-          <ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="var(--accent)" stroke-width="26" />
+          <ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="var(--accent)" stroke-width="14" />
         </svg>
         <span class="font-serif-mv text-base tracking-tight mv-ink truncate">multiversocial</span>
       </a>
@@ -197,7 +197,7 @@
         <a href="#topo" class="flex items-center gap-3 group">
           <svg class="w-7 h-5 shrink-0" viewBox="-340 -200 680 400" aria-hidden="true">
             <circle cx="0" cy="0" r="72" fill="var(--ink)" />
-            <ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="var(--accent)" stroke-width="24" />
+            <ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="var(--accent)" stroke-width="14" />
           </svg>
           <span class="font-serif-mv text-xl tracking-tight mv-ink">multiversocial</span>
         </a>
@@ -787,7 +787,7 @@
         const I = p.ink, A = p.accent, B = p.obs;
         const small = Boolean(opts && opts.small);
         const anatomy = Boolean(opts && opts.anatomy);
-        const sw = small ? 24 : 14;
+        const sw = small ? 9.5 : 6.5;
         const pts = small ? [] : [[-210, -6, 17], [-164, -138, 27], [188, 132, 22]];
         const c = (x, y, r, col) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
         const rr = (x, y, r, col) => { const s = r * 1.85; return `<rect x="${(x-s/2).toFixed(1)}" y="${(y-s/2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" rx="${(s*0.26).toFixed(1)}" fill="${col}"/>`; };
