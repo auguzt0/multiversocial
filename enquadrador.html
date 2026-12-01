@@ -5,9 +5,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://marca.multiversocial.blog/og-marca.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://marca.multiversocial.blog/og-marca.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     :root, [data-theme='escuro'] {
@@ -19,7 +23,7 @@
     [data-theme='claro'] {
       --bg: #F4F1EA; --surface: #ECE8DE; --ink: #10141F;
       --accent: #B96F2E; --accent-ink: #F4F1EA; --obs: #3E6B9E;
-      --grid: #DCD6C8; --border: #DCD6C8; --sec: #4B5263; --muted: #5B6374;
+      --grid: #DCD6C8; --border: #D4CEBF; --sec: #4B5263; --muted: #5B6374;
       --backdrop: #E5E0D4; --ok: #2E6F52; --warn: #A63429;
     }
     html, body { background: var(--bg); color: var(--ink); font-family: 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -31,19 +35,15 @@
     .mv-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
     .mv-input, .mv-select { background: var(--bg); border: 1px solid var(--border); color: var(--ink); transition: border-color 120ms; }
     .mv-input:focus, .mv-select:focus { outline: none; border-color: var(--obs); }
-    @media (max-width: 1023px) {
-      .mv-input, .mv-select { font-size: 16px; }
-    }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid var(--obs); outline-offset: 2px;
-    }
-    .mv-choice { background: var(--bg); border: 1px solid var(--border); color: var(--muted); transition: border-color 120ms, color 120ms; min-height: 38px; }
+    @media (max-width: 1023px) { .mv-input, .mv-select { font-size: 16px; } }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--obs); outline-offset: 2px; }
+    .mv-choice { background: var(--bg); border: 1px solid var(--border); color: var(--muted); transition: border-color 120ms, color 120ms; min-height: 36px; }
     .mv-choice:hover { border-color: var(--obs); color: var(--ink); }
     .mv-choice.is-active { border-color: var(--accent); color: var(--ink); }
     .mv-btn-primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); transition: opacity 120ms; min-height: 38px; }
     .mv-btn-primary:hover:not(:disabled) { opacity: 0.9; }
     .mv-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
-    .mv-btn-ghost { background: var(--bg); color: var(--ink); border: 1px solid var(--border); transition: border-color 120ms, color 120ms; min-height: 38px; }
+    .mv-btn-ghost { background: var(--bg); color: var(--ink); border: 1px solid var(--border); transition: border-color 120ms, color 120ms; min-height: 36px; }
     .mv-btn-ghost:hover:not(:disabled) { border-color: var(--obs); color: var(--obs); }
     .mv-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
     .mv-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -51,7 +51,7 @@
     .mv-toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; transition: opacity 180ms, transform 180ms; z-index: 60; }
     .mv-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%22-36%20-36%2072%2072%22%3E%3Crect%20x%3D%22-400%22%20y%3D%22-400%22%20width%3D%22800%22%20height%3D%22800%22%20rx%3D%220%22%20fill%3D%22%23080C16%22/%3E%3Cg%20transform%3D%22rotate%28-22%29%22%3E%3Cpath%20d%3D%22M%20-27%200%20Q%200%20-24%2027%200%20Q%200%2024%20-27%200%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23E9E7E1%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%227.5%22%20fill%3D%22%23E0A15C%22/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%22-36%20-36%2072%2072%22%3E%3Crect%20x%3D%22-400%22%20y%3D%22-400%22%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22%23080C16%22/%3E%3Cg%20transform%3D%22rotate%28-22%29%22%3E%3Cpath%20d%3D%22M%20-27%200%20Q%200%20-24%2027%200%20Q%200%2024%20-27%200%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23E9E7E1%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%227.5%22%20fill%3D%22%23E0A15C%22/%3E%3C/g%3E%3C/svg%3E" />
 </head>
 <body class="min-h-screen mv-bg mv-ink">
   <header class="sticky top-0 z-30 border-b mv-border mv-bg">
@@ -60,11 +60,11 @@
         <a href="index.html" class="mv-btn-ghost px-2.5 py-1.5 rounded-md font-mono-mv text-[10px] uppercase tracking-[0.08em] inline-flex items-center shrink-0">← Marca</a>
         <svg class="w-6 h-4 shrink-0 hidden sm:block" viewBox="-340 -200 680 400" aria-hidden="true">
           <circle cx="0" cy="0" r="72" fill="var(--ink)" />
-          <ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="var(--accent)" stroke-width="26" />
+          <ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="var(--accent)" stroke-width="14" />
         </svg>
         <div class="flex items-baseline gap-2 min-w-0">
           <h1 class="font-serif-mv text-base sm:text-lg font-normal mv-ink truncate">Enquadrador Documental</h1>
-          <span class="hidden md:inline font-mono-mv text-[10px] mv-muted">Lei 4 · Retângulo cheio · Crédito Mono 11px</span>
+          <span class="hidden md:inline font-mono-mv text-[10px] mv-muted">Lei 4 · Zoom e Pan · Símbolos e Signos</span>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -73,19 +73,20 @@
     </div>
   </header>
   <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3 lg:py-4 lg:h-[calc(100vh-56px)] lg:overflow-hidden">
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_390px] lg:grid-rows-[minmax(0,1fr)] gap-4 items-start lg:items-stretch lg:h-full lg:min-h-0">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-[minmax(0,1fr)] gap-4 items-start lg:items-stretch lg:h-full lg:min-h-0">
       <section class="sticky top-12 z-20 lg:static mv-bg pb-2 lg:pb-0 lg:h-full lg:min-h-0 lg:overflow-hidden">
         <div class="mv-surface border mv-border rounded-lg p-3 sm:p-4 flex flex-col gap-3 lg:h-full lg:min-h-0 lg:overflow-hidden">
           <div class="flex items-center justify-between gap-2">
-            <span class="mv-kicker">Prévia com procedência oficial</span>
-            <span class="font-mono-mv text-[10px] mv-obs">Sem borda arredondada · Sem sombra</span>
+            <span class="mv-kicker">Prévia documental ao vivo</span>
+            <span class="font-mono-mv text-[10px] mv-obs">Arraste a foto para reenquadrar · Ctrl+V cola print</span>
           </div>
           <div id="dropZone" class="w-full h-[32vh] min-h-[190px] max-h-[280px] lg:max-h-none lg:h-auto lg:flex-1 lg:min-h-0 mv-backdrop border mv-border rounded-md p-3 flex items-center justify-center overflow-hidden transition-colors">
-            <canvas id="frameCanvas" width="1080" height="1350" class="max-w-full max-h-full block border mv-border" aria-label="Prévia da imagem enquadrada"></canvas>
+            <canvas id="frameCanvas" width="1080" height="1350" class="max-w-full max-h-full block border mv-border cursor-grab active:cursor-grabbing touch-none" aria-label="Prévia da imagem enquadrada"></canvas>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-mono-mv text-[10px] mv-muted">Dica: arraste um arquivo ou cole um print com Ctrl+V</span>
+            <span id="fmtInfo" class="font-mono-mv text-[10px] mv-muted">1080 × 1350 · Sem borda arredondada</span>
             <div class="flex gap-2">
+              <button id="resetPanBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md text-xs font-medium" disabled>Centralizar</button>
               <button id="clearImgBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md text-xs font-medium" disabled>Limpar</button>
               <button id="dlPngBtn" type="button" class="mv-btn-primary px-4 py-1.5 rounded-md text-xs font-semibold">Exportar PNG</button>
             </div>
@@ -98,39 +99,88 @@
           <label for="imgInput" class="block mv-kicker mb-1.5">Imagem ou captura de tela (até 25 MB)</label>
           <input id="imgInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="mv-input w-full px-2.5 py-2 rounded-md text-xs" />
         </div>
-        <div>
-          <span class="block mv-kicker mb-1.5">Enquadramento</span>
-          <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Modo de enquadramento">
-            <button type="button" data-fit="cover" aria-pressed="true" class="mv-choice is-active py-1.5 rounded text-xs font-medium">Preencher (Lei 4)</button>
-            <button type="button" data-fit="contain" aria-pressed="false" class="mv-choice py-1.5 rounded text-xs font-medium">Conter (sem corte)</button>
-          </div>
-        </div>
+
         <div>
           <span class="block mv-kicker mb-1.5">Formato de saída</span>
-          <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Formato de saída">
-            <button type="button" data-fmt="4x5" aria-pressed="true" class="mv-choice is-active py-1.5 rounded font-mono-mv text-[11px]">4:5</button>
-            <button type="button" data-fmt="1x1" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[11px]">1:1</button>
-            <button type="button" data-fmt="16x9" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[11px]">16:9</button>
+          <div class="grid grid-cols-4 gap-1.5" role="group" aria-label="Formato de saída">
+            <button type="button" data-fmt="4x5" aria-pressed="true" class="mv-choice is-active py-1.5 rounded font-mono-mv text-[10px]">4:5</button>
+            <button type="button" data-fmt="1x1" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">1:1</button>
+            <button type="button" data-fmt="16x9" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">16:9</button>
+            <button type="button" data-fmt="191x1" aria-pressed="false" class="mv-choice py-1.5 rounded font-mono-mv text-[10px]">1.91:1</button>
           </div>
         </div>
-        <div>
-          <label for="kindIn" class="block mv-kicker mb-1">Tipo de procedência</label>
-          <select id="kindIn" class="mv-select w-full px-2.5 py-2 rounded-md text-xs">
-            <option value="CAPTURA DE TELA">Captura de tela</option>
-            <option value="FOTOGRAFIA DOCUMENTAL">Fotografia documental</option>
-            <option value="ARQUIVO">Arquivo</option>
-            <option value="FOTO AUTORAL">Foto autoral</option>
-            <option value="STILL">Still</option>
-          </select>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="fitSel" class="block mv-kicker mb-1">Enquadramento</label>
+            <select id="fitSel" class="mv-select w-full px-2 py-2 rounded-md text-xs">
+              <option value="cover">Preencher (Lei 4)</option>
+              <option value="contain">Conter (sem corte)</option>
+            </select>
+          </div>
+          <div>
+            <label for="frameStyleSel" class="block mv-kicker mb-1">Moldura</label>
+            <select id="frameStyleSel" class="mv-select w-full px-2 py-2 rounded-md text-xs">
+              <option value="lei4">Retângulo cheio (Lei 4)</option>
+              <option value="window">Janela editorial (prints)</option>
+              <option value="respiro">Com respiro extra</option>
+            </select>
+          </div>
         </div>
-        <div>
-          <label for="creditIn" class="block mv-kicker mb-1">Fonte / Autoria e Ano</label>
-          <input id="creditIn" type="text" value="REPRODUÇÃO · ACERVO EDITORIAL · 2026" maxlength="100" class="mv-input w-full px-2.5 py-2 rounded-md font-mono-mv text-xs" />
+
+        <div class="flex items-center gap-3">
+          <label for="zoomIn" class="mv-kicker shrink-0">Zoom</label>
+          <input id="zoomIn" type="range" min="100" max="240" value="100" class="w-full" style="accent-color:var(--accent);" />
+          <span id="zoomVal" class="font-mono-mv text-[10px] mv-obs w-10 text-right">100%</span>
         </div>
-        <label class="flex items-center gap-2.5 text-xs mv-sec cursor-pointer py-1">
-          <input id="crossChk" type="checkbox" checked class="w-4 h-4" style="accent-color:var(--accent);" />
-          <span>Adicionar miras sutis (+) nos cantos</span>
-        </label>
+
+        <div>
+          <label for="titleIn" class="block mv-kicker mb-1">Título acima da imagem (opcional)</label>
+          <input id="titleIn" type="text" placeholder="Ex.: Como os dados aparecem no painel" maxlength="90" class="mv-input w-full px-2.5 py-2 rounded-md text-xs" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="kindIn" class="block mv-kicker mb-1">Procedência</label>
+            <select id="kindIn" class="mv-select w-full px-2 py-2 rounded-md text-xs">
+              <option value="CAPTURA DE TELA">Captura de tela</option>
+              <option value="FOTOGRAFIA DOCUMENTAL">Fotografia documental</option>
+              <option value="ARQUIVO">Arquivo</option>
+              <option value="FOTO AUTORAL">Foto autoral</option>
+              <option value="STILL">Still</option>
+            </select>
+          </div>
+          <div>
+            <label for="creditIn" class="block mv-kicker mb-1">Fonte e Ano</label>
+            <input id="creditIn" type="text" value="ACERVO EDITORIAL · 2026" maxlength="80" class="mv-input w-full px-2 py-2 rounded-md font-mono-mv text-xs" />
+          </div>
+        </div>
+
+        <div class="pt-2 border-t mv-border flex flex-col gap-2">
+          <span class="mv-kicker">Símbolo ou signo na barra</span>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="markSel" class="mv-select w-full px-2 py-2 rounded-md text-xs"></select>
+            <select id="markPosSel" class="mv-select w-full px-2 py-2 rounded-md text-xs">
+              <option value="footer-right">Rodapé direito</option>
+              <option value="top-right">Topo direito</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-3">
+            <label for="markSizeIn" class="font-mono-mv text-[10px] mv-muted shrink-0">Tamanho</label>
+            <input id="markSizeIn" type="range" min="40" max="130" value="64" class="w-full" style="accent-color:var(--accent);" />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="flex items-center gap-2.5 text-xs mv-sec cursor-pointer">
+            <input id="crossChk" type="checkbox" checked class="w-4 h-4" style="accent-color:var(--accent);" />
+            <span>Miras sutis (+) nos cantos</span>
+          </label>
+          <label class="flex items-center gap-2.5 text-xs mv-sec cursor-pointer">
+            <input id="gridChk" type="checkbox" class="w-4 h-4" style="accent-color:var(--accent);" />
+            <span>Grade de pontos 24px na margem</span>
+          </label>
+        </div>
       </aside>
     </div>
   </main>
@@ -140,13 +190,13 @@
   <script>
     (function () {
       'use strict';
-      const FMTS = { '4x5': [1080, 1350], '1x1': [1080, 1080], '16x9': [1920, 1080] };
+      const FMTS = { '4x5': [1080, 1350], '1x1': [1080, 1080], '16x9': [1920, 1080], '191x1': [1200, 628] };
       const PAL = {
-        escuro: { bg: '#080C16', surface: '#0E1424', ink: '#E9E7E1', obs: '#8FB4DE', line: '#1E2538', muted: '#8A93A5' },
-        claro:  { bg: '#F4F1EA', surface: '#ECE8DE', ink: '#10141F', obs: '#3E6B9E', line: '#DCD6C8', muted: '#5B6374' },
+        escuro: { bg: '#080C16', surface: '#0E1424', ink: '#E9E7E1', accent: '#E0A15C', obs: '#8FB4DE', line: '#1E2538', muted: '#8A93A5', grid: '#22304A' },
+        claro:  { bg: '#F4F1EA', surface: '#ECE8DE', ink: '#10141F', accent: '#B96F2E', obs: '#3E6B9E', line: '#D4CEBF', muted: '#5B6374', grid: '#DCD6C8' },
       };
       const MAX_BYTES = 25 * 1024 * 1024;
-      const st = { mode: 'escuro', fmt: '4x5', fit: 'cover', img: null, imgUrl: null };
+      const st = { mode: 'escuro', fmt: '4x5', img: null, imgUrl: null, panX: 0, panY: 0, dragging: false, lastX: 0, lastY: 0 };
       try { const saved = localStorage.getItem('mv-theme'); if (saved === 'claro' || saved === 'escuro') st.mode = saved; } catch (e) {}
       document.documentElement.setAttribute('data-theme', st.mode);
 
@@ -154,14 +204,252 @@
       const ctx = canvas.getContext('2d');
       const toastEl = document.getElementById('toast');
       const clearBtn = document.getElementById('clearImgBtn');
+      const resetPanBtn = document.getElementById('resetPanBtn');
       const dropZone = document.getElementById('dropZone');
       let toastTimer = null, rafId = 0;
+      const gridCache = {};
+
+      
+      
+      const MARK_GROUPS = [
+        ['7 Variantes da Marca', [
+          ['var:oficial', 'Oficial (Círculo)'],
+          ['var:rascunhos', 'Retângulo arredondado (Rascunhos)'],
+          ['var:reflexoes', 'Hexágono (Reflexões)'],
+          ['var:triangulo', 'Triângulo'],
+          ['var:losango', 'Quadrado e losango'],
+          ['var:mista1', 'Mista 1'],
+          ['var:mista2', 'Mista 2'],
+        ]],
+        ['Signos · Família 1 (Editorial)', [
+          ['sign:astrolabio', 'Astrolábio / Mira'],
+          ['sign:orbitas', 'Órbitas Cruzadas'],
+          ['sign:escala', 'Arcos Expansivos'],
+          ['sign:lente', 'Lente de Olhar'],
+          ['sign:constelacao', 'Constelação Aberta'],
+          ['sign:convite', 'Órbita em Aberto'],
+          ['sign:bussola', 'Bússola de Coordenadas'],
+          ['sign:camadas', 'Camadas do Real'],
+        ]],
+        ['Signos · Família 2 (CX, Dados & IA)', [
+          ['sign:escuta', 'Sinal e Escuta (VoC)'],
+          ['sign:jornada', 'Trajetória e Atrito (CX)'],
+          ['sign:dados', 'Pulso de Dados (Analytics)'],
+          ['sign:vinculo', 'Ciclo de Vínculo (CRM)'],
+          ['sign:sintetico', 'Núcleo Sintético (IA)'],
+          ['sign:amostra', 'Amostra e Universo (Pesquisa)'],
+          ['sign:dialogo', 'Chão Comum (Diálogo)'],
+          ['sign:caderno', 'Traço e Caderno (Ensaio)'],
+        ]],
+      ];
+      function populateMarkSelect(selEl) {
+        selEl.textContent = '';
+        const noneOpt = document.createElement('option');
+        noneOpt.value = 'none'; noneOpt.textContent = 'Nenhum símbolo';
+        selEl.appendChild(noneOpt);
+        MARK_GROUPS.forEach(([grpLabel, opts]) => {
+          const og = document.createElement('optgroup');
+          og.label = grpLabel;
+          opts.forEach(([val, txt]) => {
+            const o = document.createElement('option');
+            o.value = val; o.textContent = txt;
+            og.appendChild(o);
+          });
+          selEl.appendChild(og);
+        });
+      }
+
+
+      function rRect(c, x, y, w, h, r) {
+        const rr = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+        c.moveTo(x + rr, y);
+        c.arcTo(x + w, y, x + w, y + h, rr);
+        c.arcTo(x + w, y + h, x, y + h, rr);
+        c.arcTo(x, y + h, x, y, rr);
+        c.arcTo(x, y, x + w, y, rr);
+        c.closePath();
+      }
+      function drawBrandMarkCanvas(c, markVal, cx, cy, targetW, p) {
+        if (!markVal || markVal === 'none') return;
+        const [kindType, key] = markVal.split(':');
+        const I = p.ink, A = p.accent, B = p.obs, L = p.line, BG = p.bg;
+        c.save();
+        c.translate(cx, cy);
+        if (kindType === 'var') {
+          const s = targetW / 640;
+          c.scale(s, s);
+          const small = targetW < 56;
+          const sw = small ? 9.5 : 6.5;
+          const pts = small ? [] : [[-210, -6, 17], [-164, -138, 27], [188, 132, 22]];
+          const drawPt = (x, y, r, col, shape) => {
+            c.fillStyle = col;
+            if (shape === 'c') { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
+            else if (shape === 'rr') { const sz = r * 1.85; c.beginPath(); rRect(c, x - sz/2, y - sz/2, sz, sz, sz*0.26); c.fill(); }
+            else if (shape === 'sq') { const sz = r * 1.8; c.fillRect(x - sz/2, y - sz/2, sz, sz); }
+            else if (shape === 'tr') { c.beginPath(); c.moveTo(x, y - r*1.15); c.lineTo(x + r*1.05, y + r*0.85); c.lineTo(x - r*1.05, y + r*0.85); c.closePath(); c.fill(); }
+          };
+          const drawOrbit = (shape, col, ryVal) => {
+            c.save(); c.rotate(-22 * Math.PI / 180); c.strokeStyle = col; c.lineWidth = sw; c.beginPath();
+            if (shape === 'ellipse') c.ellipse(0, 0, 300, ryVal || 110, 0, 0, Math.PI * 2);
+            else if (shape === 'rr') rRect(c, -295, -108, 590, 216, 76);
+            else if (shape === 'sq') c.rect(-295, -106, 590, 212);
+            c.stroke(); c.restore();
+          };
+          const drawCore = (shape, col) => {
+            c.fillStyle = col; c.beginPath();
+            if (shape === 'c') c.arc(0, 0, 72, 0, Math.PI * 2);
+            else if (shape === 'rr') rRect(c, -66, -66, 132, 132, 30);
+            else if (shape === 'hex') { [[0,-76],[66,-38],[66,38],[0,76],[-66,38],[-66,-38]].forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.closePath(); }
+            else if (shape === 'tr') { c.moveTo(0,-78); c.lineTo(72,54); c.lineTo(-72,54); c.closePath(); }
+            else if (shape === 'dia') { c.moveTo(0,-78); c.lineTo(78,0); c.lineTo(0,78); c.lineTo(-78,0); c.closePath(); }
+            c.fill();
+          };
+          const cfg = {
+            oficial:   ['ellipse', 110, A, 'c', B, 'c', I],
+            rascunhos: ['rr',      110, I, 'rr', A, 'rr', B],
+            reflexoes: ['ellipse', 96,  I, 'c', B, 'hex', A],
+            triangulo: ['ellipse', 110, B, 'tr', I, 'tr', A],
+            losango:   ['sq',      110, B, 'sq', A, 'dia', I],
+            mista1:    ['ellipse', 110, A, 'rr', I, 'c', B],
+            mista2:    ['ellipse', 110, B, 'tr', A, 'rr', I],
+          }[key] || ['ellipse', 110, A, 'c', B, 'c', I];
+          if (small) { drawCore(cfg[5], cfg[6]); drawOrbit(cfg[0], cfg[2], cfg[1]); }
+          else { drawOrbit(cfg[0], cfg[2], cfg[1]); pts.forEach(q => drawPt(q[0], q[1], q[2], cfg[4], cfg[3])); drawCore(cfg[5], cfg[6]); }
+        } else {
+          const s = targetW / 76;
+          c.scale(s, s);
+          const rad = d => d * Math.PI / 180;
+          const dot = (x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); };
+          if (key === 'astrolabio') {
+            c.strokeStyle = L; c.lineWidth = 2; c.beginPath(); c.arc(0,0,28,0,Math.PI*2); c.stroke();
+            c.save(); c.setLineDash([4,3]); c.strokeStyle = B; c.beginPath(); c.arc(0,0,17,0,Math.PI*2); c.stroke(); c.restore();
+            dot(21,-15,4,A); dot(0,0,7,I);
+          } else if (key === 'orbitas') {
+            c.save(); c.translate(-7,2); c.rotate(rad(-22)); c.strokeStyle=A; c.lineWidth=2.4; c.beginPath(); c.ellipse(0,0,28,11,0,0,Math.PI*2); c.stroke(); c.restore();
+            c.save(); c.translate(7,-2); c.rotate(rad(22)); c.strokeStyle=B; c.lineWidth=2.2; c.beginPath(); c.ellipse(0,0,28,11,0,0,Math.PI*2); c.stroke(); c.restore();
+            dot(-10,2,6,I); dot(10,-2,6,I);
+          } else if (key === 'escala') {
+            c.save(); c.rotate(rad(-22)); c.strokeStyle=L; c.lineWidth=2; c.beginPath(); c.ellipse(0,0,34,15,0,rad(190),rad(340)); c.stroke();
+            c.strokeStyle=A; c.lineWidth=2.4; c.beginPath(); c.ellipse(-2,1,24,10,0,0,Math.PI*2); c.stroke(); c.restore();
+            c.strokeStyle=B; c.lineWidth=1.8; c.beginPath(); c.arc(-8,2,10,0,Math.PI*2); c.stroke(); dot(-8,2,5,I);
+          } else if (key === 'lente') {
+            c.save(); c.rotate(rad(-22)); c.strokeStyle=I; c.lineWidth=2.4; c.beginPath(); c.moveTo(-28,0); c.quadraticCurveTo(0,-24,28,0); c.quadraticCurveTo(0,24,-28,0); c.stroke(); c.restore();
+            dot(0,0,6,A);
+          } else if (key === 'constelacao') {
+            c.strokeStyle=L; c.lineWidth=2; c.beginPath(); [[-28,12],[-12,-10],[7,5],[26,-12],[32,8]].forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.stroke();
+            dot(-28,12,3.5,B); dot(-12,-10,5.5,I); dot(7,5,5,A); dot(26,-12,5,I);
+          } else if (key === 'convite') {
+            c.save(); c.rotate(rad(-22)); c.strokeStyle=I; c.lineWidth=2.8; c.lineCap='round'; c.beginPath(); c.ellipse(0,0,30,12,0,rad(25),rad(335)); c.stroke(); dot(28,5,4.5,A); c.restore();
+            dot(-2,0,7,I);
+          } else if (key === 'bussola') {
+            c.strokeStyle=B; c.lineWidth=1.8; c.beginPath(); c.arc(0,0,20,0,Math.PI*2); c.stroke();
+            c.save(); c.rotate(rad(-22)); c.fillStyle=A; c.beginPath(); c.moveTo(0,-26); c.lineTo(5,0); c.lineTo(-5,0); c.closePath(); c.fill();
+            c.strokeStyle=I; c.lineWidth=2; c.beginPath(); c.moveTo(0,-26); c.lineTo(6,0); c.lineTo(0,26); c.lineTo(-6,0); c.closePath(); c.stroke(); c.restore();
+          } else if (key === 'camadas') {
+            c.save(); c.rotate(rad(-22));
+            c.strokeStyle=B; c.lineWidth=2; c.beginPath(); c.arc(-15,0,13,0,Math.PI*2); c.stroke();
+            c.fillStyle=BG; c.strokeStyle=I; c.beginPath(); c.arc(0,0,13,0,Math.PI*2); c.fill(); c.stroke();
+            c.fillStyle=I; c.beginPath(); c.arc(15,0,13,0,Math.PI*2); c.fill();
+            dot(-28,-12,3.5,A); c.restore();
+          } else if (key === 'escuta') {
+            c.save(); c.rotate(rad(-22));
+            c.strokeStyle=B; c.lineWidth=2.2; c.beginPath(); c.arc(-10,0,15,rad(-55),rad(55)); c.stroke();
+            c.strokeStyle=I; c.lineWidth=2.4; c.beginPath(); c.arc(-4,0,24,rad(-55),rad(55)); c.stroke();
+            dot(24,-8,4,A); dot(-22,0,7,I); c.restore();
+          } else if (key === 'jornada') {
+            c.strokeStyle=I; c.lineWidth=2.5; c.beginPath(); c.moveTo(-32,14); c.bezierCurveTo(-16,14,-12,-14,0,-4); c.bezierCurveTo(12,6,18,-16,32,-12); c.stroke();
+            dot(0,-4,5,A); dot(32,-12,5.5,I);
+          } else if (key === 'dados') {
+            c.strokeStyle=L; c.lineWidth=1.8; c.beginPath(); c.moveTo(-26,20); c.lineTo(26,20); c.stroke();
+            c.fillStyle=B; c.fillRect(-20,6,8,14); c.fillStyle=I; c.fillRect(-8,-4,8,24); c.fillStyle=A; c.fillRect(4,-16,8,36); c.fillStyle=B; c.fillRect(16,0,8,20);
+          } else if (key === 'vinculo') {
+            c.save(); c.rotate(rad(-22));
+            c.strokeStyle=I; c.lineWidth=2.4; c.beginPath(); c.ellipse(0,0,27,13,0,rad(190),rad(350)); c.stroke();
+            c.strokeStyle=B; c.lineWidth=2.2; c.beginPath(); c.ellipse(0,0,27,13,0,rad(10),rad(170)); c.stroke(); c.restore();
+            dot(18,-14,4,A); dot(0,0,7,I);
+          } else if (key === 'sintetico') {
+            c.save(); c.rotate(rad(-22)); c.strokeStyle=B; c.lineWidth=2; c.beginPath(); c.ellipse(0,0,30,12,0,0,Math.PI*2); c.stroke(); c.restore();
+            c.strokeStyle=I; c.lineWidth=2; c.beginPath(); c.moveTo(0,-22); c.lineTo(22,0); c.lineTo(0,22); c.lineTo(-22,0); c.closePath(); c.stroke();
+            dot(22,0,4,A); dot(0,0,6,I);
+          } else if (key === 'amostra') {
+            c.save(); c.setLineDash([3,4]); c.strokeStyle=L; c.lineWidth=1.6; c.beginPath(); c.arc(0,0,24,0,Math.PI*2); c.stroke(); c.restore();
+            c.strokeStyle=I; c.lineWidth=2.2; c.beginPath(); c.arc(5,0,14,0,Math.PI*2); c.stroke(); dot(10,-2,4.5,A); dot(0,-5,3,B);
+          } else if (key === 'dialogo') {
+            c.save(); c.rotate(rad(-22));
+            c.strokeStyle=I; c.lineWidth=2.6; c.beginPath(); c.arc(-4,0,20,rad(115),rad(245)); c.stroke();
+            c.strokeStyle=B; c.lineWidth=2.6; c.beginPath(); c.arc(4,0,20,rad(-65),rad(65)); c.stroke(); c.restore();
+            dot(0,0,5.5,A);
+          } else if (key === 'caderno') {
+            c.save(); c.setLineDash([3,3]); c.strokeStyle=L; c.lineWidth=2; c.beginPath(); c.moveTo(-28,14); c.quadraticCurveTo(-4,18,14,-6); c.stroke(); c.restore();
+            dot(-12,12,3.5,B); dot(2,6,4.5,A);
+            c.save(); c.translate(18,-10); c.rotate(rad(24)); c.strokeStyle=I; c.lineWidth=2; c.beginPath(); c.moveTo(0,-14); c.lineTo(6,4); c.lineTo(0,10); c.lineTo(-6,4); c.closePath(); c.stroke(); c.restore();
+          }
+        }
+        c.restore();
+      }
+
+      function buildBrandMarkSvgGroup(markVal, cx, cy, targetW, p) {
+        if (!markVal || markVal === 'none') return '';
+        const [kindType, key] = markVal.split(':');
+        const I = p.ink, A = p.accent, B = p.obs, L = p.line, BG = p.bg;
+        if (kindType === 'var') {
+          const s = (targetW / 640).toFixed(4);
+          const small = targetW < 56;
+          const sw = small ? 9.5 : 6.5;
+          const pts = small ? [] : [[-210, -6, 17], [-164, -138, 27], [188, 132, 22]];
+          const c = (x, y, r, col) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+          const rr = (x, y, r, col) => { const sz = r * 1.85; return `<rect x="${(x-sz/2).toFixed(1)}" y="${(y-sz/2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" rx="${(sz*0.26).toFixed(1)}" fill="${col}"/>`; };
+          const sq = (x, y, r, col) => { const sz = r * 1.8; return `<rect x="${(x-sz/2).toFixed(1)}" y="${(y-sz/2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" fill="${col}"/>`; };
+          const tr = (x, y, r, col) => `<polygon points="${x},${(y-r*1.15).toFixed(1)} ${(x+r*1.05).toFixed(1)},${(y+r*0.85).toFixed(1)} ${(x-r*1.05).toFixed(1)},${(y+r*0.85).toFixed(1)}" fill="${col}"/>`;
+          let orbit = '', dots = '', core = '';
+          if (key === 'oficial') { orbit = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${A}" stroke-width="${sw}"/>`; dots = pts.map(q=>c(q[0],q[1],q[2],B)).join(''); core = `<circle cx="0" cy="0" r="72" fill="${I}"/>`; }
+          else if (key === 'rascunhos') { orbit = `<rect x="-295" y="-108" width="590" height="216" rx="76" transform="rotate(-22)" fill="none" stroke="${I}" stroke-width="${sw}"/>`; dots = pts.map(q=>rr(q[0],q[1],q[2],A)).join(''); core = `<rect x="-66" y="-66" width="132" height="132" rx="30" fill="${B}"/>`; }
+          else if (key === 'reflexoes') { orbit = `<ellipse cx="0" cy="0" rx="300" ry="96" transform="rotate(-22)" fill="none" stroke="${I}" stroke-width="${sw}"/>`; dots = pts.map(q=>c(q[0],q[1],q[2],B)).join(''); core = `<polygon points="0,-76 66,-38 66,38 0,76 -66,38 -66,-38" fill="${A}"/>`; }
+          else if (key === 'triangulo') { orbit = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="${sw}"/>`; dots = pts.map(q=>tr(q[0],q[1],q[2],I)).join(''); core = `<polygon points="0,-78 72,54 -72,54" fill="${A}"/>`; }
+          else if (key === 'losango') { orbit = `<rect x="-295" y="-106" width="590" height="212" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="${sw}"/>`; dots = pts.map(q=>sq(q[0],q[1],q[2],A)).join(''); core = `<polygon points="0,-78 78,0 0,78 -78,0" fill="${I}"/>`; }
+          else if (key === 'mista1') { orbit = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${A}" stroke-width="${sw}"/>`; dots = pts.map(q=>rr(q[0],q[1],q[2],I)).join(''); core = `<circle cx="0" cy="0" r="72" fill="${B}"/>`; }
+          else { orbit = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="${sw}"/>`; dots = pts.map(q=>tr(q[0],q[1],q[2],A)).join(''); core = `<rect x="-66" y="-66" width="132" height="132" rx="30" fill="${I}"/>`; }
+          return `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s})">${small ? (core + orbit) : (orbit + dots + core)}</g>`;
+        } else {
+          const s = (targetW / 76).toFixed(4);
+          const m = {
+            astrolabio: `<circle cx="0" cy="0" r="28" fill="none" stroke="${L}" stroke-width="2"/><circle cx="0" cy="0" r="17" fill="none" stroke="${B}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="21" cy="-15" r="4" fill="${A}"/><circle cx="0" cy="0" r="7" fill="${I}"/>`,
+            orbitas: `<ellipse cx="-7" cy="2" rx="28" ry="11" transform="rotate(-22 -7 2)" fill="none" stroke="${A}" stroke-width="2.4"/><ellipse cx="7" cy="-2" rx="28" ry="11" transform="rotate(22 7 -2)" fill="none" stroke="${B}" stroke-width="2.2"/><circle cx="-10" cy="2" r="6" fill="${I}"/><circle cx="10" cy="-2" r="6" fill="${I}"/>`,
+            escala: `<path d="M -30 12 A 34 15 -22 1 1 28 -16" fill="none" stroke="${L}" stroke-width="2"/><ellipse cx="-2" cy="1" rx="24" ry="10" transform="rotate(-22)" fill="none" stroke="${A}" stroke-width="2.4"/><circle cx="-8" cy="2" r="10" fill="none" stroke="${B}" stroke-width="1.8"/><circle cx="-8" cy="2" r="5" fill="${I}"/>`,
+            lente: `<g transform="rotate(-22)"><path d="M -28 0 Q 0 -24 28 0 Q 0 24 -28 0 Z" fill="none" stroke="${I}" stroke-width="2.4"/><circle cx="0" cy="0" r="6" fill="${A}"/></g>`,
+            constelacao: `<polyline points="-28,12 -12,-10 7,5 26,-12 32,8" fill="none" stroke="${L}" stroke-width="2"/><circle cx="-28" cy="12" r="3.5" fill="${B}"/><circle cx="-12" cy="-10" r="5.5" fill="${I}"/><circle cx="7" cy="5" r="5" fill="${A}"/><circle cx="26" cy="-12" r="5" fill="${I}"/>`,
+            convite: `<g transform="rotate(-22)"><path d="M 22 -8 A 30 12 0 1 0 24 8" fill="none" stroke="${I}" stroke-width="2.8" stroke-linecap="round"/><circle cx="28" cy="5" r="4.5" fill="${A}"/></g><circle cx="-2" cy="0" r="7" fill="${I}"/>`,
+            bussola: `<circle cx="0" cy="0" r="20" fill="none" stroke="${B}" stroke-width="1.8"/><g transform="rotate(-22)"><polygon points="0,-26 5,0 -5,0" fill="${A}"/><polygon points="0,-26 6,0 0,26 -6,0" fill="none" stroke="${I}" stroke-width="2"/></g>`,
+            camadas: `<g transform="rotate(-22)"><circle cx="-15" cy="0" r="13" fill="none" stroke="${B}" stroke-width="2"/><circle cx="0" cy="0" r="13" fill="${BG}" stroke="${I}" stroke-width="2"/><circle cx="15" cy="0" r="13" fill="${I}"/><circle cx="-28" cy="-12" r="3.5" fill="${A}"/></g>`,
+            escuta: `<g transform="rotate(-22)"><path d="M -8 -12 A 15 15 0 0 1 -8 12" fill="none" stroke="${B}" stroke-width="2.2"/><path d="M 4 -20 A 24 24 0 0 1 4 20" fill="none" stroke="${I}" stroke-width="2.4"/><circle cx="24" cy="-8" r="4" fill="${A}"/><circle cx="-22" cy="0" r="7" fill="${I}"/></g>`,
+            jornada: `<path d="M -32 14 C -16 14, -12 -14, 0 -4 C 12 6, 18 -16, 32 -12" fill="none" stroke="${I}" stroke-width="2.5"/><circle cx="0" cy="-4" r="5" fill="${A}"/><circle cx="32" cy="-12" r="5.5" fill="${I}"/>`,
+            dados: `<line x1="-26" y1="20" x2="26" y2="20" stroke="${L}" stroke-width="1.8"/><rect x="-20" y="6" width="8" height="14" fill="${B}"/><rect x="-8" y="-4" width="8" height="24" fill="${I}"/><rect x="4" y="-16" width="8" height="36" fill="${A}"/><rect x="16" y="0" width="8" height="20" fill="${B}"/>`,
+            vinculo: `<g transform="rotate(-22)"><path d="M -26 -3 A 27 13 0 0 1 25 -5" fill="none" stroke="${I}" stroke-width="2.4"/><path d="M 26 3 A 27 13 0 0 1 -25 5" fill="none" stroke="${B}" stroke-width="2.2"/></g><circle cx="18" cy="-14" r="4" fill="${A}"/><circle cx="0" cy="0" r="7" fill="${I}"/>`,
+            sintetico: `<ellipse cx="0" cy="0" rx="30" ry="12" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="2"/><polygon points="0,-22 22,0 0,22 -22,0" fill="none" stroke="${I}" stroke-width="2"/><circle cx="22" cy="0" r="4" fill="${A}"/><circle cx="0" cy="0" r="6" fill="${I}"/>`,
+            amostra: `<circle cx="0" cy="0" r="24" fill="none" stroke="${L}" stroke-width="1.6" stroke-dasharray="3 4"/><circle cx="5" cy="0" r="14" fill="none" stroke="${I}" stroke-width="2.2"/><circle cx="10" cy="-2" r="4.5" fill="${A}"/><circle cx="0" cy="-5" r="3" fill="${B}"/>`,
+            dialogo: `<g transform="rotate(-22)"><path d="M -14 -18 A 20 20 0 0 0 -14 18" fill="none" stroke="${I}" stroke-width="2.6"/><path d="M 14 -18 A 20 20 0 0 1 14 18" fill="none" stroke="${B}" stroke-width="2.6"/><circle cx="0" cy="0" r="5.5" fill="${A}"/></g>`,
+            caderno: `<path d="M -28 14 Q -4 18 14 -6" fill="none" stroke="${L}" stroke-width="2" stroke-dasharray="3 3"/><circle cx="-12" cy="12" r="3.5" fill="${B}"/><circle cx="2" cy="6" r="4.5" fill="${A}"/><g transform="translate(18,-10) rotate(24)"><polygon points="0,-14 6,4 0,10 -6,4" fill="none" stroke="${I}" stroke-width="2"/></g>`,
+          };
+          return `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s})">${m[key] || ''}</g>`;
+        }
+      }
+
+
+      populateMarkSelect(document.getElementById('markSel'));
+      document.getElementById('markSel').value = 'sign:lente';
 
       function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+        toastEl.textContent = msg; toastEl.classList.add('show');
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function getGridPattern(mode) {
+        if (gridCache[mode]) return gridCache[mode];
+        const tile = document.createElement('canvas'); tile.width = 24; tile.height = 24;
+        const tctx = tile.getContext('2d'); tctx.fillStyle = PAL[mode].grid;
+        tctx.beginPath(); tctx.arc(12, 12, 1.3, 0, Math.PI * 2); tctx.fill();
+        gridCache[mode] = ctx.createPattern(tile, 'repeat');
+        return gridCache[mode];
       }
 
       function clipText(c, text, maxW) {
@@ -175,98 +463,139 @@
         rafId = 0;
         const [W, H] = FMTS[st.fmt];
         canvas.width = W; canvas.height = H;
-        const p = PAL[st.mode], pad = 64, creditH = 72;
-        const boxW = W - pad * 2, boxH = H - pad * 2 - creditH;
+        const p = PAL[st.mode];
+        const frameStyle = document.getElementById('frameStyleSel').value;
+        const pad = frameStyle === 'respiro' ? 96 : 64;
+        const titleTxt = document.getElementById('titleIn').value.trim();
+        const markVal = document.getElementById('markSel').value;
+        const markPos = document.getElementById('markPosSel').value;
+        const markSize = Number(document.getElementById('markSizeIn').value);
+        const topTitleH = (titleTxt || (markVal !== 'none' && markPos === 'top-right')) ? 72 : 0;
+        const creditH = 74;
+        const boxX = pad, boxY = pad + topTitleH;
+        const boxW = W - pad * 2, boxH = H - pad * 2 - topTitleH - creditH;
+
+        document.getElementById('fmtInfo').textContent = W + ' × ' + H + ' · Sem borda arredondada';
+        document.getElementById('zoomVal').textContent = document.getElementById('zoomIn').value + '%';
 
         ctx.fillStyle = p.bg; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = p.surface; ctx.fillRect(pad, pad, boxW, boxH);
+        if (document.getElementById('gridChk').checked) {
+          ctx.fillStyle = getGridPattern(st.mode); ctx.fillRect(0, 0, W, H);
+        }
 
+        if (titleTxt) {
+          ctx.font = '400 34px "Newsreader", Georgia, serif';
+          ctx.fillStyle = p.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+          const maxTw = (markVal !== 'none' && markPos === 'top-right') ? boxW - markSize - 20 : boxW;
+          ctx.fillText(clipText(ctx, titleTxt, maxTw), pad, pad + 6);
+        }
+        if (markVal !== 'none' && markPos === 'top-right') {
+          drawBrandMarkCanvas(ctx, markVal, W - pad - markSize * 0.45, pad + 20, markSize, p);
+        }
+
+        const winBarH = frameStyle === 'window' ? 34 : 0;
+        ctx.fillStyle = p.surface; ctx.fillRect(boxX, boxY, boxW, boxH);
+        if (frameStyle === 'window') {
+          ctx.fillStyle = p.bg; ctx.fillRect(boxX, boxY, boxW, winBarH);
+          ctx.strokeStyle = p.line; ctx.lineWidth = 1; ctx.strokeRect(boxX, boxY, boxW, winBarH);
+          [0, 16, 32].forEach((dx, i) => {
+            ctx.fillStyle = i === 0 ? p.accent : p.line;
+            ctx.beginPath(); ctx.arc(boxX + 18 + dx, boxY + winBarH / 2, 4, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+
+        const imgY = boxY + winBarH, imgH = boxH - winBarH;
         if (st.img) {
-          ctx.save();
-          ctx.beginPath(); ctx.rect(pad, pad, boxW, boxH); ctx.clip();
-          const sc = st.fit === 'cover'
-            ? Math.max(boxW / st.img.width, boxH / st.img.height)
-            : Math.min(boxW / st.img.width, boxH / st.img.height);
+          const fit = document.getElementById('fitSel').value;
+          const zoom = Number(document.getElementById('zoomIn').value) / 100;
+          const baseSc = fit === 'cover' ? Math.max(boxW / st.img.width, imgH / st.img.height) : Math.min(boxW / st.img.width, imgH / st.img.height);
+          const sc = baseSc * zoom;
           const dw = st.img.width * sc, dh = st.img.height * sc;
-          ctx.drawImage(st.img, pad + (boxW - dw) / 2, pad + (boxH - dh) / 2, dw, dh);
+          ctx.save(); ctx.beginPath(); ctx.rect(boxX, imgY, boxW, imgH); ctx.clip();
+          ctx.drawImage(st.img, boxX + (boxW - dw) / 2 + st.panX, imgY + (imgH - dh) / 2 + st.panY, dw, dh);
           ctx.restore();
         } else {
-          ctx.strokeStyle = p.line; ctx.lineWidth = 1.5;
-          ctx.strokeRect(pad, pad, boxW, boxH);
-          ctx.font = '400 22px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted;
+          ctx.strokeStyle = p.line; ctx.lineWidth = 1.5; ctx.strokeRect(boxX, imgY, boxW, imgH);
+          ctx.font = '400 21px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted;
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText('ENVIE, ARRASTE OU COLE (CTRL+V) UMA IMAGEM', W / 2, pad + boxH / 2);
+          ctx.fillText('ENVIE, ARRASTE OU COLE (CTRL+V) UMA IMAGEM', W / 2, imgY + imgH / 2);
         }
 
         if (document.getElementById('crossChk').checked) {
           ctx.strokeStyle = p.obs; ctx.lineWidth = 2;
-          [[pad, pad], [pad + boxW, pad], [pad, pad + boxH], [pad + boxW, pad + boxH]].forEach(([x, y]) => {
+          [[boxX, boxY], [boxX + boxW, boxY], [boxX, boxY + boxH], [boxX + boxW, boxY + boxH]].forEach(([x, y]) => {
             ctx.beginPath(); ctx.moveTo(x - 10, y); ctx.lineTo(x + 10, y); ctx.moveTo(x, y - 10); ctx.lineTo(x, y + 10); ctx.stroke();
           });
         }
 
-        const cy = pad + boxH + 34;
+        const cy = boxY + boxH + 34;
         ctx.fillStyle = p.obs; ctx.beginPath(); ctx.arc(pad + 5, cy, 4, 0, Math.PI * 2); ctx.fill();
         const credit = document.getElementById('creditIn').value.trim().toUpperCase();
         const txt = [document.getElementById('kindIn').value, credit].filter(Boolean).join(' · ');
+        const maxCredW = (markVal !== 'none' && markPos === 'footer-right') ? boxW - markSize - 32 : boxW - 24;
         ctx.font = '400 18px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted;
         ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-        ctx.fillText(clipText(ctx, txt, boxW - 24), pad + 20, cy);
+        ctx.fillText(clipText(ctx, txt, maxCredW), pad + 20, cy);
+        if (markVal !== 'none' && markPos === 'footer-right') {
+          drawBrandMarkCanvas(ctx, markVal, W - pad - markSize * 0.45, cy, markSize, p);
+        }
         ctx.strokeStyle = p.line; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(pad, cy + 26); ctx.lineTo(W - pad, cy + 26); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pad, cy + 28); ctx.lineTo(W - pad, cy + 28); ctx.stroke();
       }
 
-      function scheduleDraw() {
-        if (!rafId) rafId = requestAnimationFrame(draw);
-      }
+      function scheduleDraw() { if (!rafId) rafId = requestAnimationFrame(draw); }
 
       function loadFile(f) {
         if (!f) return;
-        if (!f.type || !f.type.startsWith('image/')) return showToast('Selecione um arquivo de imagem válido.');
+        if (!f.type || !f.type.startsWith('image/')) return showToast('Selecione uma imagem válida.');
         if (f.size > MAX_BYTES) return showToast('Imagem acima de 25 MB.');
-        const url = URL.createObjectURL(f);
-        const img = new Image();
+        const url = URL.createObjectURL(f), img = new Image();
         img.onload = () => {
           if (st.imgUrl) URL.revokeObjectURL(st.imgUrl);
-          st.img = img; st.imgUrl = url;
-          clearBtn.disabled = false;
+          st.img = img; st.imgUrl = url; st.panX = 0; st.panY = 0;
+          clearBtn.disabled = false; resetPanBtn.disabled = false;
           draw(); showToast('Imagem carregada');
         };
-        img.onerror = () => {
-          URL.revokeObjectURL(url);
-          showToast('Não foi possível ler esta imagem.');
-        };
+        img.onerror = () => { URL.revokeObjectURL(url); showToast('Erro ao ler imagem.'); };
         img.src = url;
       }
 
+      canvas.addEventListener('pointerdown', e => {
+        if (!st.img) return;
+        st.dragging = true; st.lastX = e.clientX; st.lastY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener('pointermove', e => {
+        if (!st.dragging) return;
+        const rect = canvas.getBoundingClientRect();
+        const scale = canvas.width / Math.max(1, rect.width);
+        st.panX += (e.clientX - st.lastX) * scale;
+        st.panY += (e.clientY - st.lastY) * scale;
+        st.lastX = e.clientX; st.lastY = e.clientY;
+        scheduleDraw();
+      });
+      canvas.addEventListener('pointerup', () => { st.dragging = false; });
+      canvas.addEventListener('pointercancel', () => { st.dragging = false; });
+
+      resetPanBtn.addEventListener('click', () => {
+        st.panX = 0; st.panY = 0; document.getElementById('zoomIn').value = 100;
+        scheduleDraw(); showToast('Enquadramento centralizado');
+      });
       document.getElementById('imgInput').addEventListener('change', e => loadFile(e.target.files && e.target.files[0]));
       clearBtn.addEventListener('click', () => {
         if (st.imgUrl) URL.revokeObjectURL(st.imgUrl);
-        st.img = null; st.imgUrl = null;
+        st.img = null; st.imgUrl = null; st.panX = 0; st.panY = 0;
         document.getElementById('imgInput').value = '';
-        clearBtn.disabled = true;
+        clearBtn.disabled = true; resetPanBtn.disabled = true;
         draw(); showToast('Imagem removida');
       });
-      ['dragenter', 'dragover'].forEach(ev => dropZone.addEventListener(ev, e => {
-        e.preventDefault(); dropZone.style.borderColor = 'var(--accent)';
-      }));
-      ['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, e => {
-        e.preventDefault(); dropZone.style.borderColor = '';
-      }));
-      dropZone.addEventListener('drop', e => {
-        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-        if (f) loadFile(f);
-      });
+      ['dragenter', 'dragover'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.style.borderColor = 'var(--accent)'; }));
+      ['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.style.borderColor = ''; }));
+      dropZone.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) loadFile(f); });
       window.addEventListener('paste', e => {
-        const items = e.clipboardData && e.clipboardData.items;
-        if (!items) return;
-        for (let i = 0; i < items.length; i++) {
-          if (items[i].type && items[i].type.startsWith('image/')) {
-            loadFile(items[i].getAsFile()); break;
-          }
-        }
+        const items = e.clipboardData && e.clipboardData.items; if (!items) return;
+        for (let i = 0; i < items.length; i++) if (items[i].type && items[i].type.startsWith('image/')) { loadFile(items[i].getAsFile()); break; }
       });
-
       document.getElementById('themeBtn').addEventListener('click', () => {
         st.mode = st.mode === 'escuro' ? 'claro' : 'escuro';
         document.documentElement.setAttribute('data-theme', st.mode);
@@ -275,21 +604,10 @@
       });
       document.querySelectorAll('[data-fmt]').forEach(b => b.addEventListener('click', () => {
         st.fmt = b.dataset.fmt;
-        document.querySelectorAll('[data-fmt]').forEach(x => {
-          x.classList.toggle('is-active', x === b);
-          x.setAttribute('aria-pressed', String(x === b));
-        });
+        document.querySelectorAll('[data-fmt]').forEach(x => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
         scheduleDraw();
       }));
-      document.querySelectorAll('[data-fit]').forEach(b => b.addEventListener('click', () => {
-        st.fit = b.dataset.fit;
-        document.querySelectorAll('[data-fit]').forEach(x => {
-          x.classList.toggle('is-active', x === b);
-          x.setAttribute('aria-pressed', String(x === b));
-        });
-        scheduleDraw();
-      }));
-      ['kindIn','creditIn','crossChk'].forEach(id => {
+      ['fitSel','frameStyleSel','zoomIn','titleIn','kindIn','creditIn','markSel','markPosSel','markSizeIn','crossChk','gridChk'].forEach(id => {
         document.getElementById(id).addEventListener('input', scheduleDraw);
         document.getElementById(id).addEventListener('change', scheduleDraw);
       });
@@ -297,9 +615,8 @@
         draw();
         canvas.toBlob(b => {
           if (!b) return showToast('Não foi possível gerar o PNG.');
-          const url = URL.createObjectURL(b);
-          const a = document.createElement('a'); a.href = url;
-          a.download = 'mv-documental-' + st.fmt + '-' + st.mode + '.png'; a.click();
+          const url = URL.createObjectURL(b), a = document.createElement('a');
+          a.href = url; a.download = 'mv-documental-' + st.fmt + '-' + st.mode + '.png'; a.click();
           setTimeout(() => URL.revokeObjectURL(url), 1500);
           showToast('PNG enquadrado exportado');
         }, 'image/png');

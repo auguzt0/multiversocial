@@ -5,9 +5,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://marca.multiversocial.blog/og-marca.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://marca.multiversocial.blog/og-marca.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     :root, [data-theme='escuro'] {
@@ -19,7 +23,7 @@
     [data-theme='claro'] {
       --bg: #F4F1EA; --surface: #ECE8DE; --ink: #10141F;
       --accent: #B96F2E; --accent-ink: #F4F1EA; --obs: #3E6B9E;
-      --grid: #DCD6C8; --border: #DCD6C8; --sec: #4B5263; --muted: #5B6374;
+      --grid: #DCD6C8; --border: #D4CEBF; --sec: #4B5263; --muted: #5B6374;
       --backdrop: #E5E0D4; --ok: #2E6F52; --warn: #A63429;
     }
     html, body { background: var(--bg); color: var(--ink); font-family: 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -31,19 +35,15 @@
     .mv-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
     .mv-input, .mv-select { background: var(--bg); border: 1px solid var(--border); color: var(--ink); transition: border-color 120ms; }
     .mv-input:focus, .mv-select:focus { outline: none; border-color: var(--obs); }
-    @media (max-width: 1023px) {
-      .mv-input, .mv-select { font-size: 16px; }
-    }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid var(--obs); outline-offset: 2px;
-    }
-    .mv-choice { background: var(--bg); border: 1px solid var(--border); color: var(--muted); transition: border-color 120ms, color 120ms; min-height: 38px; }
+    @media (max-width: 1023px) { .mv-input, .mv-select { font-size: 16px; } }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--obs); outline-offset: 2px; }
+    .mv-choice { background: var(--bg); border: 1px solid var(--border); color: var(--muted); transition: border-color 120ms, color 120ms; min-height: 36px; }
     .mv-choice:hover { border-color: var(--obs); color: var(--ink); }
     .mv-choice.is-active { border-color: var(--accent); color: var(--ink); }
     .mv-btn-primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); transition: opacity 120ms; min-height: 38px; }
     .mv-btn-primary:hover:not(:disabled) { opacity: 0.9; }
     .mv-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
-    .mv-btn-ghost { background: var(--bg); color: var(--ink); border: 1px solid var(--border); transition: border-color 120ms, color 120ms; min-height: 38px; }
+    .mv-btn-ghost { background: var(--bg); color: var(--ink); border: 1px solid var(--border); transition: border-color 120ms, color 120ms; min-height: 36px; }
     .mv-btn-ghost:hover:not(:disabled) { border-color: var(--obs); color: var(--obs); }
     .mv-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
     .mv-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -51,7 +51,7 @@
     .mv-toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; transition: opacity 180ms, transform 180ms; z-index: 60; }
     .mv-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%22-36%20-36%2072%2072%22%3E%3Crect%20x%3D%22-400%22%20y%3D%22-400%22%20width%3D%22800%22%20height%3D%22800%22%20rx%3D%220%22%20fill%3D%22%23080C16%22/%3E%3Cg%20transform%3D%22rotate%28-22%29%22%3E%3Ccircle%20cx%3D%22-14%22%20cy%3D%220%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%238FB4DE%22%20stroke-width%3D%223.5%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%2212%22%20fill%3D%22%23080C16%22%20stroke%3D%22%23E9E7E1%22%20stroke-width%3D%223.5%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%220%22%20r%3D%2212%22%20fill%3D%22%23E9E7E1%22/%3E%3Ccircle%20cx%3D%22-24%22%20cy%3D%22-12%22%20r%3D%224.5%22%20fill%3D%22%23E0A15C%22/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%22-36%20-36%2072%2072%22%3E%3Crect%20x%3D%22-400%22%20y%3D%22-400%22%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22%23080C16%22/%3E%3Cg%20transform%3D%22rotate%28-22%29%22%3E%3Ccircle%20cx%3D%22-14%22%20cy%3D%220%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%238FB4DE%22%20stroke-width%3D%223.5%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%2212%22%20fill%3D%22%23080C16%22%20stroke%3D%22%23E9E7E1%22%20stroke-width%3D%223.5%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%220%22%20r%3D%2212%22%20fill%3D%22%23E9E7E1%22/%3E%3Ccircle%20cx%3D%22-24%22%20cy%3D%22-12%22%20r%3D%224.5%22%20fill%3D%22%23E0A15C%22/%3E%3C/g%3E%3C/svg%3E" />
 </head>
 <body class="min-h-screen mv-bg mv-ink">
   <header class="sticky top-0 z-30 border-b mv-border mv-bg">
@@ -60,11 +60,11 @@
         <a href="index.html" class="mv-btn-ghost px-2.5 py-1.5 rounded-md font-mono-mv text-[10px] uppercase tracking-[0.08em] inline-flex items-center shrink-0">← Marca</a>
         <svg class="w-6 h-4 shrink-0 hidden sm:block" viewBox="-340 -200 680 400" aria-hidden="true">
           <circle cx="0" cy="0" r="72" fill="var(--ink)" />
-          <ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="var(--accent)" stroke-width="26" />
+          <ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="var(--accent)" stroke-width="14" />
         </svg>
         <div class="flex items-baseline gap-2 min-w-0">
           <h1 class="font-serif-mv text-base sm:text-lg font-normal mv-ink truncate">Estúdio de Carrosséis</h1>
-          <span class="hidden md:inline font-mono-mv text-[10px] mv-muted">Margem 64px · Barra Orbital · Convite</span>
+          <span class="hidden md:inline font-mono-mv text-[10px] mv-muted">6 Layouts · Símbolos e Signos · Liberdade Editorial</span>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -73,7 +73,7 @@
     </div>
   </header>
   <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3 lg:py-4 lg:h-[calc(100vh-56px)] lg:overflow-hidden">
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_410px] lg:grid-rows-[minmax(0,1fr)] gap-4 items-start lg:items-stretch lg:h-full lg:min-h-0">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_420px] lg:grid-rows-[minmax(0,1fr)] gap-4 items-start lg:items-stretch lg:h-full lg:min-h-0">
       <section class="sticky top-12 z-20 lg:static mv-bg pb-2 lg:pb-0 lg:h-full lg:min-h-0 lg:overflow-hidden">
         <div class="mv-surface border mv-border rounded-lg p-3 sm:p-4 flex flex-col gap-3 lg:h-full lg:min-h-0 lg:overflow-hidden">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -89,7 +89,7 @@
             <canvas id="slideCanvas" width="1080" height="1350" class="max-w-full max-h-full block border mv-border" aria-label="Prévia do slide atual"></canvas>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-mono-mv text-[10px] mv-muted">MVS apenas na capa · Alt + ←/→ navega entre slides</span>
+            <span class="font-mono-mv text-[10px] mv-muted">MVS só na capa · Símbolos e signos por slide · Alt + ←/→ navega</span>
             <div class="flex gap-2">
               <button id="dlOneBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md text-xs font-medium">Baixar Slide</button>
               <button id="dlAllBtn" type="button" class="mv-btn-primary px-3.5 py-1.5 rounded-md text-xs font-semibold">Baixar Todos (PNG)</button>
@@ -115,35 +115,72 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-between pt-2 border-t mv-border gap-2">
-          <span class="mv-kicker">Editar slide atual</span>
-          <div class="flex gap-1.5">
-            <button id="addSlideBtn" type="button" class="mv-btn-ghost px-2.5 py-1 rounded text-xs">+ Slide</button>
-            <button id="delSlideBtn" type="button" class="mv-btn-ghost px-2.5 py-1 rounded text-xs">Remover</button>
+        <div class="flex flex-wrap items-center justify-between pt-2 border-t mv-border gap-1.5">
+          <span class="mv-kicker">Slide atual</span>
+          <div class="flex gap-1">
+            <button id="moveUpBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-xs" title="Mover antes">↑</button>
+            <button id="moveDnBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-xs" title="Mover depois">↓</button>
+            <button id="dupSlideBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-[11px]">Duplicar</button>
+            <button id="addSlideBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-[11px]">+ Slide</button>
+            <button id="delSlideBtn" type="button" class="mv-btn-ghost px-2 py-1 rounded text-[11px]">Remover</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="sTypeSel" class="block mv-kicker mb-1">Layout do slide</label>
+            <select id="sTypeSel" class="mv-select w-full px-2 py-2 rounded-md text-xs">
+              <option value="capa">Capa (até 4 palavras + MVS)</option>
+              <option value="interno">Página interna (texto corrido)</option>
+              <option value="lista">Lista numerada (1 por linha)</option>
+              <option value="destaque">Dado / Número em destaque</option>
+              <option value="citacao">Citação editorial</option>
+              <option value="encerramento">Encerramento em convite</option>
+            </select>
+          </div>
+          <div>
+            <label for="sAlignSel" class="block mv-kicker mb-1">Alinhamento</label>
+            <select id="sAlignSel" class="mv-select w-full px-2 py-2 rounded-md text-xs">
+              <option value="left">Esquerda (Editorial)</option>
+              <option value="center">Centralizado</option>
+            </select>
           </div>
         </div>
 
         <div>
-          <label for="sTypeSel" class="block mv-kicker mb-1">Tipo do slide</label>
-          <select id="sTypeSel" class="mv-select w-full px-2.5 py-2 rounded-md text-xs">
-            <option value="capa">Capa (até 4 palavras + MVS)</option>
-            <option value="interno">Página interna (título + corpo)</option>
-            <option value="citacao">Citação editorial</option>
-            <option value="encerramento">Encerramento em convite (● ● ●)</option>
-          </select>
-        </div>
-
-        <div>
           <div class="flex items-center justify-between mb-1">
-            <label for="sTitleIn" class="mv-kicker">Título / Frase principal</label>
+            <label for="sTitleIn" class="mv-kicker">Título / Número / Frase</label>
             <span id="titleCount" class="font-mono-mv text-[10px] mv-muted"></span>
           </div>
           <input id="sTitleIn" type="text" maxlength="180" class="mv-input w-full px-2.5 py-2 rounded-md text-xs" />
         </div>
 
         <div>
-          <label for="sBodyIn" class="block mv-kicker mb-1">Corpo / Apoio / Autoria</label>
-          <textarea id="sBodyIn" rows="4" maxlength="500" class="mv-input w-full px-2.5 py-2 rounded-md text-xs leading-relaxed"></textarea>
+          <label for="sBodyIn" class="block mv-kicker mb-1">Corpo / Itens (1 por linha na Lista) / Autoria</label>
+          <textarea id="sBodyIn" rows="4" maxlength="550" class="mv-input w-full px-2.5 py-2 rounded-md text-xs leading-relaxed"></textarea>
+        </div>
+
+        <div class="pt-2 border-t mv-border flex flex-col gap-2">
+          <span class="mv-kicker">Símbolo ou signo neste slide</span>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="sMarkSel" class="mv-select w-full px-2 py-2 rounded-md text-xs"></select>
+            <select id="sMarkPosSel" class="mv-select w-full px-2 py-2 rounded-md text-xs">
+              <option value="top-right">Topo direito</option>
+              <option value="above-title">Acima do título</option>
+              <option value="footer">Rodapé</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2 items-center">
+            <div class="flex items-center gap-2">
+              <span class="font-mono-mv text-[10px] mv-muted">Escala</span>
+              <input id="sMarkSizeIn" type="range" min="44" max="220" value="110" class="w-full" style="accent-color:var(--accent);" />
+            </div>
+            <select id="sGridSel" class="mv-select w-full px-2 py-1.5 rounded-md text-[11px]">
+              <option value="auto">Grade: Padrão da marca</option>
+              <option value="on">Grade: Sempre ligada</option>
+              <option value="off">Grade: Desligada</option>
+            </select>
+          </div>
         </div>
       </aside>
     </div>
@@ -155,14 +192,14 @@
     (function () {
       'use strict';
       const PAL = {
-        escuro: { bg: '#080C16', ink: '#E9E7E1', accent: '#E0A15C', obs: '#8FB4DE', line: '#1E2538', sec: '#A8B0C0', muted: '#8A93A5', grid: '#22304A' },
-        claro:  { bg: '#F4F1EA', ink: '#10141F', accent: '#B96F2E', obs: '#3E6B9E', line: '#DCD6C8', sec: '#4B5263', muted: '#5B6374', grid: '#DCD6C8' },
+        escuro: { bg: '#080C16', surface: '#0E1424', ink: '#E9E7E1', accent: '#E0A15C', obs: '#8FB4DE', line: '#1E2538', sec: '#A8B0C0', muted: '#8A93A5', grid: '#22304A' },
+        claro:  { bg: '#F4F1EA', surface: '#ECE8DE', ink: '#10141F', accent: '#B96F2E', obs: '#3E6B9E', line: '#D4CEBF', sec: '#4B5263', muted: '#5B6374', grid: '#DCD6C8' },
       };
       const slides = [
-        { type: 'capa', title: 'O espaço entre as coisas', body: 'Aprendendo a explorar os mundos que só o Humano revela.' },
-        { type: 'interno', title: 'Nem tudo precisa chegar pronto', body: 'Às vezes, uma ideia cresce no intervalo entre o que já sabemos e o que ainda aprendemos a nomear. É nesse espaço que as perguntas ganham forma.' },
-        { type: 'citacao', title: '“Somos uma maneira do cosmos conhecer a si mesmo.”', body: 'Carl Sagan · Cosmos, 1980' },
-        { type: 'encerramento', title: 'Topa embarcar nessa comigo?', body: 'Qual perspectiva faltou nesta conversa? Deixe nos comentários ou envie para alguém que observa isso de perto.' },
+        { type: 'capa', align: 'left', mark: 'var:oficial', markPos: 'top-right', markSize: 150, grid: 'auto', title: 'O espaço entre as coisas', body: 'Aprendendo a explorar os mundos que só o Humano revela.' },
+        { type: 'interno', align: 'left', mark: 'none', markPos: 'top-right', markSize: 90, grid: 'auto', title: 'Nem tudo precisa chegar pronto', body: 'Às vezes, uma ideia cresce no intervalo entre o que já sabemos e o que ainda aprendemos a nomear. É nesse espaço que as perguntas ganham forma.' },
+        { type: 'lista', align: 'left', mark: 'sign:bussola', markPos: 'top-right', markSize: 92, grid: 'auto', title: 'Três sinais de leitura atenta', body: 'Observar o contexto antes da métrica.\nOuvir o que não coube no formulário.\nDevolver a pergunta aberta ao leitor.' },
+        { type: 'encerramento', align: 'left', mark: 'sign:convite', markPos: 'top-right', markSize: 100, grid: 'auto', title: 'Topa embarcar nessa comigo?', body: 'Qual perspectiva faltou nesta conversa? Deixe nos comentários ou envie para alguém que observa isso de perto.' },
       ];
       const st = { mode: 'escuro', fmt: '4x5', idx: 0, exporting: false };
       try { const saved = localStorage.getItem('mv-theme'); if (saved === 'claro' || saved === 'escuro') st.mode = saved; } catch (e) {}
@@ -174,19 +211,243 @@
       let toastTimer = null, rafId = 0;
       const gridCache = {};
 
+      
+      
+      const MARK_GROUPS = [
+        ['7 Variantes da Marca', [
+          ['var:oficial', 'Oficial (Círculo)'],
+          ['var:rascunhos', 'Retângulo arredondado (Rascunhos)'],
+          ['var:reflexoes', 'Hexágono (Reflexões)'],
+          ['var:triangulo', 'Triângulo'],
+          ['var:losango', 'Quadrado e losango'],
+          ['var:mista1', 'Mista 1'],
+          ['var:mista2', 'Mista 2'],
+        ]],
+        ['Signos · Família 1 (Editorial)', [
+          ['sign:astrolabio', 'Astrolábio / Mira'],
+          ['sign:orbitas', 'Órbitas Cruzadas'],
+          ['sign:escala', 'Arcos Expansivos'],
+          ['sign:lente', 'Lente de Olhar'],
+          ['sign:constelacao', 'Constelação Aberta'],
+          ['sign:convite', 'Órbita em Aberto'],
+          ['sign:bussola', 'Bússola de Coordenadas'],
+          ['sign:camadas', 'Camadas do Real'],
+        ]],
+        ['Signos · Família 2 (CX, Dados & IA)', [
+          ['sign:escuta', 'Sinal e Escuta (VoC)'],
+          ['sign:jornada', 'Trajetória e Atrito (CX)'],
+          ['sign:dados', 'Pulso de Dados (Analytics)'],
+          ['sign:vinculo', 'Ciclo de Vínculo (CRM)'],
+          ['sign:sintetico', 'Núcleo Sintético (IA)'],
+          ['sign:amostra', 'Amostra e Universo (Pesquisa)'],
+          ['sign:dialogo', 'Chão Comum (Diálogo)'],
+          ['sign:caderno', 'Traço e Caderno (Ensaio)'],
+        ]],
+      ];
+      function populateMarkSelect(selEl) {
+        selEl.textContent = '';
+        const noneOpt = document.createElement('option');
+        noneOpt.value = 'none'; noneOpt.textContent = 'Nenhum símbolo';
+        selEl.appendChild(noneOpt);
+        MARK_GROUPS.forEach(([grpLabel, opts]) => {
+          const og = document.createElement('optgroup');
+          og.label = grpLabel;
+          opts.forEach(([val, txt]) => {
+            const o = document.createElement('option');
+            o.value = val; o.textContent = txt;
+            og.appendChild(o);
+          });
+          selEl.appendChild(og);
+        });
+      }
+
+
+      function rRect(c, x, y, w, h, r) {
+        const rr = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+        c.moveTo(x + rr, y);
+        c.arcTo(x + w, y, x + w, y + h, rr);
+        c.arcTo(x + w, y + h, x, y + h, rr);
+        c.arcTo(x, y + h, x, y, rr);
+        c.arcTo(x, y, x + w, y, rr);
+        c.closePath();
+      }
+      function drawBrandMarkCanvas(c, markVal, cx, cy, targetW, p) {
+        if (!markVal || markVal === 'none') return;
+        const [kindType, key] = markVal.split(':');
+        const I = p.ink, A = p.accent, B = p.obs, L = p.line, BG = p.bg;
+        c.save();
+        c.translate(cx, cy);
+        if (kindType === 'var') {
+          const s = targetW / 640;
+          c.scale(s, s);
+          const small = targetW < 56;
+          const sw = small ? 9.5 : 6.5;
+          const pts = small ? [] : [[-210, -6, 17], [-164, -138, 27], [188, 132, 22]];
+          const drawPt = (x, y, r, col, shape) => {
+            c.fillStyle = col;
+            if (shape === 'c') { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
+            else if (shape === 'rr') { const sz = r * 1.85; c.beginPath(); rRect(c, x - sz/2, y - sz/2, sz, sz, sz*0.26); c.fill(); }
+            else if (shape === 'sq') { const sz = r * 1.8; c.fillRect(x - sz/2, y - sz/2, sz, sz); }
+            else if (shape === 'tr') { c.beginPath(); c.moveTo(x, y - r*1.15); c.lineTo(x + r*1.05, y + r*0.85); c.lineTo(x - r*1.05, y + r*0.85); c.closePath(); c.fill(); }
+          };
+          const drawOrbit = (shape, col, ryVal) => {
+            c.save(); c.rotate(-22 * Math.PI / 180); c.strokeStyle = col; c.lineWidth = sw; c.beginPath();
+            if (shape === 'ellipse') c.ellipse(0, 0, 300, ryVal || 110, 0, 0, Math.PI * 2);
+            else if (shape === 'rr') rRect(c, -295, -108, 590, 216, 76);
+            else if (shape === 'sq') c.rect(-295, -106, 590, 212);
+            c.stroke(); c.restore();
+          };
+          const drawCore = (shape, col) => {
+            c.fillStyle = col; c.beginPath();
+            if (shape === 'c') c.arc(0, 0, 72, 0, Math.PI * 2);
+            else if (shape === 'rr') rRect(c, -66, -66, 132, 132, 30);
+            else if (shape === 'hex') { [[0,-76],[66,-38],[66,38],[0,76],[-66,38],[-66,-38]].forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.closePath(); }
+            else if (shape === 'tr') { c.moveTo(0,-78); c.lineTo(72,54); c.lineTo(-72,54); c.closePath(); }
+            else if (shape === 'dia') { c.moveTo(0,-78); c.lineTo(78,0); c.lineTo(0,78); c.lineTo(-78,0); c.closePath(); }
+            c.fill();
+          };
+          const cfg = {
+            oficial:   ['ellipse', 110, A, 'c', B, 'c', I],
+            rascunhos: ['rr',      110, I, 'rr', A, 'rr', B],
+            reflexoes: ['ellipse', 96,  I, 'c', B, 'hex', A],
+            triangulo: ['ellipse', 110, B, 'tr', I, 'tr', A],
+            losango:   ['sq',      110, B, 'sq', A, 'dia', I],
+            mista1:    ['ellipse', 110, A, 'rr', I, 'c', B],
+            mista2:    ['ellipse', 110, B, 'tr', A, 'rr', I],
+          }[key] || ['ellipse', 110, A, 'c', B, 'c', I];
+          if (small) { drawCore(cfg[5], cfg[6]); drawOrbit(cfg[0], cfg[2], cfg[1]); }
+          else { drawOrbit(cfg[0], cfg[2], cfg[1]); pts.forEach(q => drawPt(q[0], q[1], q[2], cfg[4], cfg[3])); drawCore(cfg[5], cfg[6]); }
+        } else {
+          const s = targetW / 76;
+          c.scale(s, s);
+          const rad = d => d * Math.PI / 180;
+          const dot = (x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); };
+          if (key === 'astrolabio') {
+            c.strokeStyle = L; c.lineWidth = 2; c.beginPath(); c.arc(0,0,28,0,Math.PI*2); c.stroke();
+            c.save(); c.setLineDash([4,3]); c.strokeStyle = B; c.beginPath(); c.arc(0,0,17,0,Math.PI*2); c.stroke(); c.restore();
+            dot(21,-15,4,A); dot(0,0,7,I);
+          } else if (key === 'orbitas') {
+            c.save(); c.translate(-7,2); c.rotate(rad(-22)); c.strokeStyle=A; c.lineWidth=2.4; c.beginPath(); c.ellipse(0,0,28,11,0,0,Math.PI*2); c.stroke(); c.restore();
+            c.save(); c.translate(7,-2); c.rotate(rad(22)); c.strokeStyle=B; c.lineWidth=2.2; c.beginPath(); c.ellipse(0,0,28,11,0,0,Math.PI*2); c.stroke(); c.restore();
+            dot(-10,2,6,I); dot(10,-2,6,I);
+          } else if (key === 'escala') {
+            c.save(); c.rotate(rad(-22)); c.strokeStyle=L; c.lineWidth=2; c.beginPath(); c.ellipse(0,0,34,15,0,rad(190),rad(340)); c.stroke();
+            c.strokeStyle=A; c.lineWidth=2.4; c.beginPath(); c.ellipse(-2,1,24,10,0,0,Math.PI*2); c.stroke(); c.restore();
+            c.strokeStyle=B; c.lineWidth=1.8; c.beginPath(); c.arc(-8,2,10,0,Math.PI*2); c.stroke(); dot(-8,2,5,I);
+          } else if (key === 'lente') {
+            c.save(); c.rotate(rad(-22)); c.strokeStyle=I; c.lineWidth=2.4; c.beginPath(); c.moveTo(-28,0); c.quadraticCurveTo(0,-24,28,0); c.quadraticCurveTo(0,24,-28,0); c.stroke(); c.restore();
+            dot(0,0,6,A);
+          } else if (key === 'constelacao') {
+            c.strokeStyle=L; c.lineWidth=2; c.beginPath(); [[-28,12],[-12,-10],[7,5],[26,-12],[32,8]].forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.stroke();
+            dot(-28,12,3.5,B); dot(-12,-10,5.5,I); dot(7,5,5,A); dot(26,-12,5,I);
+          } else if (key === 'convite') {
+            c.save(); c.rotate(rad(-22)); c.strokeStyle=I; c.lineWidth=2.8; c.lineCap='round'; c.beginPath(); c.ellipse(0,0,30,12,0,rad(25),rad(335)); c.stroke(); dot(28,5,4.5,A); c.restore();
+            dot(-2,0,7,I);
+          } else if (key === 'bussola') {
+            c.strokeStyle=B; c.lineWidth=1.8; c.beginPath(); c.arc(0,0,20,0,Math.PI*2); c.stroke();
+            c.save(); c.rotate(rad(-22)); c.fillStyle=A; c.beginPath(); c.moveTo(0,-26); c.lineTo(5,0); c.lineTo(-5,0); c.closePath(); c.fill();
+            c.strokeStyle=I; c.lineWidth=2; c.beginPath(); c.moveTo(0,-26); c.lineTo(6,0); c.lineTo(0,26); c.lineTo(-6,0); c.closePath(); c.stroke(); c.restore();
+          } else if (key === 'camadas') {
+            c.save(); c.rotate(rad(-22));
+            c.strokeStyle=B; c.lineWidth=2; c.beginPath(); c.arc(-15,0,13,0,Math.PI*2); c.stroke();
+            c.fillStyle=BG; c.strokeStyle=I; c.beginPath(); c.arc(0,0,13,0,Math.PI*2); c.fill(); c.stroke();
+            c.fillStyle=I; c.beginPath(); c.arc(15,0,13,0,Math.PI*2); c.fill();
+            dot(-28,-12,3.5,A); c.restore();
+          } else if (key === 'escuta') {
+            c.save(); c.rotate(rad(-22));
+            c.strokeStyle=B; c.lineWidth=2.2; c.beginPath(); c.arc(-10,0,15,rad(-55),rad(55)); c.stroke();
+            c.strokeStyle=I; c.lineWidth=2.4; c.beginPath(); c.arc(-4,0,24,rad(-55),rad(55)); c.stroke();
+            dot(24,-8,4,A); dot(-22,0,7,I); c.restore();
+          } else if (key === 'jornada') {
+            c.strokeStyle=I; c.lineWidth=2.5; c.beginPath(); c.moveTo(-32,14); c.bezierCurveTo(-16,14,-12,-14,0,-4); c.bezierCurveTo(12,6,18,-16,32,-12); c.stroke();
+            dot(0,-4,5,A); dot(32,-12,5.5,I);
+          } else if (key === 'dados') {
+            c.strokeStyle=L; c.lineWidth=1.8; c.beginPath(); c.moveTo(-26,20); c.lineTo(26,20); c.stroke();
+            c.fillStyle=B; c.fillRect(-20,6,8,14); c.fillStyle=I; c.fillRect(-8,-4,8,24); c.fillStyle=A; c.fillRect(4,-16,8,36); c.fillStyle=B; c.fillRect(16,0,8,20);
+          } else if (key === 'vinculo') {
+            c.save(); c.rotate(rad(-22));
+            c.strokeStyle=I; c.lineWidth=2.4; c.beginPath(); c.ellipse(0,0,27,13,0,rad(190),rad(350)); c.stroke();
+            c.strokeStyle=B; c.lineWidth=2.2; c.beginPath(); c.ellipse(0,0,27,13,0,rad(10),rad(170)); c.stroke(); c.restore();
+            dot(18,-14,4,A); dot(0,0,7,I);
+          } else if (key === 'sintetico') {
+            c.save(); c.rotate(rad(-22)); c.strokeStyle=B; c.lineWidth=2; c.beginPath(); c.ellipse(0,0,30,12,0,0,Math.PI*2); c.stroke(); c.restore();
+            c.strokeStyle=I; c.lineWidth=2; c.beginPath(); c.moveTo(0,-22); c.lineTo(22,0); c.lineTo(0,22); c.lineTo(-22,0); c.closePath(); c.stroke();
+            dot(22,0,4,A); dot(0,0,6,I);
+          } else if (key === 'amostra') {
+            c.save(); c.setLineDash([3,4]); c.strokeStyle=L; c.lineWidth=1.6; c.beginPath(); c.arc(0,0,24,0,Math.PI*2); c.stroke(); c.restore();
+            c.strokeStyle=I; c.lineWidth=2.2; c.beginPath(); c.arc(5,0,14,0,Math.PI*2); c.stroke(); dot(10,-2,4.5,A); dot(0,-5,3,B);
+          } else if (key === 'dialogo') {
+            c.save(); c.rotate(rad(-22));
+            c.strokeStyle=I; c.lineWidth=2.6; c.beginPath(); c.arc(-4,0,20,rad(115),rad(245)); c.stroke();
+            c.strokeStyle=B; c.lineWidth=2.6; c.beginPath(); c.arc(4,0,20,rad(-65),rad(65)); c.stroke(); c.restore();
+            dot(0,0,5.5,A);
+          } else if (key === 'caderno') {
+            c.save(); c.setLineDash([3,3]); c.strokeStyle=L; c.lineWidth=2; c.beginPath(); c.moveTo(-28,14); c.quadraticCurveTo(-4,18,14,-6); c.stroke(); c.restore();
+            dot(-12,12,3.5,B); dot(2,6,4.5,A);
+            c.save(); c.translate(18,-10); c.rotate(rad(24)); c.strokeStyle=I; c.lineWidth=2; c.beginPath(); c.moveTo(0,-14); c.lineTo(6,4); c.lineTo(0,10); c.lineTo(-6,4); c.closePath(); c.stroke(); c.restore();
+          }
+        }
+        c.restore();
+      }
+
+      function buildBrandMarkSvgGroup(markVal, cx, cy, targetW, p) {
+        if (!markVal || markVal === 'none') return '';
+        const [kindType, key] = markVal.split(':');
+        const I = p.ink, A = p.accent, B = p.obs, L = p.line, BG = p.bg;
+        if (kindType === 'var') {
+          const s = (targetW / 640).toFixed(4);
+          const small = targetW < 56;
+          const sw = small ? 9.5 : 6.5;
+          const pts = small ? [] : [[-210, -6, 17], [-164, -138, 27], [188, 132, 22]];
+          const c = (x, y, r, col) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+          const rr = (x, y, r, col) => { const sz = r * 1.85; return `<rect x="${(x-sz/2).toFixed(1)}" y="${(y-sz/2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" rx="${(sz*0.26).toFixed(1)}" fill="${col}"/>`; };
+          const sq = (x, y, r, col) => { const sz = r * 1.8; return `<rect x="${(x-sz/2).toFixed(1)}" y="${(y-sz/2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" fill="${col}"/>`; };
+          const tr = (x, y, r, col) => `<polygon points="${x},${(y-r*1.15).toFixed(1)} ${(x+r*1.05).toFixed(1)},${(y+r*0.85).toFixed(1)} ${(x-r*1.05).toFixed(1)},${(y+r*0.85).toFixed(1)}" fill="${col}"/>`;
+          let orbit = '', dots = '', core = '';
+          if (key === 'oficial') { orbit = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${A}" stroke-width="${sw}"/>`; dots = pts.map(q=>c(q[0],q[1],q[2],B)).join(''); core = `<circle cx="0" cy="0" r="72" fill="${I}"/>`; }
+          else if (key === 'rascunhos') { orbit = `<rect x="-295" y="-108" width="590" height="216" rx="76" transform="rotate(-22)" fill="none" stroke="${I}" stroke-width="${sw}"/>`; dots = pts.map(q=>rr(q[0],q[1],q[2],A)).join(''); core = `<rect x="-66" y="-66" width="132" height="132" rx="30" fill="${B}"/>`; }
+          else if (key === 'reflexoes') { orbit = `<ellipse cx="0" cy="0" rx="300" ry="96" transform="rotate(-22)" fill="none" stroke="${I}" stroke-width="${sw}"/>`; dots = pts.map(q=>c(q[0],q[1],q[2],B)).join(''); core = `<polygon points="0,-76 66,-38 66,38 0,76 -66,38 -66,-38" fill="${A}"/>`; }
+          else if (key === 'triangulo') { orbit = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="${sw}"/>`; dots = pts.map(q=>tr(q[0],q[1],q[2],I)).join(''); core = `<polygon points="0,-78 72,54 -72,54" fill="${A}"/>`; }
+          else if (key === 'losango') { orbit = `<rect x="-295" y="-106" width="590" height="212" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="${sw}"/>`; dots = pts.map(q=>sq(q[0],q[1],q[2],A)).join(''); core = `<polygon points="0,-78 78,0 0,78 -78,0" fill="${I}"/>`; }
+          else if (key === 'mista1') { orbit = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${A}" stroke-width="${sw}"/>`; dots = pts.map(q=>rr(q[0],q[1],q[2],I)).join(''); core = `<circle cx="0" cy="0" r="72" fill="${B}"/>`; }
+          else { orbit = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="${sw}"/>`; dots = pts.map(q=>tr(q[0],q[1],q[2],A)).join(''); core = `<rect x="-66" y="-66" width="132" height="132" rx="30" fill="${I}"/>`; }
+          return `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s})">${small ? (core + orbit) : (orbit + dots + core)}</g>`;
+        } else {
+          const s = (targetW / 76).toFixed(4);
+          const m = {
+            astrolabio: `<circle cx="0" cy="0" r="28" fill="none" stroke="${L}" stroke-width="2"/><circle cx="0" cy="0" r="17" fill="none" stroke="${B}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="21" cy="-15" r="4" fill="${A}"/><circle cx="0" cy="0" r="7" fill="${I}"/>`,
+            orbitas: `<ellipse cx="-7" cy="2" rx="28" ry="11" transform="rotate(-22 -7 2)" fill="none" stroke="${A}" stroke-width="2.4"/><ellipse cx="7" cy="-2" rx="28" ry="11" transform="rotate(22 7 -2)" fill="none" stroke="${B}" stroke-width="2.2"/><circle cx="-10" cy="2" r="6" fill="${I}"/><circle cx="10" cy="-2" r="6" fill="${I}"/>`,
+            escala: `<path d="M -30 12 A 34 15 -22 1 1 28 -16" fill="none" stroke="${L}" stroke-width="2"/><ellipse cx="-2" cy="1" rx="24" ry="10" transform="rotate(-22)" fill="none" stroke="${A}" stroke-width="2.4"/><circle cx="-8" cy="2" r="10" fill="none" stroke="${B}" stroke-width="1.8"/><circle cx="-8" cy="2" r="5" fill="${I}"/>`,
+            lente: `<g transform="rotate(-22)"><path d="M -28 0 Q 0 -24 28 0 Q 0 24 -28 0 Z" fill="none" stroke="${I}" stroke-width="2.4"/><circle cx="0" cy="0" r="6" fill="${A}"/></g>`,
+            constelacao: `<polyline points="-28,12 -12,-10 7,5 26,-12 32,8" fill="none" stroke="${L}" stroke-width="2"/><circle cx="-28" cy="12" r="3.5" fill="${B}"/><circle cx="-12" cy="-10" r="5.5" fill="${I}"/><circle cx="7" cy="5" r="5" fill="${A}"/><circle cx="26" cy="-12" r="5" fill="${I}"/>`,
+            convite: `<g transform="rotate(-22)"><path d="M 22 -8 A 30 12 0 1 0 24 8" fill="none" stroke="${I}" stroke-width="2.8" stroke-linecap="round"/><circle cx="28" cy="5" r="4.5" fill="${A}"/></g><circle cx="-2" cy="0" r="7" fill="${I}"/>`,
+            bussola: `<circle cx="0" cy="0" r="20" fill="none" stroke="${B}" stroke-width="1.8"/><g transform="rotate(-22)"><polygon points="0,-26 5,0 -5,0" fill="${A}"/><polygon points="0,-26 6,0 0,26 -6,0" fill="none" stroke="${I}" stroke-width="2"/></g>`,
+            camadas: `<g transform="rotate(-22)"><circle cx="-15" cy="0" r="13" fill="none" stroke="${B}" stroke-width="2"/><circle cx="0" cy="0" r="13" fill="${BG}" stroke="${I}" stroke-width="2"/><circle cx="15" cy="0" r="13" fill="${I}"/><circle cx="-28" cy="-12" r="3.5" fill="${A}"/></g>`,
+            escuta: `<g transform="rotate(-22)"><path d="M -8 -12 A 15 15 0 0 1 -8 12" fill="none" stroke="${B}" stroke-width="2.2"/><path d="M 4 -20 A 24 24 0 0 1 4 20" fill="none" stroke="${I}" stroke-width="2.4"/><circle cx="24" cy="-8" r="4" fill="${A}"/><circle cx="-22" cy="0" r="7" fill="${I}"/></g>`,
+            jornada: `<path d="M -32 14 C -16 14, -12 -14, 0 -4 C 12 6, 18 -16, 32 -12" fill="none" stroke="${I}" stroke-width="2.5"/><circle cx="0" cy="-4" r="5" fill="${A}"/><circle cx="32" cy="-12" r="5.5" fill="${I}"/>`,
+            dados: `<line x1="-26" y1="20" x2="26" y2="20" stroke="${L}" stroke-width="1.8"/><rect x="-20" y="6" width="8" height="14" fill="${B}"/><rect x="-8" y="-4" width="8" height="24" fill="${I}"/><rect x="4" y="-16" width="8" height="36" fill="${A}"/><rect x="16" y="0" width="8" height="20" fill="${B}"/>`,
+            vinculo: `<g transform="rotate(-22)"><path d="M -26 -3 A 27 13 0 0 1 25 -5" fill="none" stroke="${I}" stroke-width="2.4"/><path d="M 26 3 A 27 13 0 0 1 -25 5" fill="none" stroke="${B}" stroke-width="2.2"/></g><circle cx="18" cy="-14" r="4" fill="${A}"/><circle cx="0" cy="0" r="7" fill="${I}"/>`,
+            sintetico: `<ellipse cx="0" cy="0" rx="30" ry="12" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="2"/><polygon points="0,-22 22,0 0,22 -22,0" fill="none" stroke="${I}" stroke-width="2"/><circle cx="22" cy="0" r="4" fill="${A}"/><circle cx="0" cy="0" r="6" fill="${I}"/>`,
+            amostra: `<circle cx="0" cy="0" r="24" fill="none" stroke="${L}" stroke-width="1.6" stroke-dasharray="3 4"/><circle cx="5" cy="0" r="14" fill="none" stroke="${I}" stroke-width="2.2"/><circle cx="10" cy="-2" r="4.5" fill="${A}"/><circle cx="0" cy="-5" r="3" fill="${B}"/>`,
+            dialogo: `<g transform="rotate(-22)"><path d="M -14 -18 A 20 20 0 0 0 -14 18" fill="none" stroke="${I}" stroke-width="2.6"/><path d="M 14 -18 A 20 20 0 0 1 14 18" fill="none" stroke="${B}" stroke-width="2.6"/><circle cx="0" cy="0" r="5.5" fill="${A}"/></g>`,
+            caderno: `<path d="M -28 14 Q -4 18 14 -6" fill="none" stroke="${L}" stroke-width="2" stroke-dasharray="3 3"/><circle cx="-12" cy="12" r="3.5" fill="${B}"/><circle cx="2" cy="6" r="4.5" fill="${A}"/><g transform="translate(18,-10) rotate(24)"><polygon points="0,-14 6,4 0,10 -6,4" fill="none" stroke="${I}" stroke-width="2"/></g>`,
+          };
+          return `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s})">${m[key] || ''}</g>`;
+        }
+      }
+
+
+      populateMarkSelect(document.getElementById('sMarkSel'));
+
       function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+        toastEl.textContent = msg; toastEl.classList.add('show');
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
       }
 
       function getGridPattern(mode) {
         if (gridCache[mode]) return gridCache[mode];
-        const tile = document.createElement('canvas');
-        tile.width = 24; tile.height = 24;
-        const tctx = tile.getContext('2d');
-        tctx.fillStyle = PAL[mode].grid;
+        const tile = document.createElement('canvas'); tile.width = 24; tile.height = 24;
+        const tctx = tile.getContext('2d'); tctx.fillStyle = PAL[mode].grid;
         tctx.beginPath(); tctx.arc(12, 12, 1.3, 0, Math.PI * 2); tctx.fill();
         gridCache[mode] = ctx.createPattern(tile, 'repeat');
         return gridCache[mode];
@@ -208,9 +469,7 @@
         wrapEl.textContent = '';
         slides.forEach((_, i) => {
           const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.setAttribute('role', 'tab');
-          btn.setAttribute('aria-selected', String(i === st.idx));
+          btn.type = 'button'; btn.setAttribute('role', 'tab'); btn.setAttribute('aria-selected', String(i === st.idx));
           btn.textContent = String(i + 1);
           btn.className = 'font-mono-mv text-[10px] w-7 h-7 rounded border transition ' + (i === st.idx ? 'mv-choice is-active' : 'mv-choice');
           btn.addEventListener('click', () => { st.idx = i; syncForm(); });
@@ -225,66 +484,103 @@
         const p = PAL[st.mode], sl = slides[idx], pad = 64, innerW = W - pad * 2;
         const series = document.getElementById('seriesIn').value.trim().toUpperCase();
         const mvs = document.getElementById('mvsIn').value.trim().toUpperCase();
+        const isCenter = sl.align === 'center';
+        const tx = isCenter ? W / 2 : pad;
 
         ctx.fillStyle = p.bg; ctx.fillRect(0, 0, W, H);
-        if (sl.type !== 'interno') {
-          ctx.fillStyle = getGridPattern(st.mode);
-          ctx.fillRect(0, 0, W, H);
-        }
+        const showGrid = sl.grid === 'on' || (sl.grid === 'auto' && sl.type !== 'interno' && sl.type !== 'lista');
+        if (showGrid) { ctx.fillStyle = getGridPattern(st.mode); ctx.fillRect(0, 0, W, H); }
 
         ctx.font = '500 20px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
         const topText = sl.type === 'capa' ? [series, mvs].filter(Boolean).join(' · ') : ([series, (idx + 1) + ' DE ' + slides.length].filter(Boolean).join(' · '));
         ctx.fillText(topText, pad, pad);
 
-        ctx.textAlign = 'left';
+        if (sl.mark && sl.mark !== 'none' && sl.markPos === 'top-right') {
+          drawBrandMarkCanvas(ctx, sl.mark, W - pad - sl.markSize * 0.45, pad + sl.markSize * 0.28, sl.markSize, p);
+        }
+
         const wc = sl.title.trim().split(/\s+/).filter(Boolean).length;
         if (idx === st.idx) {
           document.getElementById('titleCount').textContent = sl.type === 'capa' ? (wc + '/4 palavras') : (wc + ' palavras');
           document.getElementById('coverWarn').classList.toggle('hidden', sl.type !== 'capa' || wc <= 4);
         }
 
+        ctx.textAlign = isCenter ? 'center' : 'left';
+        let yBase = Math.round(H * 0.24);
+        if (sl.mark && sl.mark !== 'none' && sl.markPos === 'above-title') {
+          const mx = isCenter ? W / 2 : pad + sl.markSize * 0.45;
+          drawBrandMarkCanvas(ctx, sl.mark, mx, yBase, sl.markSize, p);
+          yBase += Math.round(sl.markSize * 0.55 + 24);
+        }
+
         if (sl.type === 'capa') {
           ctx.font = '400 84px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
-          let y = Math.round(H * 0.34);
-          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, pad, y); y += 94; });
+          let y = Math.max(yBase, Math.round(H * 0.34));
+          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, tx, y); y += 94; });
           if (sl.body) {
             y += 24; ctx.font = '400 28px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
-            wrap(ctx, sl.body, innerW - 60).forEach(ln => { ctx.fillText(ln, pad, y); y += 44; });
+            wrap(ctx, sl.body, innerW - 60).forEach(ln => { ctx.fillText(ln, tx, y); y += 44; });
           }
         } else if (sl.type === 'interno') {
           ctx.font = '400 62px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
-          let y = Math.round(H * 0.20);
-          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, pad, y); y += 72; });
-          y += 36; ctx.font = '400 32px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
-          wrap(ctx, sl.body, innerW).forEach(ln => { ctx.fillText(ln, pad, y); y += 52; });
+          let y = Math.max(yBase, Math.round(H * 0.21));
+          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, tx, y); y += 72; });
+          y += 34; ctx.font = '400 32px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
+          wrap(ctx, sl.body, innerW).forEach(ln => { ctx.fillText(ln, tx, y); y += 52; });
+        } else if (sl.type === 'lista') {
+          ctx.font = '400 58px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
+          let y = Math.max(yBase, Math.round(H * 0.19));
+          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, tx, y); y += 68; });
+          y += 32;
+          const items = sl.body.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 5);
+          ctx.textAlign = 'left';
+          const maxContentY = H - pad - 96;
+          items.forEach((it, k) => {
+            if (y > maxContentY - 40) return;
+            ctx.strokeStyle = p.line; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke();
+            y += 20;
+            ctx.font = '500 22px "IBM Plex Mono", monospace'; ctx.fillStyle = p.obs;
+            ctx.fillText(String(k + 1).padStart(2, '0'), pad, y + 4);
+            ctx.font = '400 30px "Archivo", sans-serif'; ctx.fillStyle = p.ink;
+            wrap(ctx, it, innerW - 64).forEach(ln => { ctx.fillText(ln, pad + 56, y); y += 44; });
+            y += 18;
+          });
+        } else if (sl.type === 'destaque') {
+          let y = Math.max(yBase, Math.round(H * 0.30));
+          ctx.font = '400 136px "Newsreader", Georgia, serif'; ctx.fillStyle = p.accent;
+          ctx.fillText(sl.title, tx, y);
+          y += 148;
+          ctx.font = '400 32px "Archivo", sans-serif'; ctx.fillStyle = p.ink;
+          wrap(ctx, sl.body, innerW - 40).forEach(ln => { ctx.fillText(ln, tx, y); y += 48; });
         } else if (sl.type === 'citacao') {
+          ctx.textAlign = 'left';
           ctx.font = 'italic 400 54px "Newsreader", Georgia, serif';
           const qLines = wrap(ctx, sl.title, innerW - 44);
           ctx.font = '500 21px "IBM Plex Mono", monospace';
           const aLines = wrap(ctx, sl.body.toUpperCase(), innerW - 44);
           const blockH = qLines.length * 68 + (aLines.length ? 28 + aLines.length * 30 : 0);
           const startY = Math.max(pad + 96, Math.round((H - blockH) * 0.46));
-
           ctx.fillStyle = p.obs; ctx.fillRect(pad, startY, 3, Math.max(120, blockH));
           ctx.font = 'italic 400 54px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
-          let y = startY;
-          qLines.forEach(ln => { ctx.fillText(ln, pad + 32, y); y += 68; });
-          if (aLines.length) {
-            y += 24; ctx.font = '500 21px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted;
-            aLines.forEach(ln => { ctx.fillText(ln, pad + 32, y); y += 30; });
-          }
+          let y = startY; qLines.forEach(ln => { ctx.fillText(ln, pad + 32, y); y += 68; });
+          if (aLines.length) { y += 24; ctx.font = '500 21px "IBM Plex Mono", monospace'; ctx.fillStyle = p.muted; aLines.forEach(ln => { ctx.fillText(ln, pad + 32, y); y += 30; }); }
         } else {
-          const cy = Math.round(H * 0.33);
+          const cy = Math.max(yBase, Math.round(H * 0.32));
           ctx.fillStyle = p.accent;
-          [0, 32, 64].forEach(dx => { ctx.beginPath(); ctx.arc(pad + 6 + dx, cy, 6, 0, Math.PI * 2); ctx.fill(); });
+          const dotStart = isCenter ? (W / 2 - 32) : (pad + 6);
+          [0, 32, 64].forEach(dx => { ctx.beginPath(); ctx.arc(dotStart + dx, cy, 6, 0, Math.PI * 2); ctx.fill(); });
           let y = cy + 48;
-          ctx.font = '400 72px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
-          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, pad, y); y += 84; });
+          ctx.font = '400 70px "Newsreader", Georgia, serif'; ctx.fillStyle = p.ink;
+          wrap(ctx, sl.title, innerW).forEach(ln => { ctx.fillText(ln, tx, y); y += 82; });
           y += 24; ctx.font = '400 28px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
-          wrap(ctx, sl.body, innerW - 40).forEach(ln => { ctx.fillText(ln, pad, y); y += 44; });
+          wrap(ctx, sl.body, innerW - 40).forEach(ln => { ctx.fillText(ln, tx, y); y += 44; });
         }
 
         const barY = H - pad - 44;
+        if (sl.mark && sl.mark !== 'none' && sl.markPos === 'footer') {
+          drawBrandMarkCanvas(ctx, sl.mark, W / 2, barY - 46, Math.min(84, sl.markSize), p);
+        }
         ctx.strokeStyle = p.line; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(pad, barY); ctx.lineTo(W - pad, barY); ctx.stroke();
         const n = slides.length;
@@ -300,26 +596,28 @@
         ctx.textAlign = 'right'; ctx.fillText('@multiversocial', W - pad, H - pad);
       }
 
-      function scheduleDraw() {
-        if (!rafId) rafId = requestAnimationFrame(() => drawSlide(st.idx));
-      }
+      function scheduleDraw() { if (!rafId) rafId = requestAnimationFrame(() => drawSlide(st.idx)); }
 
       function syncForm() {
         const sl = slides[st.idx];
         document.getElementById('slideCounter').textContent = 'Slide ' + (st.idx + 1) + ' / ' + slides.length;
         document.getElementById('sTypeSel').value = sl.type;
+        document.getElementById('sAlignSel').value = sl.align || 'left';
         document.getElementById('sTitleIn').value = sl.title;
         document.getElementById('sBodyIn').value = sl.body;
+        document.getElementById('sMarkSel').value = sl.mark || 'none';
+        document.getElementById('sMarkPosSel').value = sl.markPos || 'top-right';
+        document.getElementById('sMarkSizeIn').value = sl.markSize || 110;
+        document.getElementById('sGridSel').value = sl.grid || 'auto';
         document.getElementById('delSlideBtn').disabled = slides.length <= 1;
-        renderDots();
-        drawSlide(st.idx);
+        document.getElementById('moveUpBtn').disabled = st.idx === 0;
+        document.getElementById('moveDnBtn').disabled = st.idx >= slides.length - 1;
+        renderDots(); drawSlide(st.idx);
       }
 
       function triggerDownload(blob, filename) {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = filename; a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        const url = URL.createObjectURL(blob); const a = document.createElement('a');
+        a.href = url; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500);
       }
 
       document.getElementById('themeBtn').addEventListener('click', () => {
@@ -330,28 +628,46 @@
       });
       document.querySelectorAll('[data-fmt]').forEach(b => b.addEventListener('click', () => {
         st.fmt = b.dataset.fmt;
-        document.querySelectorAll('[data-fmt]').forEach(x => {
-          x.classList.toggle('is-active', x === b);
-          x.setAttribute('aria-pressed', String(x === b));
-        });
+        document.querySelectorAll('[data-fmt]').forEach(x => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
         scheduleDraw();
       }));
       document.getElementById('prevSlideBtn').addEventListener('click', () => { st.idx = (st.idx - 1 + slides.length) % slides.length; syncForm(); });
       document.getElementById('nextSlideBtn').addEventListener('click', () => { st.idx = (st.idx + 1) % slides.length; syncForm(); });
+      document.getElementById('moveUpBtn').addEventListener('click', () => {
+        if (st.idx === 0) return;
+        const tmp = slides[st.idx - 1]; slides[st.idx - 1] = slides[st.idx]; slides[st.idx] = tmp;
+        st.idx--; syncForm();
+      });
+      document.getElementById('moveDnBtn').addEventListener('click', () => {
+        if (st.idx >= slides.length - 1) return;
+        const tmp = slides[st.idx + 1]; slides[st.idx + 1] = slides[st.idx]; slides[st.idx] = tmp;
+        st.idx++; syncForm();
+      });
+      document.getElementById('dupSlideBtn').addEventListener('click', () => {
+        if (slides.length >= 12) return showToast('Limite de 12 slides atingido.');
+        slides.splice(st.idx + 1, 0, JSON.parse(JSON.stringify(slides[st.idx])));
+        st.idx++; syncForm(); showToast('Slide duplicado');
+      });
       document.getElementById('addSlideBtn').addEventListener('click', () => {
-        if (slides.length >= 12) return showToast('Limite editorial de 12 slides atingido.');
-        slides.splice(st.idx + 1, 0, { type: 'interno', title: 'Novo ponto de leitura', body: 'Desenvolva a ideia com respiro editorial.' });
+        if (slides.length >= 12) return showToast('Limite de 12 slides atingido.');
+        slides.splice(st.idx + 1, 0, { type: 'interno', align: 'left', mark: 'none', markPos: 'top-right', markSize: 96, grid: 'auto', title: 'Novo ponto de leitura', body: 'Desenvolva a ideia com respiro editorial.' });
         st.idx++; syncForm(); showToast('Slide ' + (st.idx + 1) + ' adicionado');
       });
       document.getElementById('delSlideBtn').addEventListener('click', () => {
         if (slides.length <= 1) return;
         slides.splice(st.idx, 1); st.idx = Math.min(st.idx, slides.length - 1); syncForm(); showToast('Slide removido');
       });
-      ['sTypeSel','sTitleIn','sBodyIn','seriesIn','mvsIn'].forEach(id => {
+      ['sTypeSel','sAlignSel','sTitleIn','sBodyIn','sMarkSel','sMarkPosSel','sMarkSizeIn','sGridSel','seriesIn','mvsIn'].forEach(id => {
         const handler = () => {
-          slides[st.idx].type = document.getElementById('sTypeSel').value;
-          slides[st.idx].title = document.getElementById('sTitleIn').value;
-          slides[st.idx].body = document.getElementById('sBodyIn').value;
+          const sl = slides[st.idx];
+          sl.type = document.getElementById('sTypeSel').value;
+          sl.align = document.getElementById('sAlignSel').value;
+          sl.title = document.getElementById('sTitleIn').value;
+          sl.body = document.getElementById('sBodyIn').value;
+          sl.mark = document.getElementById('sMarkSel').value;
+          sl.markPos = document.getElementById('sMarkPosSel').value;
+          sl.markSize = Number(document.getElementById('sMarkSizeIn').value);
+          sl.grid = document.getElementById('sGridSel').value;
           scheduleDraw();
         };
         document.getElementById(id).addEventListener('input', handler);
@@ -370,11 +686,8 @@
         }, 'image/png');
       });
       document.getElementById('dlAllBtn').addEventListener('click', async () => {
-        if (st.exporting) return;
-        st.exporting = true;
-        const btn = document.getElementById('dlAllBtn');
-        const orig = btn.textContent;
-        btn.disabled = true;
+        if (st.exporting) return; st.exporting = true;
+        const btn = document.getElementById('dlAllBtn'), orig = btn.textContent; btn.disabled = true;
         try {
           for (let i = 0; i < slides.length; i++) {
             btn.textContent = 'Exportando ' + (i + 1) + '/' + slides.length + '...';
@@ -385,12 +698,7 @@
             }, 'image/png'));
           }
           showToast(slides.length + ' slides exportados');
-        } finally {
-          drawSlide(st.idx);
-          btn.textContent = orig;
-          btn.disabled = false;
-          st.exporting = false;
-        }
+        } finally { drawSlide(st.idx); btn.textContent = orig; btn.disabled = false; st.exporting = false; }
       });
       window.addEventListener('load', () => { if (document.fonts) document.fonts.ready.then(syncForm); else syncForm(); });
     })();

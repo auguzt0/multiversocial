@@ -5,9 +5,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://marca.multiversocial.blog/og-marca.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://marca.multiversocial.blog/og-marca.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     :root, [data-theme='escuro'] {
@@ -19,7 +23,7 @@
     [data-theme='claro'] {
       --bg: #F4F1EA; --surface: #ECE8DE; --ink: #10141F;
       --accent: #B96F2E; --accent-ink: #F4F1EA; --obs: #3E6B9E;
-      --grid: #DCD6C8; --border: #DCD6C8; --sec: #4B5263; --muted: #5B6374;
+      --grid: #DCD6C8; --border: #D4CEBF; --sec: #4B5263; --muted: #5B6374;
       --backdrop: #E5E0D4; --ok: #2E6F52; --warn: #A63429;
     }
     html, body { background: var(--bg); color: var(--ink); font-family: 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -31,19 +35,15 @@
     .mv-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
     .mv-input, .mv-select { background: var(--bg); border: 1px solid var(--border); color: var(--ink); transition: border-color 120ms; }
     .mv-input:focus, .mv-select:focus { outline: none; border-color: var(--obs); }
-    @media (max-width: 1023px) {
-      .mv-input, .mv-select { font-size: 16px; }
-    }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid var(--obs); outline-offset: 2px;
-    }
-    .mv-choice { background: var(--bg); border: 1px solid var(--border); color: var(--muted); transition: border-color 120ms, color 120ms; min-height: 38px; }
+    @media (max-width: 1023px) { .mv-input, .mv-select { font-size: 16px; } }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--obs); outline-offset: 2px; }
+    .mv-choice { background: var(--bg); border: 1px solid var(--border); color: var(--muted); transition: border-color 120ms, color 120ms; min-height: 36px; }
     .mv-choice:hover { border-color: var(--obs); color: var(--ink); }
     .mv-choice.is-active { border-color: var(--accent); color: var(--ink); }
     .mv-btn-primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); transition: opacity 120ms; min-height: 38px; }
     .mv-btn-primary:hover:not(:disabled) { opacity: 0.9; }
     .mv-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
-    .mv-btn-ghost { background: var(--bg); color: var(--ink); border: 1px solid var(--border); transition: border-color 120ms, color 120ms; min-height: 38px; }
+    .mv-btn-ghost { background: var(--bg); color: var(--ink); border: 1px solid var(--border); transition: border-color 120ms, color 120ms; min-height: 36px; }
     .mv-btn-ghost:hover:not(:disabled) { border-color: var(--obs); color: var(--obs); }
     .mv-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
     .mv-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -51,7 +51,7 @@
     .mv-toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; transition: opacity 180ms, transform 180ms; z-index: 60; }
     .mv-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%22-36%20-36%2072%2072%22%3E%3Crect%20x%3D%22-400%22%20y%3D%22-400%22%20width%3D%22800%22%20height%3D%22800%22%20rx%3D%220%22%20fill%3D%22%23080C16%22/%3E%3Cline%20x1%3D%22-26%22%20y1%3D%2222%22%20x2%3D%2226%22%20y2%3D%2222%22%20stroke%3D%22%231E2538%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%22-22%22%20y%3D%226%22%20width%3D%229%22%20height%3D%2216%22%20fill%3D%22%238FB4DE%22/%3E%3Crect%20x%3D%22-9%22%20y%3D%22-4%22%20width%3D%229%22%20height%3D%2226%22%20fill%3D%22%23E9E7E1%22/%3E%3Crect%20x%3D%224%22%20y%3D%22-18%22%20width%3D%229%22%20height%3D%2240%22%20fill%3D%22%23E0A15C%22/%3E%3Crect%20x%3D%2217%22%20y%3D%220%22%20width%3D%229%22%20height%3D%2222%22%20fill%3D%22%238FB4DE%22/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%22-36%20-36%2072%2072%22%3E%3Crect%20x%3D%22-400%22%20y%3D%22-400%22%20width%3D%22800%22%20height%3D%22800%22%20fill%3D%22%23080C16%22/%3E%3Cline%20x1%3D%22-26%22%20y1%3D%2222%22%20x2%3D%2226%22%20y2%3D%2222%22%20stroke%3D%22%231E2538%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%22-22%22%20y%3D%226%22%20width%3D%229%22%20height%3D%2216%22%20fill%3D%22%238FB4DE%22/%3E%3Crect%20x%3D%22-9%22%20y%3D%22-4%22%20width%3D%229%22%20height%3D%2226%22%20fill%3D%22%23E9E7E1%22/%3E%3Crect%20x%3D%224%22%20y%3D%22-18%22%20width%3D%229%22%20height%3D%2240%22%20fill%3D%22%23E0A15C%22/%3E%3Crect%20x%3D%2217%22%20y%3D%220%22%20width%3D%229%22%20height%3D%2222%22%20fill%3D%22%238FB4DE%22/%3E%3C/svg%3E" />
 </head>
 <body class="min-h-screen mv-bg mv-ink">
   <header class="sticky top-0 z-30 border-b mv-border mv-bg">
@@ -60,11 +60,11 @@
         <a href="index.html" class="mv-btn-ghost px-2.5 py-1.5 rounded-md font-mono-mv text-[10px] uppercase tracking-[0.08em] inline-flex items-center shrink-0">← Marca</a>
         <svg class="w-6 h-4 shrink-0 hidden sm:block" viewBox="-340 -200 680 400" aria-hidden="true">
           <circle cx="0" cy="0" r="72" fill="var(--ink)" />
-          <ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="var(--accent)" stroke-width="26" />
+          <ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="var(--accent)" stroke-width="14" />
         </svg>
         <div class="flex items-baseline gap-2 min-w-0">
           <h1 class="font-serif-mv text-base sm:text-lg font-normal mv-ink truncate">Gerador de Gráficos</h1>
-          <span class="hidden md:inline font-mono-mv text-[10px] mv-muted">CX Analytics · Pesquisa · Editorial</span>
+          <span class="hidden md:inline font-mono-mv text-[10px] mv-muted">5 Tipos · Símbolos e Signos · SVG Vetorial</span>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -73,7 +73,7 @@
     </div>
   </header>
   <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3 lg:py-4 lg:h-[calc(100vh-56px)] lg:overflow-hidden">
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-[minmax(0,1fr)] gap-4 items-start lg:items-stretch lg:h-full lg:min-h-0">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_420px] lg:grid-rows-[minmax(0,1fr)] gap-4 items-start lg:items-stretch lg:h-full lg:min-h-0">
       <section class="sticky top-12 z-20 lg:static mv-bg pb-2 lg:pb-0 lg:h-full lg:min-h-0 lg:overflow-hidden">
         <div class="mv-surface border mv-border rounded-lg p-3 sm:p-4 flex flex-col gap-3 lg:h-full lg:min-h-0 lg:overflow-hidden">
           <div class="flex items-center justify-between gap-2">
@@ -84,7 +84,7 @@
             <canvas id="chartCanvas" width="1080" height="1350" class="max-w-full max-h-full block border mv-border" aria-label="Prévia do gráfico editorial"></canvas>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-mono-mv text-[10px] mv-muted">Ordem oficial: Âmbar · Azul · Luz/Tinta · Verde · Sem eixo vertical</span>
+            <span class="font-mono-mv text-[10px] mv-muted">Ordem oficial: Âmbar · Azul · Luz/Tinta · Verde · Símbolos integrados</span>
             <div class="flex gap-2">
               <button id="dlSvgBtn" type="button" class="mv-btn-ghost px-3 py-1.5 rounded-md text-xs font-medium">Exportar SVG</button>
               <button id="dlPngBtn" type="button" class="mv-btn-primary px-3.5 py-1.5 rounded-md text-xs font-semibold">Exportar PNG</button>
@@ -95,16 +95,23 @@
 
       <aside class="mv-surface border mv-border rounded-lg p-4 flex flex-col gap-3.5 lg:h-full lg:min-h-0 lg:overflow-y-auto mv-scroll">
         <div class="flex items-center justify-between gap-2">
-          <span class="mv-kicker">Modelo inicial</span>
-          <div class="flex gap-1.5">
-            <button type="button" id="presetEdBtn" class="mv-btn-ghost px-2.5 py-1 rounded text-[11px]">Editorial</button>
-            <button type="button" id="presetCxBtn" class="mv-btn-ghost px-2.5 py-1 rounded text-[11px]">CX / VoC</button>
+          <span class="mv-kicker">Modelos</span>
+          <div class="flex gap-1.5 flex-wrap">
+            <button type="button" id="presetEdBtn" class="mv-btn-ghost px-2 py-1 rounded text-[11px]">Editorial</button>
+            <button type="button" id="presetCxBtn" class="mv-btn-ghost px-2 py-1 rounded text-[11px]">CX / VoC</button>
+            <button type="button" id="presetTsBtn" class="mv-btn-ghost px-2 py-1 rounded text-[11px]">Série Temporal</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Tipo de gráfico">
-          <button type="button" data-ctype="barras" aria-pressed="true" class="mv-choice is-active py-2 rounded text-xs font-medium">Barras horizontais</button>
-          <button type="button" data-ctype="empilhada" aria-pressed="false" class="mv-choice py-2 rounded text-xs font-medium">Distribuição 100%</button>
+        <div>
+          <span class="block mv-kicker mb-1.5">Tipo de visualização</span>
+          <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Tipo de gráfico">
+            <button type="button" data-ctype="barras" aria-pressed="true" class="mv-choice is-active py-1.5 px-1 rounded text-[11px] font-medium">Barras</button>
+            <button type="button" data-ctype="colunas" aria-pressed="false" class="mv-choice py-1.5 px-1 rounded text-[11px] font-medium">Colunas</button>
+            <button type="button" data-ctype="linha" aria-pressed="false" class="mv-choice py-1.5 px-1 rounded text-[11px] font-medium">Linha</button>
+            <button type="button" data-ctype="empilhada" aria-pressed="false" class="mv-choice py-1.5 px-1 rounded text-[11px] font-medium">100% Barra</button>
+            <button type="button" data-ctype="kpi" aria-pressed="false" class="mv-choice py-1.5 px-1 rounded text-[11px] font-medium col-span-2">Destaque / KPI</button>
+          </div>
         </div>
 
         <div>
@@ -117,13 +124,33 @@
           </div>
         </div>
 
+        <div class="pt-2 border-t mv-border flex flex-col gap-2">
+          <span class="mv-kicker">Símbolo ou signo da marca</span>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="markSel" class="mv-select w-full px-2 py-2 rounded-md text-xs"></select>
+            <select id="markPosSel" class="mv-select w-full px-2 py-2 rounded-md text-xs">
+              <option value="top-right">Topo direito</option>
+              <option value="above-title">Acima do título</option>
+              <option value="bottom-right">Rodapé direito</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-3">
+            <label for="markSizeIn" class="font-mono-mv text-[10px] mv-muted shrink-0">Tamanho</label>
+            <input id="markSizeIn" type="range" min="48" max="170" value="88" class="w-full" style="accent-color:var(--accent);" />
+            <span id="markSizeVal" class="font-mono-mv text-[10px] mv-obs w-9 text-right">88</span>
+          </div>
+        </div>
+
         <div>
           <label for="stampIn" class="block mv-kicker mb-1">Carimbo de série (topo)</label>
           <input id="stampIn" type="text" value="RASCUNHO #2 · 4 DE 8" maxlength="60" class="mv-input w-full px-2.5 py-2 rounded-md font-mono-mv text-xs" />
         </div>
 
         <div>
-          <label for="titleIn" class="block mv-kicker mb-1">Título (Newsreader)</label>
+          <div class="flex items-center justify-between mb-1">
+            <label for="titleIn" class="mv-kicker">Título (Newsreader)</label>
+            <input id="titleScaleIn" type="range" min="80" max="125" value="100" title="Escala do título" class="w-20" style="accent-color:var(--accent);" />
+          </div>
           <input id="titleIn" type="text" value="Onde a conversa acontece de fato" maxlength="120" class="mv-input w-full px-2.5 py-2 rounded-md text-xs" />
         </div>
 
@@ -133,14 +160,24 @@
         </div>
 
         <div>
-          <div class="flex items-center justify-between mb-1">
-            <label for="dataIn" class="mv-kicker">Dados (Rótulo ; Valor · até 4 linhas)</label>
-            <input id="unitIn" type="text" value="%" maxlength="6" aria-label="Unidade dos valores" class="mv-input w-16 px-2 py-1 rounded font-mono-mv text-[11px] text-center" title="Unidade" />
+          <div class="flex items-center justify-between mb-1 gap-2">
+            <label for="dataIn" class="mv-kicker">Dados (Rótulo ; Valor · até 6 linhas)</label>
+            <input id="unitIn" type="text" value="%" maxlength="6" aria-label="Unidade dos valores" class="mv-input w-14 px-2 py-1 rounded font-mono-mv text-[11px] text-center" />
           </div>
           <textarea id="dataIn" rows="4" class="mv-input w-full px-2.5 py-2 rounded-md font-mono-mv text-xs leading-relaxed">Feeds mediados por algoritmo ; 64,5
 Grupos fechados e mensagens ; 23,5
 Fóruns e publicações independentes ; 12</textarea>
-          <p class="font-mono-mv text-[10px] mv-muted mt-1">Use ponto e vírgula (;) entre rótulo e valor. Aceita vírgula decimal.</p>
+          <div class="grid grid-cols-2 gap-2 mt-2">
+            <select id="sortSel" class="mv-select px-2 py-1.5 rounded text-[11px]">
+              <option value="orig">Ordem original</option>
+              <option value="desc">Maior → Menor</option>
+              <option value="asc">Menor → Maior</option>
+            </select>
+            <label class="flex items-center gap-2 text-[11px] mv-sec cursor-pointer px-1">
+              <input id="pctChk" type="checkbox" class="w-3.5 h-3.5" style="accent-color:var(--accent);" />
+              <span>Mostrar % do total</span>
+            </label>
+          </div>
         </div>
 
         <div>
@@ -164,7 +201,7 @@ Fóruns e publicações independentes ; 12</textarea>
       const FMTS = { '4x5': [1080, 1350, '4:5'], '1x1': [1080, 1080, '1:1'], '16x9': [1920, 1080, '16:9'], '191x1': [1200, 628, '1.91:1'] };
       const PAL = {
         escuro: { bg: '#080C16', surface: '#0E1424', ink: '#E9E7E1', accent: '#E0A15C', valAccent: '#E0A15C', obs: '#8FB4DE', green: '#6BA387', line: '#1E2538', sec: '#A8B0C0', muted: '#8A93A5', grid: '#22304A' },
-        claro:  { bg: '#F4F1EA', surface: '#ECE8DE', ink: '#10141F', accent: '#B96F2E', valAccent: '#10141F', obs: '#3E6B9E', green: '#2E6F52', line: '#DCD6C8', sec: '#4B5263', muted: '#5B6374', grid: '#DCD6C8' },
+        claro:  { bg: '#F4F1EA', surface: '#ECE8DE', ink: '#10141F', accent: '#B96F2E', valAccent: '#10141F', obs: '#3E6B9E', green: '#2E6F52', line: '#D4CEBF', sec: '#4B5263', muted: '#5B6374', grid: '#DCD6C8' },
       };
       const st = { mode: 'escuro', fmt: '4x5', ctype: 'barras' };
       try { const saved = localStorage.getItem('mv-theme'); if (saved === 'claro' || saved === 'escuro') st.mode = saved; } catch (e) {}
@@ -176,36 +213,255 @@ Fóruns e publicações independentes ; 12</textarea>
       let toastTimer = null, rafId = 0;
       const gridCache = {};
 
+      
+      
+      const MARK_GROUPS = [
+        ['7 Variantes da Marca', [
+          ['var:oficial', 'Oficial (Círculo)'],
+          ['var:rascunhos', 'Retângulo arredondado (Rascunhos)'],
+          ['var:reflexoes', 'Hexágono (Reflexões)'],
+          ['var:triangulo', 'Triângulo'],
+          ['var:losango', 'Quadrado e losango'],
+          ['var:mista1', 'Mista 1'],
+          ['var:mista2', 'Mista 2'],
+        ]],
+        ['Signos · Família 1 (Editorial)', [
+          ['sign:astrolabio', 'Astrolábio / Mira'],
+          ['sign:orbitas', 'Órbitas Cruzadas'],
+          ['sign:escala', 'Arcos Expansivos'],
+          ['sign:lente', 'Lente de Olhar'],
+          ['sign:constelacao', 'Constelação Aberta'],
+          ['sign:convite', 'Órbita em Aberto'],
+          ['sign:bussola', 'Bússola de Coordenadas'],
+          ['sign:camadas', 'Camadas do Real'],
+        ]],
+        ['Signos · Família 2 (CX, Dados & IA)', [
+          ['sign:escuta', 'Sinal e Escuta (VoC)'],
+          ['sign:jornada', 'Trajetória e Atrito (CX)'],
+          ['sign:dados', 'Pulso de Dados (Analytics)'],
+          ['sign:vinculo', 'Ciclo de Vínculo (CRM)'],
+          ['sign:sintetico', 'Núcleo Sintético (IA)'],
+          ['sign:amostra', 'Amostra e Universo (Pesquisa)'],
+          ['sign:dialogo', 'Chão Comum (Diálogo)'],
+          ['sign:caderno', 'Traço e Caderno (Ensaio)'],
+        ]],
+      ];
+      function populateMarkSelect(selEl) {
+        selEl.textContent = '';
+        const noneOpt = document.createElement('option');
+        noneOpt.value = 'none'; noneOpt.textContent = 'Nenhum símbolo';
+        selEl.appendChild(noneOpt);
+        MARK_GROUPS.forEach(([grpLabel, opts]) => {
+          const og = document.createElement('optgroup');
+          og.label = grpLabel;
+          opts.forEach(([val, txt]) => {
+            const o = document.createElement('option');
+            o.value = val; o.textContent = txt;
+            og.appendChild(o);
+          });
+          selEl.appendChild(og);
+        });
+      }
+
+
+      function rRect(c, x, y, w, h, r) {
+        const rr = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+        c.moveTo(x + rr, y);
+        c.arcTo(x + w, y, x + w, y + h, rr);
+        c.arcTo(x + w, y + h, x, y + h, rr);
+        c.arcTo(x, y + h, x, y, rr);
+        c.arcTo(x, y, x + w, y, rr);
+        c.closePath();
+      }
+      function drawBrandMarkCanvas(c, markVal, cx, cy, targetW, p) {
+        if (!markVal || markVal === 'none') return;
+        const [kindType, key] = markVal.split(':');
+        const I = p.ink, A = p.accent, B = p.obs, L = p.line, BG = p.bg;
+        c.save();
+        c.translate(cx, cy);
+        if (kindType === 'var') {
+          const s = targetW / 640;
+          c.scale(s, s);
+          const small = targetW < 56;
+          const sw = small ? 9.5 : 6.5;
+          const pts = small ? [] : [[-210, -6, 17], [-164, -138, 27], [188, 132, 22]];
+          const drawPt = (x, y, r, col, shape) => {
+            c.fillStyle = col;
+            if (shape === 'c') { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
+            else if (shape === 'rr') { const sz = r * 1.85; c.beginPath(); rRect(c, x - sz/2, y - sz/2, sz, sz, sz*0.26); c.fill(); }
+            else if (shape === 'sq') { const sz = r * 1.8; c.fillRect(x - sz/2, y - sz/2, sz, sz); }
+            else if (shape === 'tr') { c.beginPath(); c.moveTo(x, y - r*1.15); c.lineTo(x + r*1.05, y + r*0.85); c.lineTo(x - r*1.05, y + r*0.85); c.closePath(); c.fill(); }
+          };
+          const drawOrbit = (shape, col, ryVal) => {
+            c.save(); c.rotate(-22 * Math.PI / 180); c.strokeStyle = col; c.lineWidth = sw; c.beginPath();
+            if (shape === 'ellipse') c.ellipse(0, 0, 300, ryVal || 110, 0, 0, Math.PI * 2);
+            else if (shape === 'rr') rRect(c, -295, -108, 590, 216, 76);
+            else if (shape === 'sq') c.rect(-295, -106, 590, 212);
+            c.stroke(); c.restore();
+          };
+          const drawCore = (shape, col) => {
+            c.fillStyle = col; c.beginPath();
+            if (shape === 'c') c.arc(0, 0, 72, 0, Math.PI * 2);
+            else if (shape === 'rr') rRect(c, -66, -66, 132, 132, 30);
+            else if (shape === 'hex') { [[0,-76],[66,-38],[66,38],[0,76],[-66,38],[-66,-38]].forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.closePath(); }
+            else if (shape === 'tr') { c.moveTo(0,-78); c.lineTo(72,54); c.lineTo(-72,54); c.closePath(); }
+            else if (shape === 'dia') { c.moveTo(0,-78); c.lineTo(78,0); c.lineTo(0,78); c.lineTo(-78,0); c.closePath(); }
+            c.fill();
+          };
+          const cfg = {
+            oficial:   ['ellipse', 110, A, 'c', B, 'c', I],
+            rascunhos: ['rr',      110, I, 'rr', A, 'rr', B],
+            reflexoes: ['ellipse', 96,  I, 'c', B, 'hex', A],
+            triangulo: ['ellipse', 110, B, 'tr', I, 'tr', A],
+            losango:   ['sq',      110, B, 'sq', A, 'dia', I],
+            mista1:    ['ellipse', 110, A, 'rr', I, 'c', B],
+            mista2:    ['ellipse', 110, B, 'tr', A, 'rr', I],
+          }[key] || ['ellipse', 110, A, 'c', B, 'c', I];
+          if (small) { drawCore(cfg[5], cfg[6]); drawOrbit(cfg[0], cfg[2], cfg[1]); }
+          else { drawOrbit(cfg[0], cfg[2], cfg[1]); pts.forEach(q => drawPt(q[0], q[1], q[2], cfg[4], cfg[3])); drawCore(cfg[5], cfg[6]); }
+        } else {
+          const s = targetW / 76;
+          c.scale(s, s);
+          const rad = d => d * Math.PI / 180;
+          const dot = (x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); };
+          if (key === 'astrolabio') {
+            c.strokeStyle = L; c.lineWidth = 2; c.beginPath(); c.arc(0,0,28,0,Math.PI*2); c.stroke();
+            c.save(); c.setLineDash([4,3]); c.strokeStyle = B; c.beginPath(); c.arc(0,0,17,0,Math.PI*2); c.stroke(); c.restore();
+            dot(21,-15,4,A); dot(0,0,7,I);
+          } else if (key === 'orbitas') {
+            c.save(); c.translate(-7,2); c.rotate(rad(-22)); c.strokeStyle=A; c.lineWidth=2.4; c.beginPath(); c.ellipse(0,0,28,11,0,0,Math.PI*2); c.stroke(); c.restore();
+            c.save(); c.translate(7,-2); c.rotate(rad(22)); c.strokeStyle=B; c.lineWidth=2.2; c.beginPath(); c.ellipse(0,0,28,11,0,0,Math.PI*2); c.stroke(); c.restore();
+            dot(-10,2,6,I); dot(10,-2,6,I);
+          } else if (key === 'escala') {
+            c.save(); c.rotate(rad(-22)); c.strokeStyle=L; c.lineWidth=2; c.beginPath(); c.ellipse(0,0,34,15,0,rad(190),rad(340)); c.stroke();
+            c.strokeStyle=A; c.lineWidth=2.4; c.beginPath(); c.ellipse(-2,1,24,10,0,0,Math.PI*2); c.stroke(); c.restore();
+            c.strokeStyle=B; c.lineWidth=1.8; c.beginPath(); c.arc(-8,2,10,0,Math.PI*2); c.stroke(); dot(-8,2,5,I);
+          } else if (key === 'lente') {
+            c.save(); c.rotate(rad(-22)); c.strokeStyle=I; c.lineWidth=2.4; c.beginPath(); c.moveTo(-28,0); c.quadraticCurveTo(0,-24,28,0); c.quadraticCurveTo(0,24,-28,0); c.stroke(); c.restore();
+            dot(0,0,6,A);
+          } else if (key === 'constelacao') {
+            c.strokeStyle=L; c.lineWidth=2; c.beginPath(); [[-28,12],[-12,-10],[7,5],[26,-12],[32,8]].forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.stroke();
+            dot(-28,12,3.5,B); dot(-12,-10,5.5,I); dot(7,5,5,A); dot(26,-12,5,I);
+          } else if (key === 'convite') {
+            c.save(); c.rotate(rad(-22)); c.strokeStyle=I; c.lineWidth=2.8; c.lineCap='round'; c.beginPath(); c.ellipse(0,0,30,12,0,rad(25),rad(335)); c.stroke(); dot(28,5,4.5,A); c.restore();
+            dot(-2,0,7,I);
+          } else if (key === 'bussola') {
+            c.strokeStyle=B; c.lineWidth=1.8; c.beginPath(); c.arc(0,0,20,0,Math.PI*2); c.stroke();
+            c.save(); c.rotate(rad(-22)); c.fillStyle=A; c.beginPath(); c.moveTo(0,-26); c.lineTo(5,0); c.lineTo(-5,0); c.closePath(); c.fill();
+            c.strokeStyle=I; c.lineWidth=2; c.beginPath(); c.moveTo(0,-26); c.lineTo(6,0); c.lineTo(0,26); c.lineTo(-6,0); c.closePath(); c.stroke(); c.restore();
+          } else if (key === 'camadas') {
+            c.save(); c.rotate(rad(-22));
+            c.strokeStyle=B; c.lineWidth=2; c.beginPath(); c.arc(-15,0,13,0,Math.PI*2); c.stroke();
+            c.fillStyle=BG; c.strokeStyle=I; c.beginPath(); c.arc(0,0,13,0,Math.PI*2); c.fill(); c.stroke();
+            c.fillStyle=I; c.beginPath(); c.arc(15,0,13,0,Math.PI*2); c.fill();
+            dot(-28,-12,3.5,A); c.restore();
+          } else if (key === 'escuta') {
+            c.save(); c.rotate(rad(-22));
+            c.strokeStyle=B; c.lineWidth=2.2; c.beginPath(); c.arc(-10,0,15,rad(-55),rad(55)); c.stroke();
+            c.strokeStyle=I; c.lineWidth=2.4; c.beginPath(); c.arc(-4,0,24,rad(-55),rad(55)); c.stroke();
+            dot(24,-8,4,A); dot(-22,0,7,I); c.restore();
+          } else if (key === 'jornada') {
+            c.strokeStyle=I; c.lineWidth=2.5; c.beginPath(); c.moveTo(-32,14); c.bezierCurveTo(-16,14,-12,-14,0,-4); c.bezierCurveTo(12,6,18,-16,32,-12); c.stroke();
+            dot(0,-4,5,A); dot(32,-12,5.5,I);
+          } else if (key === 'dados') {
+            c.strokeStyle=L; c.lineWidth=1.8; c.beginPath(); c.moveTo(-26,20); c.lineTo(26,20); c.stroke();
+            c.fillStyle=B; c.fillRect(-20,6,8,14); c.fillStyle=I; c.fillRect(-8,-4,8,24); c.fillStyle=A; c.fillRect(4,-16,8,36); c.fillStyle=B; c.fillRect(16,0,8,20);
+          } else if (key === 'vinculo') {
+            c.save(); c.rotate(rad(-22));
+            c.strokeStyle=I; c.lineWidth=2.4; c.beginPath(); c.ellipse(0,0,27,13,0,rad(190),rad(350)); c.stroke();
+            c.strokeStyle=B; c.lineWidth=2.2; c.beginPath(); c.ellipse(0,0,27,13,0,rad(10),rad(170)); c.stroke(); c.restore();
+            dot(18,-14,4,A); dot(0,0,7,I);
+          } else if (key === 'sintetico') {
+            c.save(); c.rotate(rad(-22)); c.strokeStyle=B; c.lineWidth=2; c.beginPath(); c.ellipse(0,0,30,12,0,0,Math.PI*2); c.stroke(); c.restore();
+            c.strokeStyle=I; c.lineWidth=2; c.beginPath(); c.moveTo(0,-22); c.lineTo(22,0); c.lineTo(0,22); c.lineTo(-22,0); c.closePath(); c.stroke();
+            dot(22,0,4,A); dot(0,0,6,I);
+          } else if (key === 'amostra') {
+            c.save(); c.setLineDash([3,4]); c.strokeStyle=L; c.lineWidth=1.6; c.beginPath(); c.arc(0,0,24,0,Math.PI*2); c.stroke(); c.restore();
+            c.strokeStyle=I; c.lineWidth=2.2; c.beginPath(); c.arc(5,0,14,0,Math.PI*2); c.stroke(); dot(10,-2,4.5,A); dot(0,-5,3,B);
+          } else if (key === 'dialogo') {
+            c.save(); c.rotate(rad(-22));
+            c.strokeStyle=I; c.lineWidth=2.6; c.beginPath(); c.arc(-4,0,20,rad(115),rad(245)); c.stroke();
+            c.strokeStyle=B; c.lineWidth=2.6; c.beginPath(); c.arc(4,0,20,rad(-65),rad(65)); c.stroke(); c.restore();
+            dot(0,0,5.5,A);
+          } else if (key === 'caderno') {
+            c.save(); c.setLineDash([3,3]); c.strokeStyle=L; c.lineWidth=2; c.beginPath(); c.moveTo(-28,14); c.quadraticCurveTo(-4,18,14,-6); c.stroke(); c.restore();
+            dot(-12,12,3.5,B); dot(2,6,4.5,A);
+            c.save(); c.translate(18,-10); c.rotate(rad(24)); c.strokeStyle=I; c.lineWidth=2; c.beginPath(); c.moveTo(0,-14); c.lineTo(6,4); c.lineTo(0,10); c.lineTo(-6,4); c.closePath(); c.stroke(); c.restore();
+          }
+        }
+        c.restore();
+      }
+
+      function buildBrandMarkSvgGroup(markVal, cx, cy, targetW, p) {
+        if (!markVal || markVal === 'none') return '';
+        const [kindType, key] = markVal.split(':');
+        const I = p.ink, A = p.accent, B = p.obs, L = p.line, BG = p.bg;
+        if (kindType === 'var') {
+          const s = (targetW / 640).toFixed(4);
+          const small = targetW < 56;
+          const sw = small ? 9.5 : 6.5;
+          const pts = small ? [] : [[-210, -6, 17], [-164, -138, 27], [188, 132, 22]];
+          const c = (x, y, r, col) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+          const rr = (x, y, r, col) => { const sz = r * 1.85; return `<rect x="${(x-sz/2).toFixed(1)}" y="${(y-sz/2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" rx="${(sz*0.26).toFixed(1)}" fill="${col}"/>`; };
+          const sq = (x, y, r, col) => { const sz = r * 1.8; return `<rect x="${(x-sz/2).toFixed(1)}" y="${(y-sz/2).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" fill="${col}"/>`; };
+          const tr = (x, y, r, col) => `<polygon points="${x},${(y-r*1.15).toFixed(1)} ${(x+r*1.05).toFixed(1)},${(y+r*0.85).toFixed(1)} ${(x-r*1.05).toFixed(1)},${(y+r*0.85).toFixed(1)}" fill="${col}"/>`;
+          let orbit = '', dots = '', core = '';
+          if (key === 'oficial') { orbit = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${A}" stroke-width="${sw}"/>`; dots = pts.map(q=>c(q[0],q[1],q[2],B)).join(''); core = `<circle cx="0" cy="0" r="72" fill="${I}"/>`; }
+          else if (key === 'rascunhos') { orbit = `<rect x="-295" y="-108" width="590" height="216" rx="76" transform="rotate(-22)" fill="none" stroke="${I}" stroke-width="${sw}"/>`; dots = pts.map(q=>rr(q[0],q[1],q[2],A)).join(''); core = `<rect x="-66" y="-66" width="132" height="132" rx="30" fill="${B}"/>`; }
+          else if (key === 'reflexoes') { orbit = `<ellipse cx="0" cy="0" rx="300" ry="96" transform="rotate(-22)" fill="none" stroke="${I}" stroke-width="${sw}"/>`; dots = pts.map(q=>c(q[0],q[1],q[2],B)).join(''); core = `<polygon points="0,-76 66,-38 66,38 0,76 -66,38 -66,-38" fill="${A}"/>`; }
+          else if (key === 'triangulo') { orbit = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="${sw}"/>`; dots = pts.map(q=>tr(q[0],q[1],q[2],I)).join(''); core = `<polygon points="0,-78 72,54 -72,54" fill="${A}"/>`; }
+          else if (key === 'losango') { orbit = `<rect x="-295" y="-106" width="590" height="212" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="${sw}"/>`; dots = pts.map(q=>sq(q[0],q[1],q[2],A)).join(''); core = `<polygon points="0,-78 78,0 0,78 -78,0" fill="${I}"/>`; }
+          else if (key === 'mista1') { orbit = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${A}" stroke-width="${sw}"/>`; dots = pts.map(q=>rr(q[0],q[1],q[2],I)).join(''); core = `<circle cx="0" cy="0" r="72" fill="${B}"/>`; }
+          else { orbit = `<ellipse cx="0" cy="0" rx="300" ry="110" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="${sw}"/>`; dots = pts.map(q=>tr(q[0],q[1],q[2],A)).join(''); core = `<rect x="-66" y="-66" width="132" height="132" rx="30" fill="${I}"/>`; }
+          return `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s})">${small ? (core + orbit) : (orbit + dots + core)}</g>`;
+        } else {
+          const s = (targetW / 76).toFixed(4);
+          const m = {
+            astrolabio: `<circle cx="0" cy="0" r="28" fill="none" stroke="${L}" stroke-width="2"/><circle cx="0" cy="0" r="17" fill="none" stroke="${B}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="21" cy="-15" r="4" fill="${A}"/><circle cx="0" cy="0" r="7" fill="${I}"/>`,
+            orbitas: `<ellipse cx="-7" cy="2" rx="28" ry="11" transform="rotate(-22 -7 2)" fill="none" stroke="${A}" stroke-width="2.4"/><ellipse cx="7" cy="-2" rx="28" ry="11" transform="rotate(22 7 -2)" fill="none" stroke="${B}" stroke-width="2.2"/><circle cx="-10" cy="2" r="6" fill="${I}"/><circle cx="10" cy="-2" r="6" fill="${I}"/>`,
+            escala: `<path d="M -30 12 A 34 15 -22 1 1 28 -16" fill="none" stroke="${L}" stroke-width="2"/><ellipse cx="-2" cy="1" rx="24" ry="10" transform="rotate(-22)" fill="none" stroke="${A}" stroke-width="2.4"/><circle cx="-8" cy="2" r="10" fill="none" stroke="${B}" stroke-width="1.8"/><circle cx="-8" cy="2" r="5" fill="${I}"/>`,
+            lente: `<g transform="rotate(-22)"><path d="M -28 0 Q 0 -24 28 0 Q 0 24 -28 0 Z" fill="none" stroke="${I}" stroke-width="2.4"/><circle cx="0" cy="0" r="6" fill="${A}"/></g>`,
+            constelacao: `<polyline points="-28,12 -12,-10 7,5 26,-12 32,8" fill="none" stroke="${L}" stroke-width="2"/><circle cx="-28" cy="12" r="3.5" fill="${B}"/><circle cx="-12" cy="-10" r="5.5" fill="${I}"/><circle cx="7" cy="5" r="5" fill="${A}"/><circle cx="26" cy="-12" r="5" fill="${I}"/>`,
+            convite: `<g transform="rotate(-22)"><path d="M 22 -8 A 30 12 0 1 0 24 8" fill="none" stroke="${I}" stroke-width="2.8" stroke-linecap="round"/><circle cx="28" cy="5" r="4.5" fill="${A}"/></g><circle cx="-2" cy="0" r="7" fill="${I}"/>`,
+            bussola: `<circle cx="0" cy="0" r="20" fill="none" stroke="${B}" stroke-width="1.8"/><g transform="rotate(-22)"><polygon points="0,-26 5,0 -5,0" fill="${A}"/><polygon points="0,-26 6,0 0,26 -6,0" fill="none" stroke="${I}" stroke-width="2"/></g>`,
+            camadas: `<g transform="rotate(-22)"><circle cx="-15" cy="0" r="13" fill="none" stroke="${B}" stroke-width="2"/><circle cx="0" cy="0" r="13" fill="${BG}" stroke="${I}" stroke-width="2"/><circle cx="15" cy="0" r="13" fill="${I}"/><circle cx="-28" cy="-12" r="3.5" fill="${A}"/></g>`,
+            escuta: `<g transform="rotate(-22)"><path d="M -8 -12 A 15 15 0 0 1 -8 12" fill="none" stroke="${B}" stroke-width="2.2"/><path d="M 4 -20 A 24 24 0 0 1 4 20" fill="none" stroke="${I}" stroke-width="2.4"/><circle cx="24" cy="-8" r="4" fill="${A}"/><circle cx="-22" cy="0" r="7" fill="${I}"/></g>`,
+            jornada: `<path d="M -32 14 C -16 14, -12 -14, 0 -4 C 12 6, 18 -16, 32 -12" fill="none" stroke="${I}" stroke-width="2.5"/><circle cx="0" cy="-4" r="5" fill="${A}"/><circle cx="32" cy="-12" r="5.5" fill="${I}"/>`,
+            dados: `<line x1="-26" y1="20" x2="26" y2="20" stroke="${L}" stroke-width="1.8"/><rect x="-20" y="6" width="8" height="14" fill="${B}"/><rect x="-8" y="-4" width="8" height="24" fill="${I}"/><rect x="4" y="-16" width="8" height="36" fill="${A}"/><rect x="16" y="0" width="8" height="20" fill="${B}"/>`,
+            vinculo: `<g transform="rotate(-22)"><path d="M -26 -3 A 27 13 0 0 1 25 -5" fill="none" stroke="${I}" stroke-width="2.4"/><path d="M 26 3 A 27 13 0 0 1 -25 5" fill="none" stroke="${B}" stroke-width="2.2"/></g><circle cx="18" cy="-14" r="4" fill="${A}"/><circle cx="0" cy="0" r="7" fill="${I}"/>`,
+            sintetico: `<ellipse cx="0" cy="0" rx="30" ry="12" transform="rotate(-22)" fill="none" stroke="${B}" stroke-width="2"/><polygon points="0,-22 22,0 0,22 -22,0" fill="none" stroke="${I}" stroke-width="2"/><circle cx="22" cy="0" r="4" fill="${A}"/><circle cx="0" cy="0" r="6" fill="${I}"/>`,
+            amostra: `<circle cx="0" cy="0" r="24" fill="none" stroke="${L}" stroke-width="1.6" stroke-dasharray="3 4"/><circle cx="5" cy="0" r="14" fill="none" stroke="${I}" stroke-width="2.2"/><circle cx="10" cy="-2" r="4.5" fill="${A}"/><circle cx="0" cy="-5" r="3" fill="${B}"/>`,
+            dialogo: `<g transform="rotate(-22)"><path d="M -14 -18 A 20 20 0 0 0 -14 18" fill="none" stroke="${I}" stroke-width="2.6"/><path d="M 14 -18 A 20 20 0 0 1 14 18" fill="none" stroke="${B}" stroke-width="2.6"/><circle cx="0" cy="0" r="5.5" fill="${A}"/></g>`,
+            caderno: `<path d="M -28 14 Q -4 18 14 -6" fill="none" stroke="${L}" stroke-width="2" stroke-dasharray="3 3"/><circle cx="-12" cy="12" r="3.5" fill="${B}"/><circle cx="2" cy="6" r="4.5" fill="${A}"/><g transform="translate(18,-10) rotate(24)"><polygon points="0,-14 6,4 0,10 -6,4" fill="none" stroke="${I}" stroke-width="2"/></g>`,
+          };
+          return `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${s})">${m[key] || ''}</g>`;
+        }
+      }
+
+
+      populateMarkSelect(document.getElementById('markSel'));
+      document.getElementById('markSel').value = 'sign:dados';
+
       function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+        toastEl.textContent = msg; toastEl.classList.add('show');
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
       }
 
       function getGridPattern(mode) {
         if (gridCache[mode]) return gridCache[mode];
-        const tile = document.createElement('canvas');
-        tile.width = 24; tile.height = 24;
-        const tctx = tile.getContext('2d');
-        tctx.fillStyle = PAL[mode].grid;
+        const tile = document.createElement('canvas'); tile.width = 24; tile.height = 24;
+        const tctx = tile.getContext('2d'); tctx.fillStyle = PAL[mode].grid;
         tctx.beginPath(); tctx.arc(12, 12, 1.3, 0, Math.PI * 2); tctx.fill();
         gridCache[mode] = ctx.createPattern(tile, 'repeat');
         return gridCache[mode];
       }
 
-      function escXml(s) {
-        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-      }
-
-      function formatVal(v) {
-        const n = Math.round(v * 100) / 100;
-        return String(n).replace('.', ',');
-      }
+      function escXml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+      function formatVal(v) { const n = Math.round(v * 100) / 100; return String(n).replace('.', ','); }
 
       function parseRows() {
-        return document.getElementById('dataIn').value.split(/\r?\n/)
-          .map(l => l.trim()).filter(Boolean).slice(0, 4)
+        let rows = document.getElementById('dataIn').value.split(/\r?\n/)
+          .map(l => l.trim()).filter(Boolean).slice(0, 6)
           .map(l => {
             const sep = l.includes(';') ? ';' : (l.includes('\t') ? '\t' : (l.includes('|') ? '|' : null));
             const parts = sep ? l.split(sep) : [l, '0'];
@@ -215,6 +471,10 @@ Fóruns e publicações independentes ; 12</textarea>
             const val = Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
             return { label, val };
           });
+        const sort = document.getElementById('sortSel').value;
+        if (sort === 'desc') rows = [...rows].sort((a, b) => b.val - a.val);
+        else if (sort === 'asc') rows = [...rows].sort((a, b) => a.val - b.val);
+        return rows;
       }
 
       function wrapLines(c, text, maxW) {
@@ -241,18 +501,31 @@ Fóruns e publicações independentes ; 12</textarea>
         const pad = W >= 1600 ? 96 : 64;
         const innerW = W - pad * 2;
         const sc = Math.min(W, H) / 1080;
+        const rows = parseRows();
+        const total = Math.max(1, rows.reduce((a, b) => a + b.val, 0));
         return {
-          W, H, ratio, p, pad, innerW, sc,
+          W, H, ratio, p, pad, innerW, sc, rows, total,
           grid: document.getElementById('gridChk').checked,
+          showPct: document.getElementById('pctChk').checked,
+          mark: document.getElementById('markSel').value,
+          markPos: document.getElementById('markPosSel').value,
+          markSize: Number(document.getElementById('markSizeIn').value) * sc,
+          titleScale: Number(document.getElementById('titleScaleIn').value) / 100,
           stamp: document.getElementById('stampIn').value.trim().toUpperCase(),
           title: document.getElementById('titleIn').value.trim(),
           sub: document.getElementById('subIn').value.trim(),
           unit: document.getElementById('unitIn').value.trim(),
           source: document.getElementById('sourceIn').value.trim().toUpperCase(),
-          rows: parseRows(),
-          seriesCols: [p.accent, p.obs, p.ink, p.green],
-          valCols: [p.valAccent, p.obs, p.ink, p.green],
+          seriesCols: [p.accent, p.obs, p.ink, p.green, p.sec, p.muted],
+          valCols: [p.valAccent, p.obs, p.ink, p.green, p.sec, p.muted],
         };
+      }
+
+      function valLabel(m, v) {
+        const base = formatVal(v) + m.unit;
+        if (!m.showPct) return base;
+        const pct = Math.round((v / m.total) * 1000) / 10;
+        return base + ' (' + formatVal(pct) + '%)';
       }
 
       function draw() {
@@ -261,78 +534,164 @@ Fóruns e publicações independentes ; 12</textarea>
         const { W, H, ratio, p, pad, innerW, sc, rows, seriesCols, valCols } = m;
         canvas.width = W; canvas.height = H;
         document.getElementById('fmtBadge').textContent = W + ' × ' + H + ' · ' + ratio;
+        document.getElementById('markSizeVal').textContent = document.getElementById('markSizeIn').value;
 
         ctx.fillStyle = p.bg; ctx.fillRect(0, 0, W, H);
-        if (m.grid) {
-          ctx.fillStyle = getGridPattern(st.mode);
-          ctx.fillRect(0, 0, W, H);
-        }
+        if (m.grid) { ctx.fillStyle = getGridPattern(st.mode); ctx.fillRect(0, 0, W, H); }
 
         ctx.font = '500 ' + Math.round(20 * sc) + 'px "IBM Plex Mono", monospace';
         ctx.fillStyle = p.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
         if (m.stamp) ctx.fillText(clipText(ctx, m.stamp, innerW * 0.62), pad, pad);
         ctx.textAlign = 'right'; ctx.fillText('MULTIVERSOCIAL.BLOG', W - pad, pad);
 
-        let y = pad + Math.round(78 * sc);
-        const tFs = Math.round((H < 700 ? 48 : 60) * sc);
-        ctx.font = '400 ' + tFs + 'px "Newsreader", Georgia, serif';
-        ctx.fillStyle = p.ink; ctx.textAlign = 'left';
-        wrapLines(ctx, m.title, innerW).slice(0, 3).forEach(ln => { ctx.fillText(ln, pad, y); y += Math.round(tFs * 1.15); });
-        if (m.sub) {
-          y += Math.round(8 * sc);
-          const sFs = Math.round((H < 700 ? 22 : 26) * sc);
-          ctx.font = '400 ' + sFs + 'px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
-          wrapLines(ctx, m.sub, innerW).slice(0, 2).forEach(ln => { ctx.fillText(ln, pad, y); y += Math.round(sFs * 1.45); });
+        let y = pad + Math.round(74 * sc);
+        if (m.mark !== 'none' && m.markPos === 'above-title') {
+          drawBrandMarkCanvas(ctx, m.mark, pad + m.markSize * 0.45, y + m.markSize * 0.28, m.markSize, p);
+          y += Math.round(m.markSize * 0.72 + 12 * sc);
+        } else if (m.mark !== 'none' && m.markPos === 'top-right') {
+          drawBrandMarkCanvas(ctx, m.mark, W - pad - m.markSize * 0.48, y + m.markSize * 0.3, m.markSize, p);
         }
 
-        y += Math.round(40 * sc);
+        const titleMaxW = (m.mark !== 'none' && m.markPos === 'top-right') ? (innerW - m.markSize - 24 * sc) : innerW;
+        const tFs = Math.round((H < 700 ? 46 : 58) * sc * m.titleScale);
+        ctx.font = '400 ' + tFs + 'px "Newsreader", Georgia, serif';
+        ctx.fillStyle = p.ink; ctx.textAlign = 'left';
+        wrapLines(ctx, m.title, titleMaxW).slice(0, 3).forEach(ln => { ctx.fillText(ln, pad, y); y += Math.round(tFs * 1.15); });
+        if (m.sub) {
+          y += Math.round(8 * sc);
+          const sFs = Math.round((H < 700 ? 21 : 25) * sc);
+          ctx.font = '400 ' + sFs + 'px "Archivo", sans-serif'; ctx.fillStyle = p.sec;
+          wrapLines(ctx, m.sub, titleMaxW).slice(0, 2).forEach(ln => { ctx.fillText(ln, pad, y); y += Math.round(sFs * 1.45); });
+        }
+
+        y += Math.round(34 * sc);
+        const footerH = Math.round(78 * sc);
+        const chartH = Math.max(160 * sc, (H - pad - footerH) - y);
         const maxVal = Math.max(1, ...rows.map(r => r.val));
-        const totalVal = Math.max(1, rows.reduce((a, b) => a + b.val, 0));
 
         if (!rows.length) {
           ctx.font = '400 ' + Math.round(22 * sc) + 'px "IBM Plex Mono", monospace';
           ctx.fillStyle = p.muted; ctx.fillText('ADICIONE LINHAS NO FORMATO RÓTULO ; VALOR', pad, y);
         } else if (st.ctype === 'barras') {
-          const barH = Math.round(22 * sc);
-          const gap = Math.round((H < 700 ? 38 : 58) * sc);
+          const n = rows.length;
+          const step = Math.min(Math.round(118 * sc), chartH / Math.max(1, n));
+          const lFs = Math.round(Math.min(23 * sc, step * 0.34));
+          const vFs = Math.round(Math.min(24 * sc, step * 0.36));
+          const barH = Math.round(Math.min(22 * sc, Math.max(8, step * 0.25)));
           rows.forEach((r, i) => {
-            const vTxt = formatVal(r.val) + m.unit;
-            ctx.font = '500 ' + Math.round(26 * sc) + 'px "IBM Plex Mono", monospace';
+            const vTxt = valLabel(m, r.val);
+            ctx.font = '500 ' + vFs + 'px "IBM Plex Mono", monospace';
             const vW = ctx.measureText(vTxt).width;
-            ctx.fillStyle = valCols[i % 4]; ctx.textAlign = 'right';
-            ctx.fillText(vTxt, W - pad, y);
-
-            const lFs = Math.round(24 * sc);
+            ctx.fillStyle = valCols[i % 6]; ctx.textAlign = 'right'; ctx.fillText(vTxt, W - pad, y);
             ctx.font = '400 ' + lFs + 'px "Archivo", sans-serif'; ctx.fillStyle = p.ink; ctx.textAlign = 'left';
             ctx.fillText(clipText(ctx, r.label, innerW - vW - 24), pad, y);
-
-            const by = y + Math.round(lFs + 12 * sc);
+            const by = y + Math.round(lFs + Math.max(5, 8 * sc));
             ctx.fillStyle = p.surface; ctx.fillRect(pad, by, innerW, barH);
             ctx.strokeStyle = p.line; ctx.lineWidth = 1; ctx.strokeRect(pad, by, innerW, barH);
-            ctx.fillStyle = seriesCols[i % 4]; ctx.fillRect(pad, by, innerW * (r.val / maxVal), barH);
-            y = by + barH + gap;
+            ctx.fillStyle = seriesCols[i % 6]; ctx.fillRect(pad, by, innerW * (r.val / maxVal), barH);
+            y += step;
           });
-        } else {
-          const barH = Math.round(48 * sc);
+        } else if (st.ctype === 'colunas') {
+          const n = rows.length;
+          const baseLineY = y + chartH - Math.round(54 * sc);
+          const availH = Math.max(80 * sc, baseLineY - y - Math.round(40 * sc));
+          const colSlot = innerW / n;
+          const colW = Math.min(Math.round(92 * sc), colSlot * 0.56);
+          ctx.strokeStyle = p.line; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(pad, baseLineY); ctx.lineTo(W - pad, baseLineY); ctx.stroke();
+          rows.forEach((r, i) => {
+            const cx = pad + colSlot * i + colSlot / 2;
+            const ch = Math.max(4, availH * (r.val / maxVal));
+            const topY = baseLineY - ch;
+            ctx.fillStyle = seriesCols[i % 6]; ctx.fillRect(cx - colW / 2, topY, colW, ch);
+            ctx.font = '500 ' + Math.round(21 * sc) + 'px "IBM Plex Mono", monospace';
+            ctx.fillStyle = valCols[i % 6]; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+            ctx.fillText(valLabel(m, r.val), cx, topY - Math.round(8 * sc));
+            ctx.font = '400 ' + Math.round(18 * sc) + 'px "Archivo", sans-serif';
+            ctx.fillStyle = p.ink; ctx.textBaseline = 'top';
+            ctx.fillText(clipText(ctx, r.label, colSlot - 12), cx, baseLineY + Math.round(12 * sc));
+          });
+          ctx.textBaseline = 'top';
+        } else if (st.ctype === 'linha') {
+          const n = rows.length;
+          const baseLineY = y + chartH - Math.round(54 * sc);
+          const topLimit = y + Math.round(36 * sc);
+          const availH = Math.max(80 * sc, baseLineY - topLimit);
+          ctx.strokeStyle = p.line; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(pad, baseLineY); ctx.lineTo(W - pad, baseLineY); ctx.stroke();
+          const pts = rows.map((r, i) => {
+            const px = n === 1 ? W / 2 : pad + 36 * sc + ((innerW - 72 * sc) * i) / (n - 1);
+            const py = baseLineY - availH * (r.val / maxVal);
+            return { x: px, y: py, r };
+          });
+          if (pts.length > 1) {
+            ctx.save();
+            ctx.beginPath(); ctx.moveTo(pts[0].x, baseLineY);
+            pts.forEach(pt => ctx.lineTo(pt.x, pt.y));
+            ctx.lineTo(pts[pts.length - 1].x, baseLineY); ctx.closePath();
+            ctx.fillStyle = p.obs; ctx.globalAlpha = 0.12; ctx.fill(); ctx.restore();
+            ctx.strokeStyle = p.accent; ctx.lineWidth = Math.max(3, 4 * sc);
+            ctx.beginPath(); pts.forEach((pt, i) => i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y)); ctx.stroke();
+          }
+          pts.forEach((pt, i) => {
+            ctx.fillStyle = p.bg; ctx.beginPath(); ctx.arc(pt.x, pt.y, 9 * sc, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = i === pts.length - 1 ? p.accent : p.ink;
+            ctx.beginPath(); ctx.arc(pt.x, pt.y, 6 * sc, 0, Math.PI * 2); ctx.fill();
+            ctx.font = '500 ' + Math.round(21 * sc) + 'px "IBM Plex Mono", monospace';
+            ctx.fillStyle = valCols[0]; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+            ctx.fillText(valLabel(m, pt.r.val), pt.x, pt.y - 14 * sc);
+            ctx.font = '400 ' + Math.round(18 * sc) + 'px "Archivo", sans-serif';
+            ctx.fillStyle = p.ink; ctx.textBaseline = 'top';
+            ctx.fillText(clipText(ctx, pt.r.label, innerW / Math.max(2, n) - 8), pt.x, baseLineY + 12 * sc);
+          });
+          ctx.textBaseline = 'top';
+        } else if (st.ctype === 'empilhada') {
+          const barH = Math.round(52 * sc);
           let cx = pad;
           rows.forEach((r, i) => {
-            const wSeg = innerW * (r.val / totalVal);
-            ctx.fillStyle = seriesCols[i % 4]; ctx.fillRect(cx, y, wSeg, barH);
+            const wSeg = innerW * (r.val / m.total);
+            ctx.fillStyle = seriesCols[i % 6]; ctx.fillRect(cx, y, wSeg, barH);
             cx += wSeg;
           });
-          y += barH + Math.round(36 * sc);
+          y += barH + Math.round(34 * sc);
           rows.forEach((r, i) => {
-            const vTxt = formatVal(r.val) + m.unit;
-            ctx.font = '500 ' + Math.round(24 * sc) + 'px "IBM Plex Mono", monospace';
+            const vTxt = valLabel(m, r.val);
+            ctx.font = '500 ' + Math.round(23 * sc) + 'px "IBM Plex Mono", monospace';
             const vW = ctx.measureText(vTxt).width;
-            ctx.fillStyle = valCols[i % 4]; ctx.textAlign = 'right';
-            ctx.fillText(vTxt, W - pad, y);
-
-            ctx.fillStyle = seriesCols[i % 4]; ctx.fillRect(pad, y + 4, Math.round(14 * sc), Math.round(14 * sc));
-            ctx.font = '400 ' + Math.round(23 * sc) + 'px "Archivo", sans-serif'; ctx.fillStyle = p.ink; ctx.textAlign = 'left';
+            ctx.fillStyle = valCols[i % 6]; ctx.textAlign = 'right'; ctx.fillText(vTxt, W - pad, y);
+            ctx.fillStyle = seriesCols[i % 6]; ctx.fillRect(pad, y + 4, Math.round(14 * sc), Math.round(14 * sc));
+            ctx.font = '400 ' + Math.round(22 * sc) + 'px "Archivo", sans-serif'; ctx.fillStyle = p.ink; ctx.textAlign = 'left';
             ctx.fillText(clipText(ctx, r.label, innerW - vW - Math.round(48 * sc)), pad + Math.round(26 * sc), y);
-            y += Math.round(40 * sc);
+            y += Math.round(42 * sc);
           });
+        } else if (st.ctype === 'kpi') {
+          const hero = rows[0];
+          const kFs = Math.round((H < 700 ? 116 : 152) * sc);
+          ctx.font = '400 ' + kFs + 'px "Newsreader", Georgia, serif';
+          ctx.fillStyle = p.accent; ctx.textAlign = 'left';
+          ctx.fillText(formatVal(hero.val) + m.unit, pad, y);
+          y += Math.round(kFs * 1.05);
+          ctx.font = '400 ' + Math.round(28 * sc) + 'px "Archivo", sans-serif';
+          ctx.fillStyle = p.ink;
+          wrapLines(ctx, hero.label, innerW).slice(0, 2).forEach(ln => { ctx.fillText(ln, pad, y); y += Math.round(38 * sc); });
+          if (rows.length > 1) {
+            y += Math.round(22 * sc);
+            ctx.strokeStyle = p.line; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke();
+            y += Math.round(20 * sc);
+            const subCols = rows.slice(1, 4);
+            const cw = innerW / subCols.length;
+            subCols.forEach((sr, idx) => {
+              const sx = pad + cw * idx;
+              ctx.font = '500 ' + Math.round(30 * sc) + 'px "IBM Plex Mono", monospace';
+              ctx.fillStyle = p.obs; ctx.fillText(formatVal(sr.val) + m.unit, sx, y);
+              ctx.font = '400 ' + Math.round(20 * sc) + 'px "Archivo", sans-serif';
+              ctx.fillStyle = p.sec; ctx.fillText(clipText(ctx, sr.label, cw - 16), sx, y + Math.round(38 * sc));
+            });
+          }
+        }
+
+        if (m.mark !== 'none' && m.markPos === 'bottom-right') {
+          drawBrandMarkCanvas(ctx, m.mark, W - pad - m.markSize * 0.48, H - pad - Math.round(68 * sc) - m.markSize * 0.25, m.markSize, p);
         }
 
         const fy = H - pad;
@@ -357,64 +716,113 @@ Fóruns e publicações independentes ; 12</textarea>
         if (m.stamp) parts.push(`<text x="${pad}" y="${pad + topFs}" font-family="IBM Plex Mono, monospace" font-size="${topFs}" font-weight="500" fill="${p.muted}">${escXml(m.stamp)}</text>`);
         parts.push(`<text x="${W - pad}" y="${pad + topFs}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="${topFs}" font-weight="500" fill="${p.muted}">MULTIVERSOCIAL.BLOG</text>`);
 
-        let y = pad + Math.round(78 * sc);
-        const tFs = Math.round((H < 700 ? 48 : 60) * sc);
+        let y = pad + Math.round(74 * sc);
+        if (m.mark !== 'none' && m.markPos === 'above-title') {
+          parts.push(buildBrandMarkSvgGroup(m.mark, pad + m.markSize * 0.45, y + m.markSize * 0.28, m.markSize, p));
+          y += Math.round(m.markSize * 0.72 + 12 * sc);
+        } else if (m.mark !== 'none' && m.markPos === 'top-right') {
+          parts.push(buildBrandMarkSvgGroup(m.mark, W - pad - m.markSize * 0.48, y + m.markSize * 0.3, m.markSize, p));
+        }
+
+        const titleMaxW = (m.mark !== 'none' && m.markPos === 'top-right') ? (innerW - m.markSize - 24 * sc) : innerW;
+        const tFs = Math.round((H < 700 ? 46 : 58) * sc * m.titleScale);
         ctx.font = '400 ' + tFs + 'px "Newsreader", Georgia, serif';
-        wrapLines(ctx, m.title, innerW).slice(0, 3).forEach(ln => {
+        wrapLines(ctx, m.title, titleMaxW).slice(0, 3).forEach(ln => {
           parts.push(`<text x="${pad}" y="${y + Math.round(tFs * 0.85)}" font-family="Newsreader, Georgia, serif" font-size="${tFs}" fill="${p.ink}">${escXml(ln)}</text>`);
           y += Math.round(tFs * 1.15);
         });
         if (m.sub) {
           y += Math.round(8 * sc);
-          const sFs = Math.round((H < 700 ? 22 : 26) * sc);
+          const sFs = Math.round((H < 700 ? 21 : 25) * sc);
           ctx.font = '400 ' + sFs + 'px "Archivo", sans-serif';
-          wrapLines(ctx, m.sub, innerW).slice(0, 2).forEach(ln => {
+          wrapLines(ctx, m.sub, titleMaxW).slice(0, 2).forEach(ln => {
             parts.push(`<text x="${pad}" y="${y + Math.round(sFs * 0.85)}" font-family="Archivo, sans-serif" font-size="${sFs}" fill="${p.sec}">${escXml(ln)}</text>`);
             y += Math.round(sFs * 1.45);
           });
         }
 
-        y += Math.round(40 * sc);
+        y += Math.round(34 * sc);
+        const footerH = Math.round(78 * sc);
+        const chartH = Math.max(160 * sc, (H - pad - footerH) - y);
         const maxVal = Math.max(1, ...rows.map(r => r.val));
-        const totalVal = Math.max(1, rows.reduce((a, b) => a + b.val, 0));
 
-        if (st.ctype === 'barras') {
-          const barH = Math.round(22 * sc);
-          const gap = Math.round((H < 700 ? 38 : 58) * sc);
+        if (rows.length && st.ctype === 'barras') {
+          const step = Math.min(Math.round(118 * sc), chartH / rows.length);
+          const barH = Math.round(Math.min(24 * sc, step * 0.28));
           rows.forEach((r, i) => {
-            const lFs = Math.round(24 * sc);
-            const vFs = Math.round(26 * sc);
-            const vTxt = formatVal(r.val) + m.unit;
+            const lFs = Math.round(23 * sc), vFs = Math.round(24 * sc);
             parts.push(`<text x="${pad}" y="${y + Math.round(lFs * 0.85)}" font-family="Archivo, sans-serif" font-size="${lFs}" fill="${p.ink}">${escXml(r.label)}</text>`);
-            parts.push(`<text x="${W - pad}" y="${y + Math.round(vFs * 0.85)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="${vFs}" font-weight="500" fill="${valCols[i % 4]}">${escXml(vTxt)}</text>`);
-            const by = y + Math.round(lFs + 12 * sc);
-            const bw = (innerW * (r.val / maxVal)).toFixed(1);
+            parts.push(`<text x="${W - pad}" y="${y + Math.round(vFs * 0.85)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="${vFs}" font-weight="500" fill="${valCols[i % 6]}">${escXml(valLabel(m, r.val))}</text>`);
+            const by = y + Math.round(lFs + 10 * sc);
             parts.push(`<rect x="${pad}" y="${by}" width="${innerW}" height="${barH}" fill="${p.surface}" stroke="${p.line}" stroke-width="1"/>`);
-            parts.push(`<rect x="${pad}" y="${by}" width="${bw}" height="${barH}" fill="${seriesCols[i % 4]}"/>`);
-            y = by + barH + gap;
+            parts.push(`<rect x="${pad}" y="${by}" width="${(innerW * (r.val / maxVal)).toFixed(1)}" height="${barH}" fill="${seriesCols[i % 6]}"/>`);
+            y += step;
           });
-        } else {
-          const barH = Math.round(48 * sc);
-          let cx = pad;
+        } else if (rows.length && st.ctype === 'colunas') {
+          const baseLineY = y + chartH - Math.round(54 * sc);
+          const availH = Math.max(80 * sc, baseLineY - y - Math.round(40 * sc));
+          const colSlot = innerW / rows.length, colW = Math.min(Math.round(92 * sc), colSlot * 0.56);
+          parts.push(`<line x1="${pad}" y1="${baseLineY}" x2="${W - pad}" y2="${baseLineY}" stroke="${p.line}" stroke-width="1.5"/>`);
           rows.forEach((r, i) => {
-            const wSeg = innerW * (r.val / totalVal);
-            parts.push(`<rect x="${cx.toFixed(1)}" y="${y}" width="${wSeg.toFixed(1)}" height="${barH}" fill="${seriesCols[i % 4]}"/>`);
-            cx += wSeg;
+            const cx = pad + colSlot * i + colSlot / 2, ch = Math.max(4, availH * (r.val / maxVal)), topY = baseLineY - ch;
+            parts.push(`<rect x="${(cx - colW / 2).toFixed(1)}" y="${topY.toFixed(1)}" width="${colW.toFixed(1)}" height="${ch.toFixed(1)}" fill="${seriesCols[i % 6]}"/>`);
+            parts.push(`<text x="${cx.toFixed(1)}" y="${(topY - 8 * sc).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="${Math.round(21 * sc)}" font-weight="500" fill="${valCols[i % 6]}">${escXml(valLabel(m, r.val))}</text>`);
+            parts.push(`<text x="${cx.toFixed(1)}" y="${(baseLineY + 28 * sc).toFixed(1)}" text-anchor="middle" font-family="Archivo, sans-serif" font-size="${Math.round(18 * sc)}" fill="${p.ink}">${escXml(r.label)}</text>`);
           });
-          y += barH + Math.round(36 * sc);
+        } else if (rows.length && st.ctype === 'linha') {
+          const n = rows.length, baseLineY = y + chartH - Math.round(54 * sc), availH = Math.max(80 * sc, baseLineY - (y + 36 * sc));
+          parts.push(`<line x1="${pad}" y1="${baseLineY}" x2="${W - pad}" y2="${baseLineY}" stroke="${p.line}" stroke-width="1.5"/>`);
+          const pts = rows.map((r, i) => ({ x: n === 1 ? W / 2 : pad + 36 * sc + ((innerW - 72 * sc) * i) / (n - 1), y: baseLineY - availH * (r.val / maxVal), r }));
+          if (pts.length > 1) {
+            const polyPts = `${pts[0].x.toFixed(1)},${baseLineY} ` + pts.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ') + ` ${pts[pts.length-1].x.toFixed(1)},${baseLineY}`;
+            parts.push(`<polygon points="${polyPts}" fill="${p.obs}" opacity="0.12"/>`);
+            parts.push(`<polyline points="${pts.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ')}" fill="none" stroke="${p.accent}" stroke-width="${Math.max(3, 4 * sc).toFixed(1)}"/>`);
+          }
+          pts.forEach((pt, i) => {
+            parts.push(`<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${(9 * sc).toFixed(1)}" fill="${p.bg}"/>`);
+            parts.push(`<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${(6 * sc).toFixed(1)}" fill="${i === pts.length - 1 ? p.accent : p.ink}"/>`);
+            parts.push(`<text x="${pt.x.toFixed(1)}" y="${(pt.y - 14 * sc).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="${Math.round(21 * sc)}" font-weight="500" fill="${valCols[0]}">${escXml(valLabel(m, pt.r.val))}</text>`);
+            parts.push(`<text x="${pt.x.toFixed(1)}" y="${(baseLineY + 28 * sc).toFixed(1)}" text-anchor="middle" font-family="Archivo, sans-serif" font-size="${Math.round(18 * sc)}" fill="${p.ink}">${escXml(pt.r.label)}</text>`);
+          });
+        } else if (rows.length && st.ctype === 'empilhada') {
+          const barH = Math.round(52 * sc); let cx = pad;
+          rows.forEach((r, i) => { const wSeg = innerW * (r.val / m.total); parts.push(`<rect x="${cx.toFixed(1)}" y="${y}" width="${wSeg.toFixed(1)}" height="${barH}" fill="${seriesCols[i % 6]}"/>`); cx += wSeg; });
+          y += barH + Math.round(34 * sc);
           rows.forEach((r, i) => {
-            const lFs = Math.round(23 * sc);
-            const vFs = Math.round(24 * sc);
-            const sq = Math.round(14 * sc);
-            parts.push(`<rect x="${pad}" y="${y + 4}" width="${sq}" height="${sq}" fill="${seriesCols[i % 4]}"/>`);
+            const lFs = Math.round(22 * sc), vFs = Math.round(23 * sc), sq = Math.round(14 * sc);
+            parts.push(`<rect x="${pad}" y="${y + 4}" width="${sq}" height="${sq}" fill="${seriesCols[i % 6]}"/>`);
             parts.push(`<text x="${pad + Math.round(26 * sc)}" y="${y + Math.round(lFs * 0.85)}" font-family="Archivo, sans-serif" font-size="${lFs}" fill="${p.ink}">${escXml(r.label)}</text>`);
-            parts.push(`<text x="${W - pad}" y="${y + Math.round(vFs * 0.85)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="${vFs}" font-weight="500" fill="${valCols[i % 4]}">${escXml(formatVal(r.val) + m.unit)}</text>`);
-            y += Math.round(40 * sc);
+            parts.push(`<text x="${W - pad}" y="${y + Math.round(vFs * 0.85)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="${vFs}" font-weight="500" fill="${valCols[i % 6]}">${escXml(valLabel(m, r.val))}</text>`);
+            y += Math.round(42 * sc);
           });
+        } else if (rows.length && st.ctype === 'kpi') {
+          const hero = rows[0], kFs = Math.round((H < 700 ? 116 : 152) * sc);
+          parts.push(`<text x="${pad}" y="${y + Math.round(kFs * 0.85)}" font-family="Newsreader, Georgia, serif" font-size="${kFs}" fill="${p.accent}">${escXml(formatVal(hero.val) + m.unit)}</text>`);
+          y += Math.round(kFs * 1.05);
+          const lblFs = Math.round(28 * sc);
+          ctx.font = '400 ' + lblFs + 'px "Archivo", sans-serif';
+          wrapLines(ctx, hero.label, innerW).slice(0, 2).forEach(ln => {
+            parts.push(`<text x="${pad}" y="${y + Math.round(lblFs * 0.85)}" font-family="Archivo, sans-serif" font-size="${lblFs}" fill="${p.ink}">${escXml(ln)}</text>`);
+            y += Math.round(38 * sc);
+          });
+          if (rows.length > 1) {
+            y += Math.round(22 * sc);
+            parts.push(`<line x1="${pad}" y1="${y}" x2="${W - pad}" y2="${y}" stroke="${p.line}" stroke-width="1.5"/>`);
+            y += Math.round(20 * sc);
+            const subCols = rows.slice(1, 4), cw = innerW / subCols.length;
+            subCols.forEach((sr, idx) => {
+              const sx = pad + cw * idx;
+              parts.push(`<text x="${sx.toFixed(1)}" y="${y + Math.round(26 * sc)}" font-family="IBM Plex Mono, monospace" font-size="${Math.round(30 * sc)}" font-weight="500" fill="${p.obs}">${escXml(formatVal(sr.val) + m.unit)}</text>`);
+              parts.push(`<text x="${sx.toFixed(1)}" y="${y + Math.round(58 * sc)}" font-family="Archivo, sans-serif" font-size="${Math.round(20 * sc)}" fill="${p.sec}">${escXml(sr.label)}</text>`);
+            });
+          }
         }
 
-        const fy = H - pad;
-        const fFs = Math.round(18 * sc);
+        if (m.mark !== 'none' && m.markPos === 'bottom-right') {
+          parts.push(buildBrandMarkSvgGroup(m.mark, W - pad - m.markSize * 0.48, H - pad - Math.round(68 * sc) - m.markSize * 0.25, m.markSize, p));
+        }
+
+        const fy = H - pad, fFs = Math.round(18 * sc);
         parts.push(`<line x1="${pad}" y1="${fy - Math.round(34 * sc)}" x2="${W - pad}" y2="${fy - Math.round(34 * sc)}" stroke="${p.line}" stroke-width="1.5"/>`);
         parts.push(`<text x="${pad}" y="${fy}" font-family="IBM Plex Mono, monospace" font-size="${fFs}" fill="${p.muted}">${escXml(m.source)}</text>`);
         parts.push(`<text x="${W - pad}" y="${fy}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="${fFs}" fill="${p.muted}">@multiversocial</text>`);
@@ -422,15 +830,10 @@ Fóruns e publicações independentes ; 12</textarea>
         return parts.join('\n');
       }
 
-      function scheduleDraw() {
-        if (!rafId) rafId = requestAnimationFrame(draw);
-      }
-
+      function scheduleDraw() { if (!rafId) rafId = requestAnimationFrame(draw); }
       function triggerDownload(blob, filename) {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = filename; a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        const url = URL.createObjectURL(blob); const a = document.createElement('a');
+        a.href = url; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500);
       }
 
       document.getElementById('themeBtn').addEventListener('click', () => {
@@ -441,18 +844,12 @@ Fóruns e publicações independentes ; 12</textarea>
       });
       document.querySelectorAll('[data-fmt]').forEach(b => b.addEventListener('click', () => {
         st.fmt = b.dataset.fmt;
-        document.querySelectorAll('[data-fmt]').forEach(x => {
-          x.classList.toggle('is-active', x === b);
-          x.setAttribute('aria-pressed', String(x === b));
-        });
+        document.querySelectorAll('[data-fmt]').forEach(x => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
         scheduleDraw();
       }));
       document.querySelectorAll('[data-ctype]').forEach(b => b.addEventListener('click', () => {
         st.ctype = b.dataset.ctype;
-        document.querySelectorAll('[data-ctype]').forEach(x => {
-          x.classList.toggle('is-active', x === b);
-          x.setAttribute('aria-pressed', String(x === b));
-        });
+        document.querySelectorAll('[data-ctype]').forEach(x => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
         scheduleDraw();
       }));
       document.getElementById('presetEdBtn').addEventListener('click', () => {
@@ -462,6 +859,7 @@ Fóruns e publicações independentes ; 12</textarea>
         document.getElementById('unitIn').value = '%';
         document.getElementById('dataIn').value = 'Feeds mediados por algoritmo ; 64,5\nGrupos fechados e mensagens ; 23,5\nFóruns e publicações independentes ; 12';
         document.getElementById('sourceIn').value = 'FONTE: PESQUISA MULTIVERSOCIAL, 2026 · N = 1.200';
+        document.getElementById('markSel').value = 'sign:dados';
         scheduleDraw(); showToast('Modelo editorial carregado');
       });
       document.getElementById('presetCxBtn').addEventListener('click', () => {
@@ -471,9 +869,21 @@ Fóruns e publicações independentes ; 12</textarea>
         document.getElementById('unitIn').value = '%';
         document.getElementById('dataIn').value = 'Tempo de resposta no atendimento ; 42\nClareza na cobrança e fatura ; 29\nAcompanhamento de entrega ; 18\nOnboarding inicial ; 11';
         document.getElementById('sourceIn').value = 'FONTE: ANÁLISE VOC INTERNA · BASE EXEMPLO';
+        document.getElementById('markSel').value = 'sign:escuta';
         scheduleDraw(); showToast('Modelo CX / VoC carregado');
       });
-      ['stampIn','titleIn','subIn','dataIn','unitIn','sourceIn','gridChk'].forEach(id => {
+      document.getElementById('presetTsBtn').addEventListener('click', () => {
+        document.getElementById('stampIn').value = 'EVOLUÇÃO · SÉRIE TEMPORAL';
+        document.getElementById('titleIn').value = 'Resolução no primeiro contato ao longo do semestre';
+        document.getElementById('subIn').value = 'Percentual mensal após revisão dos fluxos de atendimento.';
+        document.getElementById('unitIn').value = '%';
+        document.getElementById('dataIn').value = 'Jul ; 61\nAgo ; 64\nSet ; 68\nOut ; 73\nNov ; 78';
+        document.getElementById('sourceIn').value = 'FONTE: PAINEL CX ANALYTICS · 2026';
+        document.getElementById('markSel').value = 'sign:jornada';
+        document.querySelector('[data-ctype="linha"]').click();
+        showToast('Série temporal carregada');
+      });
+      ['stampIn','titleIn','subIn','dataIn','unitIn','sourceIn','gridChk','pctChk','sortSel','markSel','markPosSel','markSizeIn','titleScaleIn'].forEach(id => {
         document.getElementById(id).addEventListener('input', scheduleDraw);
         document.getElementById(id).addEventListener('change', scheduleDraw);
       });
@@ -481,13 +891,13 @@ Fóruns e publicações independentes ; 12</textarea>
         draw();
         canvas.toBlob(blob => {
           if (!blob) return showToast('Não foi possível gerar o PNG.');
-          triggerDownload(blob, 'mv-grafico-' + st.fmt + '-' + st.mode + '.png');
-          showToast('PNG exportado (' + st.fmt + ')');
+          triggerDownload(blob, 'mv-grafico-' + st.ctype + '-' + st.fmt + '-' + st.mode + '.png');
+          showToast('PNG exportado (' + st.ctype + ')');
         }, 'image/png');
       });
       document.getElementById('dlSvgBtn').addEventListener('click', () => {
         const svg = buildVectorSvg();
-        triggerDownload(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), 'mv-grafico-' + st.fmt + '-' + st.mode + '.svg');
+        triggerDownload(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), 'mv-grafico-' + st.ctype + '-' + st.fmt + '-' + st.mode + '.svg');
         showToast('SVG vetorial exportado');
       });
       window.addEventListener('load', () => { if (document.fonts) document.fonts.ready.then(draw); else draw(); });
