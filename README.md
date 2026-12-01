@@ -26,7 +26,7 @@ Este repositório é o **painel de bordo** dessa jornada. Aqui moram o conceito 
 
 * [**Revisor de Voz e Nomenclatura (revisor.html)**](https://www.google.com/search?q=https%3A%2F%2Fmarca.multiversocial.blog%2Frevisor.html)**:** auditoria rápida de travessão, termos corporativos vetados, gerúndios empilhados e fechamento em convite, junto ao gerador de nomes oficiais (`mv-` e `an-`).
 
-* **Manuais em PDF:** [Manual Oficial da Marca (mv-manual-da-marca.pdf)](https://www.google.com/search?q=https%3A%2F%2Fmarca.multiversocial.blog%2Fmv-manual-da-marca.pdf) em Modo Claro (11 páginas) e [Apresentação da Marca (mv-apresentacao-da-marca.pdf)](https://www.google.com/search?q=https%3A%2F%2Fmarca.multiversocial.blog%2Fmv-apresentacao-da-marca.pdf) em Modo Escuro (12 lâminas).
+* **Manuais editoriais (com exportação em PDF):** [Manual Oficial da Marca (manual.html)](https://www.google.com/search?q=https%3A%2F%2Fmarca.multiversocial.blog%2Fmanual.html) em Modo Claro (formato A4) e [Apresentação da Marca (apresentacao.html)](https://www.google.com/search?q=https%3A%2F%2Fmarca.multiversocial.blog%2Fapresentacao.html) em Modo Escuro (formato 16:9).
 
 ## A gramática em poucas linhas
 
